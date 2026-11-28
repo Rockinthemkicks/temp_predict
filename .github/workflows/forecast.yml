@@ -1,8 +1,10 @@
 name: Daily forecast email
 on:
-  # Started by an outside timer (cron-job.org) at 7 PM Denver, or by hand
-  # with the "Run workflow" button. GitHub's own schedule is removed so you
-  # don't get a second, late copy.
+  # Started by an outside timer (cron-job.org) at 12:00 AM Denver, or by hand
+  # with the "Run workflow" button. A run between midnight and 6 AM forecasts
+  # the day that's just starting (see local_today() in temp_forecast.py); an
+  # evening run forecasts the next day. GitHub's own schedule is removed so
+  # you don't get a second, late copy.
   workflow_dispatch:
 
 permissions:

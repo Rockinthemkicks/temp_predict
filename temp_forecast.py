@@ -2100,7 +2100,13 @@ def render_human_report_to_string(report):
 
 def format_batch_email_body(results):
     lines = []
-    lines.append(f"Tomorrow's most likely high/low and precipitation -- generated {datetime.now(timezone.utc).isoformat()}")
+    target = local_today() + timedelta(days=1)
+    try:
+        gen_local = datetime.now(timezone.utc).astimezone(ZoneInfo(LOCAL_TZ_NAME)).strftime("%a %b %d %I:%M %p")
+    except Exception:
+        gen_local = datetime.now(timezone.utc).isoformat()
+    lines.append(f"Forecast for {target:%A %b %d}: most likely high/low and precipitation")
+    lines.append(f"(generated {gen_local} Mountain time)")
     lines.append(f"{len(results)} cities -- regime-weighted combination of every method that")
     lines.append("produced a usable number for that city.")
     lines.append("")
@@ -2332,7 +2338,7 @@ def main():
             if args.email:
                 today = local_today().isoformat()
                 send_email(
-                    subject=f"Tomorrow's forecast high/low -- {len(results)} cities ({today})",
+                    subject=f"Forecast for {local_today() + timedelta(days=1):%a %b %d} -- {len(results)} cities",
                     body=format_batch_email_body(results),
                     to_addr=args.email_to, from_addr=args.email_from,
                 )
