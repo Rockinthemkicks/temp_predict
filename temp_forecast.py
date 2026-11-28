@@ -172,9 +172,17 @@ REGIME_WEIGHTS_SCORECARD = {r: dict(REGIME_WEIGHTS_SCORECARD_ONE)
 # methods keep a token weight only so there's still a number if every MOS
 # source is down. Two days is a small sample, so the previous table stays
 # available as --regime-weights scorecard_nov15.
+# Nov 28 2026 backtest: archived NBM + GFS MOS 00Z runs (what a midnight
+# forecast uses) for Nov 2-27, graded against the official climate report,
+# 500 city-days. Each alone: NBM high 1.74F / low 2.03F, GFS MOS official
+# high 1.86F, Raw MOS high 2.18F / low 3.26F (+2.9 warm). Best mix:
+#   highs = NBM 1 + GFS n_x 1 + Raw MOS 0.25 -> 1.46F (1.47F on held-out days;
+#           the Nov 27 mix of NBM 1 + 0.25 + 0.25 scored 1.51F)
+#   lows  = NBM; nothing added to it helped (2.03F). The GFS 00Z run has no
+#           official low for the day it starts, so at midnight lows are NBM.
 REGIME_WEIGHTS_NBM_ONE = {
     "nbm": 1.0,
-    "mos_gfs_nx": 0.25,
+    "mos_gfs_nx_high": 1.0, "mos_gfs_nx_low": 0.25,
     "raw_mos_high": 0.25, "raw_mos_low": 0.0,
     "delta": 0.02, "persistence": 0.0,
     "analog": 0.02, "dewpoint": 0.0,
@@ -996,9 +1004,19 @@ CITY_STD_UTC_OFFSET = {
 
 GFS_QPF_CATEGORY_INCHES = {0: 0.0, 1: 0.04, 2: 0.17, 3: 0.37, 4: 0.72, 5: 1.4, 6: 2.5}
 
+# Nov 28 2026 backtest (494 city-days, 129 wet, Nov 2-27, 00Z runs):
+#   NBM:     rain/no-rain right 90%, amount miss 0.074" (wet days 0.26"), but
+#            its total ran 22% under what fell (mostly a few big storms)
+#   GFS MOS: rain/no-rain right 92%, better-calibrated chances, amount miss
+#            0.092" (wet days 0.34")
+# Best: amounts = NBM + a little GFS (0.073"); chances = NBM + GFS equally
+# (Brier 0.057 vs 0.066 for NBM alone). Scaling amounts up to match the
+# total made everyday misses worse, so amounts are not scaled. Open-Meteo
+# couldn't be backtested (no archive of its forecasts at this lead time),
+# so it gets a small weight until the scorecard has graded it.
 PRECIP_WEIGHTS = {
-    "amount": {"nbm": 1.0, "open_meteo": 0.5, "gfs_mos": 0.5},
-    "chance": {"nbm": 1.0, "open_meteo": 0.5, "gfs_mos": 0.5},
+    "amount": {"nbm": 1.0, "gfs_mos": 0.25, "open_meteo": 0.25},
+    "chance": {"nbm": 1.0, "gfs_mos": 1.0, "open_meteo": 0.25},
 }
 
 
@@ -1622,6 +1640,14 @@ def print_batch_summary(results):
 
 import csv as _csv
 from pathlib import Path as _Path
+
+# Nov 28 2026: OFF by default. Replaying Nov 2-27 day by day with the NBM
+# blend, every variant of this correction (per-city or all-city, 7-21 day
+# windows, light or heavy shrinking) made the forecast slightly WORSE
+# (highs 1.43F -> 1.45-1.47F, lows 2.06F -> 2.07-2.15F): NBM already removes
+# the local biases this was built to catch for the old methods. Set
+# TEMP_FORECAST_BIAS_CORRECTION=1 to turn it back on.
+BIAS_CORRECTION_ENABLED = os.environ.get("TEMP_FORECAST_BIAS_CORRECTION", "") == "1"
 
 BIAS_WINDOW_DAYS = 21
 BIAS_MIN_DAYS = 3
@@ -2320,7 +2346,7 @@ def main():
                 upstream_station=args.upstream_station, regime_weights=args.regime_weights,
             )
             corrections = {}
-            if not os.environ.get("TEMP_FORECAST_NO_CORRECTION"):
+            if BIAS_CORRECTION_ENABLED and not os.environ.get("TEMP_FORECAST_NO_CORRECTION"):
                 try:
                     corrections = learn_bias_corrections()
                 except Exception as e:
