@@ -1,481 +1,501 @@
-target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_low
-2026-11-02,"Los Angeles, CA",KLAX,rapidly changing,69,73,-4,58,55,3
-2026-11-02,"New York City, NY",KNYC,moderate change,58,66,-8,43,43,0
-2026-11-02,"Miami, FL",KMIA,stagnant,82,85,-3,74,71,3
-2026-11-02,"Chicago, IL",KORD,stagnant,64,61,3,53,56,-3
-2026-11-02,"Dallas, TX",KDFW,moderate change,79,85,-6,62,65,-3
-2026-11-02,"Austin, TX",KAUS,stagnant,84,86,-2,62,64,-2
-2026-11-02,"Philadelphia, PA",KPHL,moderate change,64,66,-2,44,44,0
-2026-11-02,"Houston, TX",KIAH,stagnant,87,88,-1,66,66,0
-2026-11-02,"Denver, CO",KDEN,moderate change,62,52,10,43,42,1
-2026-11-02,"Phoenix, AZ",KPHX,moderate change,72,73,-1,63,59,4
-2026-11-02,"Atlanta, GA",KATL,moderate change,67,71,-4,54,55,-1
-2026-11-02,"San Francisco, CA",KSFO,rapidly changing,64,64,0,51,51,0
-2026-11-02,"Minneapolis, MN",KMSP,stagnant,69,66,3,54,57,-3
-2026-11-02,"Washington, DC",KDCA,stagnant,66,63,3,46,47,-1
-2026-11-02,"Oklahoma City, OK",KOKC,rapidly changing,69,74,-5,58,63,-5
-2026-11-02,"Seattle, WA",KSEA,moderate change,47,50,-3,42,35,7
-2026-11-02,"Las Vegas, NV",KLAS,stagnant,68,69,-1,55,52,3
-2026-11-02,"Boston, MA",KBOS,rapidly changing,53,71,-18,33,46,-13
-2026-11-02,"New Orleans, LA",KMSY,moderate change,78,78,0,72,71,1
-2026-11-02,"San Antonio, TX",KSAT,stagnant,80,83,-3,66,69,-3
-2026-11-03,"Los Angeles, CA",KLAX,moderate change,69,73,-4,55,57,-2
-2026-11-03,"New York City, NY",KNYC,stagnant,66,68,-2,43,52,-9
-2026-11-03,"Miami, FL",KMIA,stagnant,85,87,-2,72,75,-3
-2026-11-03,"Chicago, IL",KORD,rapidly changing,60,72,-12,58,61,-3
-2026-11-03,"Dallas, TX",KDFW,rapidly changing,78,77,1,64,60,4
-2026-11-03,"Austin, TX",KAUS,rapidly changing,77,83,-6,65,59,6
-2026-11-03,"Philadelphia, PA",KPHL,stagnant,66,71,-5,44,46,-2
-2026-11-03,"Houston, TX",KIAH,moderate change,84,88,-4,69,66,3
-2026-11-03,"Denver, CO",KDEN,moderate change,54,56,-2,41,37,4
-2026-11-03,"Phoenix, AZ",KPHX,rapidly changing,69,79,-10,52,59,-7
-2026-11-03,"Atlanta, GA",KATL,stagnant,70,72,-2,56,60,-4
-2026-11-03,"San Francisco, CA",KSFO,rapidly changing,61,66,-5,50,53,-3
-2026-11-03,"Minneapolis, MN",KMSP,stagnant,63,66,-3,57,53,4
-2026-11-03,"Washington, DC",KDCA,stagnant,63,73,-10,47,48,-1
-2026-11-03,"Oklahoma City, OK",KOKC,rapidly changing,70,64,6,62,49,13
-2026-11-03,"Seattle, WA",KSEA,moderate change,50,57,-7,39,44,-5
-2026-11-03,"Las Vegas, NV",KLAS,moderate change,67,67,0,49,52,-3
-2026-11-03,"Boston, MA",KBOS,moderate change,72,74,-2,49,54,-5
-2026-11-03,"New Orleans, LA",KMSY,stagnant,77,83,-6,70,71,-1
-2026-11-03,"San Antonio, TX",KSAT,rapidly changing,81,84,-3,68,61,7
-2026-11-04,"Los Angeles, CA",KLAX,rapidly changing,69,75,-6,59,57,2
-2026-11-04,"New York City, NY",KNYC,stagnant,58,72,-14,53,58,-5
-2026-11-04,"Miami, FL",KMIA,stagnant,86,85,1,72,76,-4
-2026-11-04,"Chicago, IL",KORD,rapidly changing,72,68,4,62,52,10
-2026-11-04,"Dallas, TX",KDFW,rapidly changing,48,76,-28,54,52,2
-2026-11-04,"Austin, TX",KAUS,stagnant,,79,,64,52,12
-2026-11-04,"Philadelphia, PA",KPHL,stagnant,70,75,-5,48,51,-3
-2026-11-04,"Houston, TX",KIAH,rapidly changing,71,80,-9,68,59,9
-2026-11-04,"Denver, CO",KDEN,rapidly changing,50,57,-7,33,30,3
-2026-11-04,"Phoenix, AZ",KPHX,stagnant,78,76,2,55,59,-4
-2026-11-04,"Atlanta, GA",KATL,moderate change,69,71,-2,62,65,-3
-2026-11-04,"San Francisco, CA",KSFO,rapidly changing,63,68,-5,58,57,1
-2026-11-04,"Minneapolis, MN",KMSP,stagnant,,53,,54,47,7
-2026-11-04,"Washington, DC",KDCA,stagnant,72,75,-3,51,55,-4
-2026-11-04,"Oklahoma City, OK",KOKC,rapidly changing,57,70,-13,52,44,8
-2026-11-04,"Seattle, WA",KSEA,moderate change,53,57,-4,49,41,8
-2026-11-04,"Las Vegas, NV",KLAS,rapidly changing,62,69,-7,40,50,-10
-2026-11-04,"Boston, MA",KBOS,stagnant,,77,,44,56,-12
-2026-11-04,"New Orleans, LA",KMSY,moderate change,77,81,-4,72,69,3
-2026-11-04,"San Antonio, TX",KSAT,stagnant,,78,,58,54,4
-2026-11-05,"Los Angeles, CA",KLAX,moderate change,67,78,-11,57,59,-2
-2026-11-05,"New York City, NY",KNYC,moderate change,72,72,0,52,62,-10
-2026-11-05,"Miami, FL",KMIA,stagnant,83,85,-2,75,74,1
-2026-11-05,"Chicago, IL",KORD,rapidly changing,56,53,3,53,44,9
-2026-11-05,"Dallas, TX",KDFW,rapidly changing,73,82,-9,51,52,-1
-2026-11-05,"Austin, TX",KAUS,stagnant,79,84,-5,51,51,0
-2026-11-05,"Philadelphia, PA",KPHL,stagnant,,74,,55,63,-8
-2026-11-05,"Houston, TX",KIAH,stagnant,79,83,-4,56,55,1
-2026-11-05,"Denver, CO",KDEN,stagnant,,58,,35,35,0
-2026-11-05,"Phoenix, AZ",KPHX,stagnant,75,79,-4,55,59,-4
-2026-11-05,"Atlanta, GA",KATL,rapidly changing,73,81,-8,68,66,2
-2026-11-05,"San Francisco, CA",KSFO,moderate change,65,72,-7,54,52,2
-2026-11-05,"Minneapolis, MN",KMSP,stagnant,55,51,4,46,37,9
-2026-11-05,"Washington, DC",KDCA,rapidly changing,68,73,-5,48,64,-16
-2026-11-05,"Oklahoma City, OK",KOKC,stagnant,,69,,43,48,-5
-2026-11-05,"Seattle, WA",KSEA,stagnant,56,58,-2,42,49,-7
-2026-11-05,"Las Vegas, NV",KLAS,stagnant,,69,,40,51,-11
-2026-11-05,"Boston, MA",KBOS,stagnant,,74,,53,59,-6
-2026-11-05,"New Orleans, LA",KMSY,stagnant,81,78,3,71,64,7
-2026-11-05,"San Antonio, TX",KSAT,moderate change,75,82,-7,52,56,-4
-2026-11-06,"Los Angeles, CA",KLAX,rapidly changing,61,83,-22,51,58,-7
-2026-11-06,"New York City, NY",KNYC,rapidly changing,69,70,-1,64,60,4
-2026-11-06,"Miami, FL",KMIA,stagnant,85,86,-1,72,73,-1
-2026-11-06,"Chicago, IL",KORD,stagnant,52,49,3,49,36,13
-2026-11-06,"Dallas, TX",KDFW,rapidly changing,67,73,-6,53,53,0
-2026-11-06,"Austin, TX",KAUS,moderate change,72,74,-2,56,55,1
-2026-11-06,"Philadelphia, PA",KPHL,stagnant,74,69,5,64,57,7
-2026-11-06,"Houston, TX",KIAH,moderate change,79,83,-4,58,60,-2
-2026-11-06,"Denver, CO",KDEN,stagnant,56,60,-4,34,35,-1
-2026-11-06,"Phoenix, AZ",KPHX,moderate change,63,78,-15,46,61,-15
-2026-11-06,"Atlanta, GA",KATL,stagnant,80,75,5,68,54,14
-2026-11-06,"San Francisco, CA",KSFO,moderate change,60,70,-10,56,52,4
-2026-11-06,"Minneapolis, MN",KMSP,rapidly changing,37,48,-11,35,31,4
-2026-11-06,"Washington, DC",KDCA,stagnant,,68,,65,59,6
-2026-11-06,"Oklahoma City, OK",KOKC,stagnant,69,55,14,50,42,8
-2026-11-06,"Seattle, WA",KSEA,rapidly changing,56,56,0,51,48,3
-2026-11-06,"Las Vegas, NV",KLAS,moderate change,67,72,-5,43,52,-9
-2026-11-06,"Boston, MA",KBOS,stagnant,72,67,5,60,62,-2
-2026-11-06,"New Orleans, LA",KMSY,moderate change,73,77,-4,66,61,5
-2026-11-06,"San Antonio, TX",KSAT,moderate change,76,74,2,57,56,1
-2026-11-07,"Los Angeles, CA",KLAX,rapidly changing,74,85,-11,46,57,-11
-2026-11-07,"New York City, NY",KNYC,rapidly changing,60,61,-1,65,49,16
-2026-11-07,"Miami, FL",KMIA,stagnant,80,87,-7,69,74,-5
-2026-11-07,"Chicago, IL",KORD,stagnant,,51,,32,33,-1
-2026-11-07,"Dallas, TX",KDFW,stagnant,75,69,6,55,50,5
-2026-11-07,"Austin, TX",KAUS,moderate change,63,70,-7,51,55,-4
-2026-11-07,"Philadelphia, PA",KPHL,rapidly changing,64,59,5,65,48,17
-2026-11-07,"Houston, TX",KIAH,stagnant,,81,,62,63,-1
-2026-11-07,"Denver, CO",KDEN,stagnant,60,65,-5,31,36,-5
-2026-11-07,"Phoenix, AZ",KPHX,moderate change,70,82,-12,53,61,-8
-2026-11-07,"Atlanta, GA",KATL,rapidly changing,71,68,3,47,47,0
-2026-11-07,"San Francisco, CA",KSFO,stagnant,69,72,-3,54,51,3
-2026-11-07,"Minneapolis, MN",KMSP,moderate change,44,56,-12,31,32,-1
-2026-11-07,"Washington, DC",KDCA,rapidly changing,67,62,5,64,47,17
-2026-11-07,"Oklahoma City, OK",KOKC,stagnant,52,59,-7,44,38,6
-2026-11-07,"Seattle, WA",KSEA,stagnant,55,62,-7,49,47,2
-2026-11-07,"Las Vegas, NV",KLAS,rapidly changing,47,74,-27,37,53,-16
-2026-11-07,"Boston, MA",KBOS,moderate change,63,63,0,57,49,8
-2026-11-07,"New Orleans, LA",KMSY,moderate change,66,73,-7,60,61,-1
-2026-11-07,"San Antonio, TX",KSAT,stagnant,74,69,5,56,57,-1
-2026-11-08,"Los Angeles, CA",KLAX,stagnant,82,88,-6,51,62,-11
-2026-11-08,"New York City, NY",KNYC,rapidly changing,58,60,-2,47,49,-2
-2026-11-08,"Miami, FL",KMIA,moderate change,82,85,-3,69,75,-6
-2026-11-08,"Chicago, IL",KORD,stagnant,51,61,-10,32,40,-8
-2026-11-08,"Dallas, TX",KDFW,rapidly changing,59,70,-11,50,56,-6
-2026-11-08,"Austin, TX",KAUS,rapidly changing,65,63,2,53,59,-6
-2026-11-08,"Philadelphia, PA",KPHL,rapidly changing,58,61,-3,40,47,-7
-2026-11-08,"Houston, TX",KIAH,stagnant,80,66,14,59,58,1
-2026-11-08,"Denver, CO",KDEN,stagnant,50,68,-18,26,37,-11
-2026-11-08,"Phoenix, AZ",KPHX,stagnant,82,83,-1,54,62,-8
-2026-11-08,"Atlanta, GA",KATL,moderate change,65,71,-6,44,44,0
-2026-11-08,"San Francisco, CA",KSFO,moderate change,61,69,-8,58,54,4
-2026-11-08,"Minneapolis, MN",KMSP,moderate change,58,57,1,38,42,-4
-2026-11-08,"Washington, DC",KDCA,stagnant,61,64,-3,42,46,-4
-2026-11-08,"Oklahoma City, OK",KOKC,stagnant,60,69,-9,39,36,3
-2026-11-08,"Seattle, WA",KSEA,rapidly changing,57,57,0,50,46,4
-2026-11-08,"Las Vegas, NV",KLAS,stagnant,,74,,32,52,-20
-2026-11-08,"Boston, MA",KBOS,rapidly changing,60,58,2,58,48,10
-2026-11-08,"New Orleans, LA",KMSY,moderate change,75,67,8,54,56,-2
-2026-11-08,"San Antonio, TX",KSAT,moderate change,64,64,0,57,60,-3
-2026-11-09,"Los Angeles, CA",KLAX,stagnant,84,86,-2,51,64,-13
-2026-11-09,"New York City, NY",KNYC,rapidly changing,55,58,-3,45,50,-5
-2026-11-09,"Miami, FL",KMIA,moderate change,81,85,-4,72,75,-3
-2026-11-09,"Chicago, IL",KORD,stagnant,61,60,1,40,39,1
-2026-11-09,"Dallas, TX",KDFW,moderate change,62,72,-10,49,55,-6
-2026-11-09,"Austin, TX",KAUS,moderate change,60,64,-4,58,59,-1
-2026-11-09,"Philadelphia, PA",KPHL,stagnant,,62,,37,48,-11
-2026-11-09,"Houston, TX",KIAH,stagnant,71,66,5,59,56,3
-2026-11-09,"Denver, CO",KDEN,stagnant,50,72,-22,30,41,-11
-2026-11-09,"Phoenix, AZ",KPHX,moderate change,51,83,-32,46,62,-16
-2026-11-09,"Atlanta, GA",KATL,stagnant,63,74,-11,46,45,1
-2026-11-09,"San Francisco, CA",KSFO,stagnant,,72,,57,54,3
-2026-11-09,"Minneapolis, MN",KMSP,stagnant,57,61,-4,40,38,2
-2026-11-09,"Washington, DC",KDCA,rapidly changing,56,66,-10,34,48,-14
-2026-11-09,"Oklahoma City, OK",KOKC,moderate change,62,71,-9,39,41,-2
-2026-11-09,"Seattle, WA",KSEA,stagnant,,55,,45,43,2
-2026-11-09,"Las Vegas, NV",KLAS,stagnant,74,73,1,43,52,-9
-2026-11-09,"Boston, MA",KBOS,rapidly changing,50,58,-8,43,48,-5
-2026-11-09,"New Orleans, LA",KMSY,moderate change,66,73,-7,59,59,0
-2026-11-09,"San Antonio, TX",KSAT,stagnant,,63,,58,57,1
-2026-11-10,"Los Angeles, CA",KLAX,stagnant,79,84,-5,60,62,-2
-2026-11-10,"New York City, NY",KNYC,rapidly changing,36,62,-26,36,48,-12
-2026-11-10,"Miami, FL",KMIA,stagnant,85,85,0,72,73,-1
-2026-11-10,"Chicago, IL",KORD,rapidly changing,58,66,-8,36,45,-9
-2026-11-10,"Dallas, TX",KDFW,stagnant,65,78,-13,58,59,-1
-2026-11-10,"Austin, TX",KAUS,rapidly changing,59,69,-10,57,56,1
-2026-11-10,"Philadelphia, PA",KPHL,stagnant,61,65,-4,44,46,-2
-2026-11-10,"Houston, TX",KIAH,rapidly changing,62,77,-15,59,58,1
-2026-11-10,"Denver, CO",KDEN,moderate change,44,69,-25,23,34,-11
-2026-11-10,"Phoenix, AZ",KPHX,stagnant,54,83,-29,44,62,-18
-2026-11-10,"Atlanta, GA",KATL,stagnant,73,74,-1,43,46,-3
-2026-11-10,"San Francisco, CA",KSFO,rapidly changing,68,73,-5,59,55,4
-2026-11-10,"Minneapolis, MN",KMSP,rapidly changing,54,61,-7,39,38,1
-2026-11-10,"Washington, DC",KDCA,rapidly changing,45,67,-22,35,42,-7
-2026-11-10,"Oklahoma City, OK",KOKC,stagnant,70,73,-3,46,50,-4
-2026-11-10,"Seattle, WA",KSEA,rapidly changing,59,60,-1,52,49,3
-2026-11-10,"Las Vegas, NV",KLAS,moderate change,64,75,-11,36,53,-17
-2026-11-10,"Boston, MA",KBOS,rapidly changing,36,56,-20,40,46,-6
-2026-11-10,"New Orleans, LA",KMSY,stagnant,73,79,-6,52,56,-4
-2026-11-10,"San Antonio, TX",KSAT,stagnant,63,63,0,58,60,-2
-2026-11-11,"Los Angeles, CA",KLAX,stagnant,82,83,-1,58,59,-1
-2026-11-11,"New York City, NY",KNYC,rapidly changing,61,63,-2,41,51,-10
-2026-11-11,"Miami, FL",KMIA,stagnant,84,84,0,74,76,-2
-2026-11-11,"Chicago, IL",KORD,rapidly changing,61,58,3,41,42,-1
-2026-11-11,"Dallas, TX",KDFW,moderate change,77,80,-3,58,56,2
-2026-11-11,"Austin, TX",KAUS,rapidly changing,69,75,-6,57,59,-2
-2026-11-11,"Philadelphia, PA",KPHL,rapidly changing,64,65,-1,41,44,-3
-2026-11-11,"Houston, TX",KIAH,rapidly changing,68,75,-7,61,60,1
-2026-11-11,"Denver, CO",KDEN,moderate change,63,64,-1,32,26,6
-2026-11-11,"Phoenix, AZ",KPHX,stagnant,82,84,-2,56,62,-6
-2026-11-11,"Atlanta, GA",KATL,moderate change,73,70,3,48,49,-1
-2026-11-11,"San Francisco, CA",KSFO,stagnant,72,67,5,56,54,2
-2026-11-11,"Minneapolis, MN",KMSP,rapidly changing,56,56,0,35,38,-3
-2026-11-11,"Washington, DC",KDCA,rapidly changing,66,69,-3,41,47,-6
-2026-11-11,"Oklahoma City, OK",KOKC,stagnant,72,72,0,52,47,5
-2026-11-11,"Seattle, WA",KSEA,rapidly changing,57,67,-10,54,52,2
-2026-11-11,"Las Vegas, NV",KLAS,stagnant,76,77,-1,47,53,-6
-2026-11-11,"Boston, MA",KBOS,rapidly changing,54,57,-3,42,46,-4
-2026-11-11,"New Orleans, LA",KMSY,rapidly changing,70,75,-5,56,61,-5
-2026-11-11,"San Antonio, TX",KSAT,rapidly changing,66,74,-8,57,59,-2
-2026-11-13,"Los Angeles, CA",KLAX,moderate change,68,69,-1,64,61,3
-2026-11-13,"New York City, NY",KNYC,moderate change,57,47,10,47,38,9
-2026-11-13,"Miami, FL",KMIA,rapidly changing,81,81,0,73,68,5
-2026-11-13,"Chicago, IL",KORD,rapidly changing,41,44,-3,34,34,0
-2026-11-13,"Dallas, TX",KDFW,moderate change,75,68,7,49,48,1
-2026-11-13,"Austin, TX",KAUS,stagnant,77,80,-3,50,46,4
-2026-11-13,"Philadelphia, PA",KPHL,rapidly changing,57,51,6,48,41,7
-2026-11-13,"Houston, TX",KIAH,moderate change,80,81,-1,50,52,-2
-2026-11-13,"Denver, CO",KDEN,stagnant,64,63,1,38,38,0
-2026-11-13,"Phoenix, AZ",KPHX,moderate change,82,74,8,56,61,-5
-2026-11-13,"Atlanta, GA",KATL,rapidly changing,62,53,9,48,40,8
-2026-11-13,"San Francisco, CA",KSFO,rapidly changing,65,64,1,58,55,3
-2026-11-13,"Minneapolis, MN",KMSP,rapidly changing,37,40,-3,28,24,4
-2026-11-13,"Washington, DC",KDCA,rapidly changing,56,52,4,46,41,5
-2026-11-13,"Oklahoma City, OK",KOKC,rapidly changing,62,56,6,42,39,3
-2026-11-13,"Seattle, WA",KSEA,rapidly changing,60,61,-1,52,49,3
-2026-11-13,"Las Vegas, NV",KLAS,moderate change,75,72,3,50,56,-6
-2026-11-13,"Boston, MA",KBOS,moderate change,51,47,4,47,36,11
-2026-11-13,"New Orleans, LA",KMSY,moderate change,74,68,6,56,55,1
-2026-11-13,"San Antonio, TX",KSAT,moderate change,76,78,-2,51,48,3
-2026-11-14,"Los Angeles, CA",KLAX,rapidly changing,68,70,-2,60,57,3
-2026-11-14,"New York City, NY",KNYC,moderate change,48,46,2,37,38,-1
-2026-11-14,"Miami, FL",KMIA,rapidly changing,77,71,6,71,64,7
-2026-11-14,"Chicago, IL",KORD,moderate change,44,47,-3,34,30,4
-2026-11-14,"Dallas, TX",KDFW,moderate change,67,64,3,44,47,-3
-2026-11-14,"Austin, TX",KAUS,rapidly changing,73,69,4,50,48,2
-2026-11-14,"Philadelphia, PA",KPHL,moderate change,50,48,2,38,40,-2
-2026-11-14,"Houston, TX",KIAH,moderate change,76,68,8,49,50,-1
-2026-11-14,"Denver, CO",KDEN,moderate change,59,53,6,36,35,1
-2026-11-14,"Phoenix, AZ",KPHX,moderate change,76,72,4,61,60,1
-2026-11-14,"Atlanta, GA",KATL,rapidly changing,54,55,-1,34,36,-2
-2026-11-14,"San Francisco, CA",KSFO,rapidly changing,65,64,1,57,52,5
-2026-11-14,"Minneapolis, MN",KMSP,moderate change,39,44,-5,25,25,0
-2026-11-14,"Washington, DC",KDCA,moderate change,54,53,1,40,43,-3
-2026-11-14,"Oklahoma City, OK",KOKC,moderate change,56,55,1,36,37,-1
-2026-11-14,"Seattle, WA",KSEA,rapidly changing,56,60,-4,49,46,3
-2026-11-14,"Las Vegas, NV",KLAS,moderate change,70,69,1,52,55,-3
-2026-11-14,"Boston, MA",KBOS,moderate change,47,46,1,37,35,2
-2026-11-14,"New Orleans, LA",KMSY,moderate change,66,59,7,49,48,1
-2026-11-14,"San Antonio, TX",KSAT,moderate change,77,69,8,50,51,-1
-2026-11-15,"Los Angeles, CA",KLAX,moderate change,70,72,-2,58,57,1
-2026-11-15,"New York City, NY",KNYC,rapidly changing,42,49,-7,33,41,-8
-2026-11-15,"Miami, FL",KMIA,rapidly changing,72,80,-8,66,61,5
-2026-11-15,"Chicago, IL",KORD,moderate change,45,52,-7,29,31,-2
-2026-11-15,"Dallas, TX",KDFW,moderate change,58,51,7,45,45,0
-2026-11-15,"Austin, TX",KAUS,rapidly changing,63,56,7,49,51,-2
-2026-11-15,"Philadelphia, PA",KPHL,rapidly changing,44,51,-7,33,39,-6
-2026-11-15,"Houston, TX",KIAH,rapidly changing,68,60,8,51,49,2
-2026-11-15,"Denver, CO",KDEN,moderate change,54,57,-3,34,37,-3
-2026-11-15,"Phoenix, AZ",KPHX,rapidly changing,70,77,-7,54,58,-4
-2026-11-15,"Atlanta, GA",KATL,rapidly changing,54,56,-2,30,32,-2
-2026-11-15,"San Francisco, CA",KSFO,rapidly changing,62,65,-3,56,53,3
-2026-11-15,"Minneapolis, MN",KMSP,moderate change,43,51,-8,24,27,-3
-2026-11-15,"Washington, DC",KDCA,rapidly changing,44,55,-11,33,43,-10
-2026-11-15,"Oklahoma City, OK",KOKC,moderate change,51,44,7,39,40,-1
-2026-11-15,"Seattle, WA",KSEA,moderate change,58,56,2,48,43,5
-2026-11-15,"Las Vegas, NV",KLAS,rapidly changing,67,68,-1,46,49,-3
-2026-11-15,"Boston, MA",KBOS,rapidly changing,43,51,-8,32,37,-5
-2026-11-15,"New Orleans, LA",KMSY,moderate change,66,59,7,45,49,-4
-2026-11-15,"San Antonio, TX",KSAT,rapidly changing,67,59,8,54,52,2
-2026-11-16,"Los Angeles, CA",KLAX,moderate change,68,72,-4,58,62,-4
-2026-11-16,"New York City, NY",KNYC,moderate change,47,55,-8,36,40,-4
-2026-11-16,"Miami, FL",KMIA,rapidly changing,79,81,-2,65,68,-3
-2026-11-16,"Chicago, IL",KORD,moderate change,53,53,0,32,32,0
-2026-11-16,"Dallas, TX",KDFW,moderate change,59,62,-3,44,47,-3
-2026-11-16,"Austin, TX",KAUS,rapidly changing,61,62,-1,49,45,4
-2026-11-16,"Philadelphia, PA",KPHL,moderate change,50,56,-6,38,36,2
-2026-11-16,"Houston, TX",KIAH,rapidly changing,62,67,-5,49,49,0
-2026-11-16,"Denver, CO",KDEN,stagnant,59,64,-5,36,32,4
-2026-11-16,"Phoenix, AZ",KPHX,stagnant,76,81,-5,56,58,-2
-2026-11-16,"Atlanta, GA",KATL,stagnant,57,58,-1,35,38,-3
-2026-11-16,"San Francisco, CA",KSFO,stagnant,60,59,1,53,51,2
-2026-11-16,"Minneapolis, MN",KMSP,stagnant,52,57,-5,32,32,0
-2026-11-16,"Washington, DC",KDCA,stagnant,55,58,-3,40,37,3
-2026-11-16,"Oklahoma City, OK",KOKC,stagnant,50,52,-2,38,41,-3
-2026-11-16,"Seattle, WA",KSEA,stagnant,54,52,2,44,40,4
-2026-11-16,"Las Vegas, NV",KLAS,stagnant,67,63,4,51,54,-3
-2026-11-16,"Boston, MA",KBOS,stagnant,47,52,-5,35,39,-4
-2026-11-16,"New Orleans, LA",KMSY,stagnant,61,61,0,49,52,-3
-2026-11-16,"San Antonio, TX",KSAT,stagnant,58,58,0,50,47,3
-2026-11-17,"Los Angeles, CA",KLAX,rapidly changing,69,67,2,58,56,2
-2026-11-17,"New York City, NY",KNYC,moderate change,55,57,-2,39,41,-2
-2026-11-17,"Miami, FL",KMIA,rapidly changing,78,81,-3,71,71,0
-2026-11-17,"Chicago, IL",KORD,moderate change,56,56,0,34,37,-3
-2026-11-17,"Dallas, TX",KDFW,stagnant,63,66,-3,41,41,0
-2026-11-17,"Austin, TX",KAUS,stagnant,66,67,-1,43,38,5
-2026-11-17,"Philadelphia, PA",KPHL,moderate change,57,58,-1,38,36,2
-2026-11-17,"Houston, TX",KIAH,stagnant,70,71,-1,45,46,-1
-2026-11-17,"Denver, CO",KDEN,moderate change,62,62,0,34,33,1
-2026-11-17,"Phoenix, AZ",KPHX,moderate change,79,72,7,57,58,-1
-2026-11-17,"Atlanta, GA",KATL,stagnant,59,64,-5,37,39,-2
-2026-11-17,"San Francisco, CA",KSFO,moderate change,57,60,-3,48,45,3
-2026-11-17,"Minneapolis, MN",KMSP,stagnant,53,56,-3,38,43,-5
-2026-11-17,"Washington, DC",KDCA,stagnant,60,60,0,39,39,0
-2026-11-17,"Oklahoma City, OK",KOKC,stagnant,58,60,-2,37,34,3
-2026-11-17,"Seattle, WA",KSEA,stagnant,52,52,0,40,39,1
-2026-11-17,"Las Vegas, NV",KLAS,stagnant,65,62,3,51,49,2
-2026-11-17,"Boston, MA",KBOS,stagnant,56,57,-1,36,38,-2
-2026-11-17,"New Orleans, LA",KMSY,stagnant,68,66,2,51,52,-1
-2026-11-17,"San Antonio, TX",KSAT,stagnant,66,67,-1,44,43,1
-2026-11-18,"Los Angeles, CA",KLAX,stagnant,66,69,-3,50,51,-1
-2026-11-18,"New York City, NY",KNYC,moderate change,61,64,-3,43,46,-3
-2026-11-18,"Miami, FL",KMIA,moderate change,79,78,1,72,70,2
-2026-11-18,"Chicago, IL",KORD,moderate change,61,61,0,39,38,1
-2026-11-18,"Dallas, TX",KDFW,moderate change,68,71,-3,43,43,0
-2026-11-18,"Austin, TX",KAUS,stagnant,68,72,-4,44,39,5
-2026-11-18,"Philadelphia, PA",KPHL,moderate change,62,66,-4,38,38,0
-2026-11-18,"Houston, TX",KIAH,moderate change,72,72,0,48,50,-2
-2026-11-18,"Denver, CO",KDEN,rapidly changing,58,59,-1,35,34,1
-2026-11-18,"Phoenix, AZ",KPHX,rapidly changing,74,73,1,55,51,4
-2026-11-18,"Atlanta, GA",KATL,stagnant,64,66,-2,38,41,-3
-2026-11-18,"San Francisco, CA",KSFO,rapidly changing,58,58,0,49,52,-3
-2026-11-18,"Minneapolis, MN",KMSP,moderate change,59,59,0,41,43,-2
-2026-11-18,"Washington, DC",KDCA,moderate change,63,66,-3,40,38,2
-2026-11-18,"Oklahoma City, OK",KOKC,moderate change,62,66,-4,38,37,1
-2026-11-18,"Seattle, WA",KSEA,stagnant,51,52,-1,41,37,4
-2026-11-18,"Las Vegas, NV",KLAS,rapidly changing,61,62,-1,46,43,3
-2026-11-18,"Boston, MA",KBOS,moderate change,62,65,-3,40,45,-5
-2026-11-18,"New Orleans, LA",KMSY,moderate change,68,70,-2,56,58,-2
-2026-11-18,"San Antonio, TX",KSAT,stagnant,68,71,-3,45,44,1
-2026-11-19,"Los Angeles, CA",KLAX,stagnant,66,67,-1,58,57,1
-2026-11-19,"New York City, NY",KNYC,moderate change,64,64,0,45,46,-1
-2026-11-19,"Miami, FL",KMIA,stagnant,80,82,-2,72,73,-1
-2026-11-19,"Chicago, IL",KORD,rapidly changing,65,66,-1,43,49,-6
-2026-11-19,"Dallas, TX",KDFW,moderate change,71,74,-3,48,48,0
-2026-11-19,"Austin, TX",KAUS,rapidly changing,71,73,-2,48,47,1
-2026-11-19,"Philadelphia, PA",KPHL,stagnant,64,68,-4,38,38,0
-2026-11-19,"Houston, TX",KIAH,moderate change,75,77,-2,53,54,-1
-2026-11-19,"Denver, CO",KDEN,rapidly changing,57,55,2,30,24,6
-2026-11-19,"Phoenix, AZ",KPHX,moderate change,72,76,-4,52,54,-2
-2026-11-19,"Atlanta, GA",KATL,moderate change,68,71,-3,46,51,-5
-2026-11-19,"San Francisco, CA",KSFO,rapidly changing,57,57,0,50,50,0
-2026-11-19,"Minneapolis, MN",KMSP,rapidly changing,58,55,3,39,43,-4
-2026-11-19,"Washington, DC",KDCA,stagnant,66,67,-1,40,38,2
-2026-11-19,"Oklahoma City, OK",KOKC,moderate change,64,69,-5,42,45,-3
-2026-11-19,"Seattle, WA",KSEA,moderate change,51,49,2,37,36,1
-2026-11-19,"Las Vegas, NV",KLAS,rapidly changing,60,57,3,45,52,-7
-2026-11-19,"Boston, MA",KBOS,rapidly changing,62,63,-1,43,45,-2
-2026-11-19,"New Orleans, LA",KMSY,moderate change,70,71,-1,60,62,-2
-2026-11-19,"San Antonio, TX",KSAT,moderate change,70,73,-3,51,51,0
-2026-11-20,"Los Angeles, CA",KLAX,rapidly changing,66,65,1,54,50,4
-2026-11-20,"New York City, NY",KNYC,moderate change,65,68,-3,50,51,-1
-2026-11-20,"Miami, FL",KMIA,stagnant,81,82,-1,72,72,0
-2026-11-20,"Chicago, IL",KORD,rapidly changing,67,68,-1,48,43,5
-2026-11-20,"Dallas, TX",KDFW,stagnant,73,76,-3,52,53,-1
-2026-11-20,"Austin, TX",KAUS,stagnant,76,75,1,52,46,6
-2026-11-20,"Philadelphia, PA",KPHL,moderate change,66,70,-4,42,41,1
-2026-11-20,"Houston, TX",KIAH,stagnant,76,77,-1,56,56,0
-2026-11-20,"Denver, CO",KDEN,stagnant,60,65,-5,34,34,0
-2026-11-20,"Phoenix, AZ",KPHX,rapidly changing,72,72,0,52,53,-1
-2026-11-20,"Atlanta, GA",KATL,stagnant,70,69,1,51,54,-3
-2026-11-20,"San Francisco, CA",KSFO,stagnant,55,57,-2,48,48,0
-2026-11-20,"Minneapolis, MN",KMSP,stagnant,66,65,1,43,40,3
-2026-11-20,"Washington, DC",KDCA,stagnant,66,71,-5,42,40,2
-2026-11-20,"Oklahoma City, OK",KOKC,stagnant,68,70,-2,49,48,1
-2026-11-20,"Seattle, WA",KSEA,stagnant,48,43,5,36,33,3
-2026-11-20,"Las Vegas, NV",KLAS,stagnant,59,60,-1,44,44,0
-2026-11-20,"Boston, MA",KBOS,stagnant,64,68,-4,45,47,-2
-2026-11-20,"New Orleans, LA",KMSY,stagnant,72,72,0,62,62,0
-2026-11-20,"San Antonio, TX",KSAT,stagnant,74,73,1,54,50,4
-2026-11-21,"Los Angeles, CA",KLAX,rapidly changing,68,68,0,49,48,1
-2026-11-21,"New York City, NY",KNYC,moderate change,65,65,0,50,49,1
-2026-11-21,"Miami, FL",KMIA,moderate change,84,82,2,72,69,3
-2026-11-21,"Chicago, IL",KORD,moderate change,70,69,1,46,51,-5
-2026-11-21,"Dallas, TX",KDFW,stagnant,75,73,2,55,59,-4
-2026-11-21,"Austin, TX",KAUS,moderate change,76,74,2,52,49,3
-2026-11-21,"Philadelphia, PA",KPHL,moderate change,67,66,1,44,42,2
-2026-11-21,"Houston, TX",KIAH,stagnant,78,79,-1,58,57,1
-2026-11-21,"Denver, CO",KDEN,rapidly changing,52,46,6,27,23,4
-2026-11-21,"Phoenix, AZ",KPHX,stagnant,71,69,2,49,50,-1
-2026-11-21,"Atlanta, GA",KATL,stagnant,65,62,3,52,54,-2
-2026-11-21,"San Francisco, CA",KSFO,stagnant,57,58,-1,46,43,3
-2026-11-21,"Minneapolis, MN",KMSP,stagnant,64,63,1,52,43,9
-2026-11-21,"Washington, DC",KDCA,stagnant,65,67,-2,46,43,3
-2026-11-21,"Oklahoma City, OK",KOKC,stagnant,68,67,1,54,52,2
-2026-11-21,"Seattle, WA",KSEA,stagnant,47,46,1,35,33,2
-2026-11-21,"Las Vegas, NV",KLAS,stagnant,57,57,0,40,41,-1
-2026-11-21,"Boston, MA",KBOS,stagnant,60,59,1,46,42,4
-2026-11-21,"New Orleans, LA",KMSY,stagnant,74,74,0,63,59,4
-2026-11-21,"San Antonio, TX",KSAT,stagnant,73,71,2,56,54,2
-2026-11-22,"Los Angeles, CA",KLAX,moderate change,67,68,-1,50,48,2
-2026-11-22,"New York City, NY",KNYC,moderate change,63,61,2,54,54,0
-2026-11-22,"Miami, FL",KMIA,moderate change,83,85,-2,71,72,-1
-2026-11-22,"Chicago, IL",KORD,rapidly changing,65,59,6,44,36,8
-2026-11-22,"Dallas, TX",KDFW,rapidly changing,68,67,1,54,47,7
-2026-11-22,"Austin, TX",KAUS,moderate change,73,73,0,52,52,0
-2026-11-22,"Philadelphia, PA",KPHL,rapidly changing,64,67,-3,49,52,-3
-2026-11-22,"Houston, TX",KIAH,moderate change,80,85,-5,59,58,1
-2026-11-22,"Denver, CO",KDEN,moderate change,47,45,2,24,14,10
-2026-11-22,"Phoenix, AZ",KPHX,moderate change,70,73,-3,47,49,-2
-2026-11-22,"Atlanta, GA",KATL,stagnant,64,61,3,54,55,-1
-2026-11-22,"San Francisco, CA",KSFO,rapidly changing,55,55,0,47,49,-2
-2026-11-22,"Minneapolis, MN",KMSP,rapidly changing,49,43,6,38,30,8
-2026-11-22,"Washington, DC",KDCA,moderate change,67,65,2,48,52,-4
-2026-11-22,"Oklahoma City, OK",KOKC,rapidly changing,63,60,3,44,41,3
-2026-11-22,"Seattle, WA",KSEA,moderate change,46,48,-2,35,42,-7
-2026-11-22,"Las Vegas, NV",KLAS,moderate change,58,57,1,40,43,-3
-2026-11-22,"Boston, MA",KBOS,moderate change,61,57,4,46,44,2
-2026-11-22,"New Orleans, LA",KMSY,moderate change,74,78,-4,61,59,2
-2026-11-22,"San Antonio, TX",KSAT,rapidly changing,72,73,-1,55,54,1
-2026-11-23,"Los Angeles, CA",KLAX,rapidly changing,68,67,1,52,54,-2
-2026-11-23,"New York City, NY",KNYC,moderate change,64,69,-5,52,50,2
-2026-11-23,"Miami, FL",KMIA,moderate change,80,77,3,68,68,0
-2026-11-23,"Chicago, IL",KORD,rapidly changing,49,43,6,36,28,8
-2026-11-23,"Dallas, TX",KDFW,moderate change,59,57,2,47,40,7
-2026-11-23,"Austin, TX",KAUS,rapidly changing,64,61,3,47,45,2
-2026-11-23,"Philadelphia, PA",KPHL,moderate change,67,69,-2,50,54,-4
-2026-11-23,"Houston, TX",KIAH,rapidly changing,73,63,10,57,55,2
-2026-11-23,"Denver, CO",KDEN,rapidly changing,42,40,2,20,25,-5
-2026-11-23,"Phoenix, AZ",KPHX,moderate change,71,70,1,48,50,-2
-2026-11-23,"Atlanta, GA",KATL,moderate change,66,68,-2,54,53,1
-2026-11-23,"San Francisco, CA",KSFO,moderate change,57,56,1,47,43,4
-2026-11-23,"Minneapolis, MN",KMSP,rapidly changing,38,30,8,24,22,2
-2026-11-23,"Washington, DC",KDCA,moderate change,66,71,-5,51,51,0
-2026-11-23,"Oklahoma City, OK",KOKC,rapidly changing,51,51,0,35,33,2
-2026-11-23,"Seattle, WA",KSEA,moderate change,50,54,-4,40,44,-4
-2026-11-23,"Las Vegas, NV",KLAS,rapidly changing,58,61,-3,42,43,-1
-2026-11-23,"Boston, MA",KBOS,moderate change,62,69,-7,50,48,2
-2026-11-23,"New Orleans, LA",KMSY,rapidly changing,71,68,3,62,58,4
-2026-11-23,"San Antonio, TX",KSAT,rapidly changing,65,64,1,50,47,3
-2026-11-24,"Los Angeles, CA",KLAX,moderate change,70,74,-4,54,52,2
-2026-11-24,"New York City, NY",KNYC,rapidly changing,59,51,8,44,39,5
-2026-11-24,"Miami, FL",KMIA,moderate change,79,79,0,67,68,-1
-2026-11-24,"Chicago, IL",KORD,rapidly changing,39,42,-3,27,25,2
-2026-11-24,"Dallas, TX",KDFW,moderate change,52,47,5,35,41,-6
-2026-11-24,"Austin, TX",KAUS,moderate change,56,53,3,42,42,0
-2026-11-24,"Philadelphia, PA",KPHL,rapidly changing,61,54,7,45,39,6
-2026-11-24,"Houston, TX",KIAH,moderate change,64,60,4,47,44,3
-2026-11-24,"Denver, CO",KDEN,moderate change,48,53,-5,22,18,4
-2026-11-24,"Phoenix, AZ",KPHX,rapidly changing,71,74,-3,47,48,-1
-2026-11-24,"Atlanta, GA",KATL,moderate change,62,65,-3,52,45,7
-2026-11-24,"San Francisco, CA",KSFO,moderate change,58,62,-4,48,45,3
-2026-11-24,"Minneapolis, MN",KMSP,moderate change,36,34,2,16,18,-2
-2026-11-24,"Washington, DC",KDCA,rapidly changing,62,53,9,44,40,4
-2026-11-24,"Oklahoma City, OK",KOKC,moderate change,45,42,3,29,31,-2
-2026-11-24,"Seattle, WA",KSEA,moderate change,54,60,-6,44,44,0
-2026-11-24,"Las Vegas, NV",KLAS,rapidly changing,60,63,-3,42,43,-1
-2026-11-24,"Boston, MA",KBOS,rapidly changing,59,48,11,44,34,10
-2026-11-24,"New Orleans, LA",KMSY,moderate change,62,59,3,57,55,2
-2026-11-24,"San Antonio, TX",KSAT,moderate change,58,54,4,42,41,1
-2026-11-25,"Los Angeles, CA",KLAX,moderate change,73,75,-2,55,54,1
-2026-11-25,"New York City, NY",KNYC,moderate change,49,45,4,36,35,1
-2026-11-25,"Miami, FL",KMIA,moderate change,78,73,5,71,70,1
-2026-11-25,"Chicago, IL",KORD,moderate change,42,42,0,27,33,-6
-2026-11-25,"Dallas, TX",KDFW,moderate change,55,54,1,34,34,0
-2026-11-25,"Austin, TX",KAUS,rapidly changing,59,58,1,38,33,5
-2026-11-25,"Philadelphia, PA",KPHL,moderate change,54,48,6,35,35,0
-2026-11-25,"Houston, TX",KIAH,rapidly changing,61,61,0,42,39,3
-2026-11-25,"Denver, CO",KDEN,rapidly changing,49,48,1,22,25,-3
-2026-11-25,"Phoenix, AZ",KPHX,stagnant,74,76,-2,49,52,-3
-2026-11-25,"Atlanta, GA",KATL,moderate change,57,55,2,47,44,3
-2026-11-25,"San Francisco, CA",KSFO,rapidly changing,60,62,-2,50,53,-3
-2026-11-25,"Minneapolis, MN",KMSP,moderate change,38,39,-1,19,26,-7
-2026-11-25,"Washington, DC",KDCA,moderate change,54,48,6,35,36,-1
-2026-11-25,"Oklahoma City, OK",KOKC,stagnant,45,46,-1,26,25,1
-2026-11-25,"Seattle, WA",KSEA,rapidly changing,58,60,-2,46,49,-3
-2026-11-25,"Las Vegas, NV",KLAS,moderate change,63,63,0,44,44,0
-2026-11-25,"Boston, MA",KBOS,rapidly changing,49,44,5,33,31,2
-2026-11-25,"New Orleans, LA",KMSY,moderate change,59,55,4,51,47,4
-2026-11-25,"San Antonio, TX",KSAT,rapidly changing,60,61,-1,39,35,4
-2026-11-26,"Los Angeles, CA",KLAX,moderate change,79,80,-1,54,54,0
-2026-11-26,"New York City, NY",KNYC,rapidly changing,50,52,-2,40,42,-2
-2026-11-26,"Miami, FL",KMIA,rapidly changing,80,79,1,68,66,2
-2026-11-26,"Chicago, IL",KORD,moderate change,43,45,-2,34,39,-5
-2026-11-26,"Dallas, TX",KDFW,rapidly changing,53,54,-1,30,34,-4
-2026-11-26,"Austin, TX",KAUS,rapidly changing,58,60,-2,30,33,-3
-2026-11-26,"Philadelphia, PA",KPHL,rapidly changing,52,57,-5,42,45,-3
-2026-11-26,"Houston, TX",KIAH,rapidly changing,62,61,1,34,39,-5
-2026-11-26,"Denver, CO",KDEN,moderate change,56,58,-2,25,27,-2
-2026-11-26,"Phoenix, AZ",KPHX,moderate change,76,80,-4,52,52,0
-2026-11-26,"Atlanta, GA",KATL,moderate change,51,50,1,42,37,5
-2026-11-26,"San Francisco, CA",KSFO,stagnant,62,64,-2,50,51,-1
-2026-11-26,"Minneapolis, MN",KMSP,moderate change,39,40,-1,22,22,0
-2026-11-26,"Washington, DC",KDCA,rapidly changing,56,57,-1,44,46,-2
-2026-11-26,"Oklahoma City, OK",KOKC,rapidly changing,47,47,0,24,28,-4
-2026-11-26,"Seattle, WA",KSEA,rapidly changing,59,55,4,50,49,1
-2026-11-26,"Las Vegas, NV",KLAS,moderate change,65,68,-3,44,44,0
-2026-11-26,"Boston, MA",KBOS,moderate change,46,49,-3,33,36,-3
-2026-11-26,"New Orleans, LA",KMSY,rapidly changing,56,58,-2,44,39,5
-2026-11-26,"San Antonio, TX",KSAT,rapidly changing,60,63,-3,33,34,-1
+target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_low,fc_precip,fc_pop,act_precip,err_precip
+2026-11-02,"Los Angeles, CA",KLAX,rapidly changing,69,73,-4,58,55,3,,,,
+2026-11-02,"New York City, NY",KNYC,moderate change,58,66,-8,43,43,0,,,,
+2026-11-02,"Miami, FL",KMIA,stagnant,82,85,-3,74,71,3,,,,
+2026-11-02,"Chicago, IL",KORD,stagnant,64,61,3,53,56,-3,,,,
+2026-11-02,"Dallas, TX",KDFW,moderate change,79,85,-6,62,65,-3,,,,
+2026-11-02,"Austin, TX",KAUS,stagnant,84,86,-2,62,64,-2,,,,
+2026-11-02,"Philadelphia, PA",KPHL,moderate change,64,66,-2,44,44,0,,,,
+2026-11-02,"Houston, TX",KIAH,stagnant,87,88,-1,66,66,0,,,,
+2026-11-02,"Denver, CO",KDEN,moderate change,62,52,10,43,42,1,,,,
+2026-11-02,"Phoenix, AZ",KPHX,moderate change,72,73,-1,63,59,4,,,,
+2026-11-02,"Atlanta, GA",KATL,moderate change,67,71,-4,54,55,-1,,,,
+2026-11-02,"San Francisco, CA",KSFO,rapidly changing,64,64,0,51,51,0,,,,
+2026-11-02,"Minneapolis, MN",KMSP,stagnant,69,66,3,54,57,-3,,,,
+2026-11-02,"Washington, DC",KDCA,stagnant,66,63,3,46,47,-1,,,,
+2026-11-02,"Oklahoma City, OK",KOKC,rapidly changing,69,74,-5,58,63,-5,,,,
+2026-11-02,"Seattle, WA",KSEA,moderate change,47,50,-3,42,35,7,,,,
+2026-11-02,"Las Vegas, NV",KLAS,stagnant,68,69,-1,55,52,3,,,,
+2026-11-02,"Boston, MA",KBOS,rapidly changing,53,71,-18,33,46,-13,,,,
+2026-11-02,"New Orleans, LA",KMSY,moderate change,78,78,0,72,71,1,,,,
+2026-11-02,"San Antonio, TX",KSAT,stagnant,80,83,-3,66,69,-3,,,,
+2026-11-03,"Los Angeles, CA",KLAX,moderate change,69,73,-4,55,57,-2,,,,
+2026-11-03,"New York City, NY",KNYC,stagnant,66,68,-2,43,52,-9,,,,
+2026-11-03,"Miami, FL",KMIA,stagnant,85,87,-2,72,75,-3,,,,
+2026-11-03,"Chicago, IL",KORD,rapidly changing,60,72,-12,58,61,-3,,,,
+2026-11-03,"Dallas, TX",KDFW,rapidly changing,78,77,1,64,60,4,,,,
+2026-11-03,"Austin, TX",KAUS,rapidly changing,77,83,-6,65,59,6,,,,
+2026-11-03,"Philadelphia, PA",KPHL,stagnant,66,71,-5,44,46,-2,,,,
+2026-11-03,"Houston, TX",KIAH,moderate change,84,88,-4,69,66,3,,,,
+2026-11-03,"Denver, CO",KDEN,moderate change,54,56,-2,41,37,4,,,,
+2026-11-03,"Phoenix, AZ",KPHX,rapidly changing,69,79,-10,52,59,-7,,,,
+2026-11-03,"Atlanta, GA",KATL,stagnant,70,72,-2,56,60,-4,,,,
+2026-11-03,"San Francisco, CA",KSFO,rapidly changing,61,66,-5,50,53,-3,,,,
+2026-11-03,"Minneapolis, MN",KMSP,stagnant,63,66,-3,57,53,4,,,,
+2026-11-03,"Washington, DC",KDCA,stagnant,63,73,-10,47,48,-1,,,,
+2026-11-03,"Oklahoma City, OK",KOKC,rapidly changing,70,64,6,62,49,13,,,,
+2026-11-03,"Seattle, WA",KSEA,moderate change,50,57,-7,39,44,-5,,,,
+2026-11-03,"Las Vegas, NV",KLAS,moderate change,67,67,0,49,52,-3,,,,
+2026-11-03,"Boston, MA",KBOS,moderate change,72,74,-2,49,54,-5,,,,
+2026-11-03,"New Orleans, LA",KMSY,stagnant,77,83,-6,70,71,-1,,,,
+2026-11-03,"San Antonio, TX",KSAT,rapidly changing,81,84,-3,68,61,7,,,,
+2026-11-04,"Los Angeles, CA",KLAX,rapidly changing,69,75,-6,59,57,2,,,,
+2026-11-04,"New York City, NY",KNYC,stagnant,58,72,-14,53,58,-5,,,,
+2026-11-04,"Miami, FL",KMIA,stagnant,86,85,1,72,76,-4,,,,
+2026-11-04,"Chicago, IL",KORD,rapidly changing,72,68,4,62,52,10,,,,
+2026-11-04,"Dallas, TX",KDFW,rapidly changing,48,76,-28,54,52,2,,,,
+2026-11-04,"Austin, TX",KAUS,stagnant,,79,,64,52,12,,,,
+2026-11-04,"Philadelphia, PA",KPHL,stagnant,70,75,-5,48,51,-3,,,,
+2026-11-04,"Houston, TX",KIAH,rapidly changing,71,80,-9,68,59,9,,,,
+2026-11-04,"Denver, CO",KDEN,rapidly changing,50,57,-7,33,30,3,,,,
+2026-11-04,"Phoenix, AZ",KPHX,stagnant,78,76,2,55,59,-4,,,,
+2026-11-04,"Atlanta, GA",KATL,moderate change,69,71,-2,62,65,-3,,,,
+2026-11-04,"San Francisco, CA",KSFO,rapidly changing,63,68,-5,58,57,1,,,,
+2026-11-04,"Minneapolis, MN",KMSP,stagnant,,53,,54,47,7,,,,
+2026-11-04,"Washington, DC",KDCA,stagnant,72,75,-3,51,55,-4,,,,
+2026-11-04,"Oklahoma City, OK",KOKC,rapidly changing,57,70,-13,52,44,8,,,,
+2026-11-04,"Seattle, WA",KSEA,moderate change,53,57,-4,49,41,8,,,,
+2026-11-04,"Las Vegas, NV",KLAS,rapidly changing,62,69,-7,40,50,-10,,,,
+2026-11-04,"Boston, MA",KBOS,stagnant,,77,,44,56,-12,,,,
+2026-11-04,"New Orleans, LA",KMSY,moderate change,77,81,-4,72,69,3,,,,
+2026-11-04,"San Antonio, TX",KSAT,stagnant,,78,,58,54,4,,,,
+2026-11-05,"Los Angeles, CA",KLAX,moderate change,67,78,-11,57,59,-2,,,,
+2026-11-05,"New York City, NY",KNYC,moderate change,72,72,0,52,62,-10,,,,
+2026-11-05,"Miami, FL",KMIA,stagnant,83,85,-2,75,74,1,,,,
+2026-11-05,"Chicago, IL",KORD,rapidly changing,56,53,3,53,44,9,,,,
+2026-11-05,"Dallas, TX",KDFW,rapidly changing,73,82,-9,51,52,-1,,,,
+2026-11-05,"Austin, TX",KAUS,stagnant,79,84,-5,51,51,0,,,,
+2026-11-05,"Philadelphia, PA",KPHL,stagnant,,74,,55,63,-8,,,,
+2026-11-05,"Houston, TX",KIAH,stagnant,79,83,-4,56,55,1,,,,
+2026-11-05,"Denver, CO",KDEN,stagnant,,58,,35,35,0,,,,
+2026-11-05,"Phoenix, AZ",KPHX,stagnant,75,79,-4,55,59,-4,,,,
+2026-11-05,"Atlanta, GA",KATL,rapidly changing,73,81,-8,68,66,2,,,,
+2026-11-05,"San Francisco, CA",KSFO,moderate change,65,72,-7,54,52,2,,,,
+2026-11-05,"Minneapolis, MN",KMSP,stagnant,55,51,4,46,37,9,,,,
+2026-11-05,"Washington, DC",KDCA,rapidly changing,68,73,-5,48,64,-16,,,,
+2026-11-05,"Oklahoma City, OK",KOKC,stagnant,,69,,43,48,-5,,,,
+2026-11-05,"Seattle, WA",KSEA,stagnant,56,58,-2,42,49,-7,,,,
+2026-11-05,"Las Vegas, NV",KLAS,stagnant,,69,,40,51,-11,,,,
+2026-11-05,"Boston, MA",KBOS,stagnant,,74,,53,59,-6,,,,
+2026-11-05,"New Orleans, LA",KMSY,stagnant,81,78,3,71,64,7,,,,
+2026-11-05,"San Antonio, TX",KSAT,moderate change,75,82,-7,52,56,-4,,,,
+2026-11-06,"Los Angeles, CA",KLAX,rapidly changing,61,83,-22,51,58,-7,,,,
+2026-11-06,"New York City, NY",KNYC,rapidly changing,69,70,-1,64,60,4,,,,
+2026-11-06,"Miami, FL",KMIA,stagnant,85,86,-1,72,73,-1,,,,
+2026-11-06,"Chicago, IL",KORD,stagnant,52,49,3,49,36,13,,,,
+2026-11-06,"Dallas, TX",KDFW,rapidly changing,67,73,-6,53,53,0,,,,
+2026-11-06,"Austin, TX",KAUS,moderate change,72,74,-2,56,55,1,,,,
+2026-11-06,"Philadelphia, PA",KPHL,stagnant,74,69,5,64,57,7,,,,
+2026-11-06,"Houston, TX",KIAH,moderate change,79,83,-4,58,60,-2,,,,
+2026-11-06,"Denver, CO",KDEN,stagnant,56,60,-4,34,35,-1,,,,
+2026-11-06,"Phoenix, AZ",KPHX,moderate change,63,78,-15,46,61,-15,,,,
+2026-11-06,"Atlanta, GA",KATL,stagnant,80,75,5,68,54,14,,,,
+2026-11-06,"San Francisco, CA",KSFO,moderate change,60,70,-10,56,52,4,,,,
+2026-11-06,"Minneapolis, MN",KMSP,rapidly changing,37,48,-11,35,31,4,,,,
+2026-11-06,"Washington, DC",KDCA,stagnant,,68,,65,59,6,,,,
+2026-11-06,"Oklahoma City, OK",KOKC,stagnant,69,55,14,50,42,8,,,,
+2026-11-06,"Seattle, WA",KSEA,rapidly changing,56,56,0,51,48,3,,,,
+2026-11-06,"Las Vegas, NV",KLAS,moderate change,67,72,-5,43,52,-9,,,,
+2026-11-06,"Boston, MA",KBOS,stagnant,72,67,5,60,62,-2,,,,
+2026-11-06,"New Orleans, LA",KMSY,moderate change,73,77,-4,66,61,5,,,,
+2026-11-06,"San Antonio, TX",KSAT,moderate change,76,74,2,57,56,1,,,,
+2026-11-07,"Los Angeles, CA",KLAX,rapidly changing,74,85,-11,46,57,-11,,,,
+2026-11-07,"New York City, NY",KNYC,rapidly changing,60,61,-1,65,49,16,,,,
+2026-11-07,"Miami, FL",KMIA,stagnant,80,87,-7,69,74,-5,,,,
+2026-11-07,"Chicago, IL",KORD,stagnant,,51,,32,33,-1,,,,
+2026-11-07,"Dallas, TX",KDFW,stagnant,75,69,6,55,50,5,,,,
+2026-11-07,"Austin, TX",KAUS,moderate change,63,70,-7,51,55,-4,,,,
+2026-11-07,"Philadelphia, PA",KPHL,rapidly changing,64,59,5,65,48,17,,,,
+2026-11-07,"Houston, TX",KIAH,stagnant,,81,,62,63,-1,,,,
+2026-11-07,"Denver, CO",KDEN,stagnant,60,65,-5,31,36,-5,,,,
+2026-11-07,"Phoenix, AZ",KPHX,moderate change,70,82,-12,53,61,-8,,,,
+2026-11-07,"Atlanta, GA",KATL,rapidly changing,71,68,3,47,47,0,,,,
+2026-11-07,"San Francisco, CA",KSFO,stagnant,69,72,-3,54,51,3,,,,
+2026-11-07,"Minneapolis, MN",KMSP,moderate change,44,56,-12,31,32,-1,,,,
+2026-11-07,"Washington, DC",KDCA,rapidly changing,67,62,5,64,47,17,,,,
+2026-11-07,"Oklahoma City, OK",KOKC,stagnant,52,59,-7,44,38,6,,,,
+2026-11-07,"Seattle, WA",KSEA,stagnant,55,62,-7,49,47,2,,,,
+2026-11-07,"Las Vegas, NV",KLAS,rapidly changing,47,74,-27,37,53,-16,,,,
+2026-11-07,"Boston, MA",KBOS,moderate change,63,63,0,57,49,8,,,,
+2026-11-07,"New Orleans, LA",KMSY,moderate change,66,73,-7,60,61,-1,,,,
+2026-11-07,"San Antonio, TX",KSAT,stagnant,74,69,5,56,57,-1,,,,
+2026-11-08,"Los Angeles, CA",KLAX,stagnant,82,88,-6,51,62,-11,,,,
+2026-11-08,"New York City, NY",KNYC,rapidly changing,58,60,-2,47,49,-2,,,,
+2026-11-08,"Miami, FL",KMIA,moderate change,82,85,-3,69,75,-6,,,,
+2026-11-08,"Chicago, IL",KORD,stagnant,51,61,-10,32,40,-8,,,,
+2026-11-08,"Dallas, TX",KDFW,rapidly changing,59,70,-11,50,56,-6,,,,
+2026-11-08,"Austin, TX",KAUS,rapidly changing,65,63,2,53,59,-6,,,,
+2026-11-08,"Philadelphia, PA",KPHL,rapidly changing,58,61,-3,40,47,-7,,,,
+2026-11-08,"Houston, TX",KIAH,stagnant,80,66,14,59,58,1,,,,
+2026-11-08,"Denver, CO",KDEN,stagnant,50,68,-18,26,37,-11,,,,
+2026-11-08,"Phoenix, AZ",KPHX,stagnant,82,83,-1,54,62,-8,,,,
+2026-11-08,"Atlanta, GA",KATL,moderate change,65,71,-6,44,44,0,,,,
+2026-11-08,"San Francisco, CA",KSFO,moderate change,61,69,-8,58,54,4,,,,
+2026-11-08,"Minneapolis, MN",KMSP,moderate change,58,57,1,38,42,-4,,,,
+2026-11-08,"Washington, DC",KDCA,stagnant,61,64,-3,42,46,-4,,,,
+2026-11-08,"Oklahoma City, OK",KOKC,stagnant,60,69,-9,39,36,3,,,,
+2026-11-08,"Seattle, WA",KSEA,rapidly changing,57,57,0,50,46,4,,,,
+2026-11-08,"Las Vegas, NV",KLAS,stagnant,,74,,32,52,-20,,,,
+2026-11-08,"Boston, MA",KBOS,rapidly changing,60,58,2,58,48,10,,,,
+2026-11-08,"New Orleans, LA",KMSY,moderate change,75,67,8,54,56,-2,,,,
+2026-11-08,"San Antonio, TX",KSAT,moderate change,64,64,0,57,60,-3,,,,
+2026-11-09,"Los Angeles, CA",KLAX,stagnant,84,86,-2,51,64,-13,,,,
+2026-11-09,"New York City, NY",KNYC,rapidly changing,55,58,-3,45,50,-5,,,,
+2026-11-09,"Miami, FL",KMIA,moderate change,81,85,-4,72,75,-3,,,,
+2026-11-09,"Chicago, IL",KORD,stagnant,61,60,1,40,39,1,,,,
+2026-11-09,"Dallas, TX",KDFW,moderate change,62,72,-10,49,55,-6,,,,
+2026-11-09,"Austin, TX",KAUS,moderate change,60,64,-4,58,59,-1,,,,
+2026-11-09,"Philadelphia, PA",KPHL,stagnant,,62,,37,48,-11,,,,
+2026-11-09,"Houston, TX",KIAH,stagnant,71,66,5,59,56,3,,,,
+2026-11-09,"Denver, CO",KDEN,stagnant,50,72,-22,30,41,-11,,,,
+2026-11-09,"Phoenix, AZ",KPHX,moderate change,51,83,-32,46,62,-16,,,,
+2026-11-09,"Atlanta, GA",KATL,stagnant,63,74,-11,46,45,1,,,,
+2026-11-09,"San Francisco, CA",KSFO,stagnant,,72,,57,54,3,,,,
+2026-11-09,"Minneapolis, MN",KMSP,stagnant,57,61,-4,40,38,2,,,,
+2026-11-09,"Washington, DC",KDCA,rapidly changing,56,66,-10,34,48,-14,,,,
+2026-11-09,"Oklahoma City, OK",KOKC,moderate change,62,71,-9,39,41,-2,,,,
+2026-11-09,"Seattle, WA",KSEA,stagnant,,55,,45,43,2,,,,
+2026-11-09,"Las Vegas, NV",KLAS,stagnant,74,73,1,43,52,-9,,,,
+2026-11-09,"Boston, MA",KBOS,rapidly changing,50,58,-8,43,48,-5,,,,
+2026-11-09,"New Orleans, LA",KMSY,moderate change,66,73,-7,59,59,0,,,,
+2026-11-09,"San Antonio, TX",KSAT,stagnant,,63,,58,57,1,,,,
+2026-11-10,"Los Angeles, CA",KLAX,stagnant,79,84,-5,60,62,-2,,,,
+2026-11-10,"New York City, NY",KNYC,rapidly changing,36,62,-26,36,48,-12,,,,
+2026-11-10,"Miami, FL",KMIA,stagnant,85,85,0,72,73,-1,,,,
+2026-11-10,"Chicago, IL",KORD,rapidly changing,58,66,-8,36,45,-9,,,,
+2026-11-10,"Dallas, TX",KDFW,stagnant,65,78,-13,58,59,-1,,,,
+2026-11-10,"Austin, TX",KAUS,rapidly changing,59,69,-10,57,56,1,,,,
+2026-11-10,"Philadelphia, PA",KPHL,stagnant,61,65,-4,44,46,-2,,,,
+2026-11-10,"Houston, TX",KIAH,rapidly changing,62,77,-15,59,58,1,,,,
+2026-11-10,"Denver, CO",KDEN,moderate change,44,69,-25,23,34,-11,,,,
+2026-11-10,"Phoenix, AZ",KPHX,stagnant,54,83,-29,44,62,-18,,,,
+2026-11-10,"Atlanta, GA",KATL,stagnant,73,74,-1,43,46,-3,,,,
+2026-11-10,"San Francisco, CA",KSFO,rapidly changing,68,73,-5,59,55,4,,,,
+2026-11-10,"Minneapolis, MN",KMSP,rapidly changing,54,61,-7,39,38,1,,,,
+2026-11-10,"Washington, DC",KDCA,rapidly changing,45,67,-22,35,42,-7,,,,
+2026-11-10,"Oklahoma City, OK",KOKC,stagnant,70,73,-3,46,50,-4,,,,
+2026-11-10,"Seattle, WA",KSEA,rapidly changing,59,60,-1,52,49,3,,,,
+2026-11-10,"Las Vegas, NV",KLAS,moderate change,64,75,-11,36,53,-17,,,,
+2026-11-10,"Boston, MA",KBOS,rapidly changing,36,56,-20,40,46,-6,,,,
+2026-11-10,"New Orleans, LA",KMSY,stagnant,73,79,-6,52,56,-4,,,,
+2026-11-10,"San Antonio, TX",KSAT,stagnant,63,63,0,58,60,-2,,,,
+2026-11-11,"Los Angeles, CA",KLAX,stagnant,82,83,-1,58,59,-1,,,,
+2026-11-11,"New York City, NY",KNYC,rapidly changing,61,63,-2,41,51,-10,,,,
+2026-11-11,"Miami, FL",KMIA,stagnant,84,84,0,74,76,-2,,,,
+2026-11-11,"Chicago, IL",KORD,rapidly changing,61,58,3,41,42,-1,,,,
+2026-11-11,"Dallas, TX",KDFW,moderate change,77,80,-3,58,56,2,,,,
+2026-11-11,"Austin, TX",KAUS,rapidly changing,69,75,-6,57,59,-2,,,,
+2026-11-11,"Philadelphia, PA",KPHL,rapidly changing,64,65,-1,41,44,-3,,,,
+2026-11-11,"Houston, TX",KIAH,rapidly changing,68,75,-7,61,60,1,,,,
+2026-11-11,"Denver, CO",KDEN,moderate change,63,64,-1,32,26,6,,,,
+2026-11-11,"Phoenix, AZ",KPHX,stagnant,82,84,-2,56,62,-6,,,,
+2026-11-11,"Atlanta, GA",KATL,moderate change,73,70,3,48,49,-1,,,,
+2026-11-11,"San Francisco, CA",KSFO,stagnant,72,67,5,56,54,2,,,,
+2026-11-11,"Minneapolis, MN",KMSP,rapidly changing,56,56,0,35,38,-3,,,,
+2026-11-11,"Washington, DC",KDCA,rapidly changing,66,69,-3,41,47,-6,,,,
+2026-11-11,"Oklahoma City, OK",KOKC,stagnant,72,72,0,52,47,5,,,,
+2026-11-11,"Seattle, WA",KSEA,rapidly changing,57,67,-10,54,52,2,,,,
+2026-11-11,"Las Vegas, NV",KLAS,stagnant,76,77,-1,47,53,-6,,,,
+2026-11-11,"Boston, MA",KBOS,rapidly changing,54,57,-3,42,46,-4,,,,
+2026-11-11,"New Orleans, LA",KMSY,rapidly changing,70,75,-5,56,61,-5,,,,
+2026-11-11,"San Antonio, TX",KSAT,rapidly changing,66,74,-8,57,59,-2,,,,
+2026-11-13,"Los Angeles, CA",KLAX,moderate change,68,69,-1,64,61,3,,,,
+2026-11-13,"New York City, NY",KNYC,moderate change,57,47,10,47,38,9,,,,
+2026-11-13,"Miami, FL",KMIA,rapidly changing,81,81,0,73,68,5,,,,
+2026-11-13,"Chicago, IL",KORD,rapidly changing,41,44,-3,34,34,0,,,,
+2026-11-13,"Dallas, TX",KDFW,moderate change,75,68,7,49,48,1,,,,
+2026-11-13,"Austin, TX",KAUS,stagnant,77,80,-3,50,46,4,,,,
+2026-11-13,"Philadelphia, PA",KPHL,rapidly changing,57,51,6,48,41,7,,,,
+2026-11-13,"Houston, TX",KIAH,moderate change,80,81,-1,50,52,-2,,,,
+2026-11-13,"Denver, CO",KDEN,stagnant,64,63,1,38,38,0,,,,
+2026-11-13,"Phoenix, AZ",KPHX,moderate change,82,74,8,56,61,-5,,,,
+2026-11-13,"Atlanta, GA",KATL,rapidly changing,62,53,9,48,40,8,,,,
+2026-11-13,"San Francisco, CA",KSFO,rapidly changing,65,64,1,58,55,3,,,,
+2026-11-13,"Minneapolis, MN",KMSP,rapidly changing,37,40,-3,28,24,4,,,,
+2026-11-13,"Washington, DC",KDCA,rapidly changing,56,52,4,46,41,5,,,,
+2026-11-13,"Oklahoma City, OK",KOKC,rapidly changing,62,56,6,42,39,3,,,,
+2026-11-13,"Seattle, WA",KSEA,rapidly changing,60,61,-1,52,49,3,,,,
+2026-11-13,"Las Vegas, NV",KLAS,moderate change,75,72,3,50,56,-6,,,,
+2026-11-13,"Boston, MA",KBOS,moderate change,51,47,4,47,36,11,,,,
+2026-11-13,"New Orleans, LA",KMSY,moderate change,74,68,6,56,55,1,,,,
+2026-11-13,"San Antonio, TX",KSAT,moderate change,76,78,-2,51,48,3,,,,
+2026-11-14,"Los Angeles, CA",KLAX,rapidly changing,68,70,-2,60,57,3,,,,
+2026-11-14,"New York City, NY",KNYC,moderate change,48,46,2,37,38,-1,,,,
+2026-11-14,"Miami, FL",KMIA,rapidly changing,77,71,6,71,64,7,,,,
+2026-11-14,"Chicago, IL",KORD,moderate change,44,47,-3,34,30,4,,,,
+2026-11-14,"Dallas, TX",KDFW,moderate change,67,64,3,44,47,-3,,,,
+2026-11-14,"Austin, TX",KAUS,rapidly changing,73,69,4,50,48,2,,,,
+2026-11-14,"Philadelphia, PA",KPHL,moderate change,50,48,2,38,40,-2,,,,
+2026-11-14,"Houston, TX",KIAH,moderate change,76,68,8,49,50,-1,,,,
+2026-11-14,"Denver, CO",KDEN,moderate change,59,53,6,36,35,1,,,,
+2026-11-14,"Phoenix, AZ",KPHX,moderate change,76,72,4,61,60,1,,,,
+2026-11-14,"Atlanta, GA",KATL,rapidly changing,54,55,-1,34,36,-2,,,,
+2026-11-14,"San Francisco, CA",KSFO,rapidly changing,65,64,1,57,52,5,,,,
+2026-11-14,"Minneapolis, MN",KMSP,moderate change,39,44,-5,25,25,0,,,,
+2026-11-14,"Washington, DC",KDCA,moderate change,54,53,1,40,43,-3,,,,
+2026-11-14,"Oklahoma City, OK",KOKC,moderate change,56,55,1,36,37,-1,,,,
+2026-11-14,"Seattle, WA",KSEA,rapidly changing,56,60,-4,49,46,3,,,,
+2026-11-14,"Las Vegas, NV",KLAS,moderate change,70,69,1,52,55,-3,,,,
+2026-11-14,"Boston, MA",KBOS,moderate change,47,46,1,37,35,2,,,,
+2026-11-14,"New Orleans, LA",KMSY,moderate change,66,59,7,49,48,1,,,,
+2026-11-14,"San Antonio, TX",KSAT,moderate change,77,69,8,50,51,-1,,,,
+2026-11-15,"Los Angeles, CA",KLAX,moderate change,70,72,-2,58,57,1,,,,
+2026-11-15,"New York City, NY",KNYC,rapidly changing,42,49,-7,33,41,-8,,,,
+2026-11-15,"Miami, FL",KMIA,rapidly changing,72,80,-8,66,61,5,,,,
+2026-11-15,"Chicago, IL",KORD,moderate change,45,52,-7,29,31,-2,,,,
+2026-11-15,"Dallas, TX",KDFW,moderate change,58,51,7,45,45,0,,,,
+2026-11-15,"Austin, TX",KAUS,rapidly changing,63,56,7,49,51,-2,,,,
+2026-11-15,"Philadelphia, PA",KPHL,rapidly changing,44,51,-7,33,39,-6,,,,
+2026-11-15,"Houston, TX",KIAH,rapidly changing,68,60,8,51,49,2,,,,
+2026-11-15,"Denver, CO",KDEN,moderate change,54,57,-3,34,37,-3,,,,
+2026-11-15,"Phoenix, AZ",KPHX,rapidly changing,70,77,-7,54,58,-4,,,,
+2026-11-15,"Atlanta, GA",KATL,rapidly changing,54,56,-2,30,32,-2,,,,
+2026-11-15,"San Francisco, CA",KSFO,rapidly changing,62,65,-3,56,53,3,,,,
+2026-11-15,"Minneapolis, MN",KMSP,moderate change,43,51,-8,24,27,-3,,,,
+2026-11-15,"Washington, DC",KDCA,rapidly changing,44,55,-11,33,43,-10,,,,
+2026-11-15,"Oklahoma City, OK",KOKC,moderate change,51,44,7,39,40,-1,,,,
+2026-11-15,"Seattle, WA",KSEA,moderate change,58,56,2,48,43,5,,,,
+2026-11-15,"Las Vegas, NV",KLAS,rapidly changing,67,68,-1,46,49,-3,,,,
+2026-11-15,"Boston, MA",KBOS,rapidly changing,43,51,-8,32,37,-5,,,,
+2026-11-15,"New Orleans, LA",KMSY,moderate change,66,59,7,45,49,-4,,,,
+2026-11-15,"San Antonio, TX",KSAT,rapidly changing,67,59,8,54,52,2,,,,
+2026-11-16,"Los Angeles, CA",KLAX,moderate change,68,72,-4,58,62,-4,,,,
+2026-11-16,"New York City, NY",KNYC,moderate change,47,55,-8,36,40,-4,,,,
+2026-11-16,"Miami, FL",KMIA,rapidly changing,79,81,-2,65,68,-3,,,,
+2026-11-16,"Chicago, IL",KORD,moderate change,53,53,0,32,32,0,,,,
+2026-11-16,"Dallas, TX",KDFW,moderate change,59,62,-3,44,47,-3,,,,
+2026-11-16,"Austin, TX",KAUS,rapidly changing,61,62,-1,49,45,4,,,,
+2026-11-16,"Philadelphia, PA",KPHL,moderate change,50,56,-6,38,36,2,,,,
+2026-11-16,"Houston, TX",KIAH,rapidly changing,62,67,-5,49,49,0,,,,
+2026-11-16,"Denver, CO",KDEN,stagnant,59,64,-5,36,32,4,,,,
+2026-11-16,"Phoenix, AZ",KPHX,stagnant,76,81,-5,56,58,-2,,,,
+2026-11-16,"Atlanta, GA",KATL,stagnant,57,58,-1,35,38,-3,,,,
+2026-11-16,"San Francisco, CA",KSFO,stagnant,60,59,1,53,51,2,,,,
+2026-11-16,"Minneapolis, MN",KMSP,stagnant,52,57,-5,32,32,0,,,,
+2026-11-16,"Washington, DC",KDCA,stagnant,55,58,-3,40,37,3,,,,
+2026-11-16,"Oklahoma City, OK",KOKC,stagnant,50,52,-2,38,41,-3,,,,
+2026-11-16,"Seattle, WA",KSEA,stagnant,54,52,2,44,40,4,,,,
+2026-11-16,"Las Vegas, NV",KLAS,stagnant,67,63,4,51,54,-3,,,,
+2026-11-16,"Boston, MA",KBOS,stagnant,47,52,-5,35,39,-4,,,,
+2026-11-16,"New Orleans, LA",KMSY,stagnant,61,61,0,49,52,-3,,,,
+2026-11-16,"San Antonio, TX",KSAT,stagnant,58,58,0,50,47,3,,,,
+2026-11-17,"Los Angeles, CA",KLAX,rapidly changing,69,67,2,58,56,2,,,,
+2026-11-17,"New York City, NY",KNYC,moderate change,55,57,-2,39,41,-2,,,,
+2026-11-17,"Miami, FL",KMIA,rapidly changing,78,81,-3,71,71,0,,,,
+2026-11-17,"Chicago, IL",KORD,moderate change,56,56,0,34,37,-3,,,,
+2026-11-17,"Dallas, TX",KDFW,stagnant,63,66,-3,41,41,0,,,,
+2026-11-17,"Austin, TX",KAUS,stagnant,66,67,-1,43,38,5,,,,
+2026-11-17,"Philadelphia, PA",KPHL,moderate change,57,58,-1,38,36,2,,,,
+2026-11-17,"Houston, TX",KIAH,stagnant,70,71,-1,45,46,-1,,,,
+2026-11-17,"Denver, CO",KDEN,moderate change,62,62,0,34,33,1,,,,
+2026-11-17,"Phoenix, AZ",KPHX,moderate change,79,72,7,57,58,-1,,,,
+2026-11-17,"Atlanta, GA",KATL,stagnant,59,64,-5,37,39,-2,,,,
+2026-11-17,"San Francisco, CA",KSFO,moderate change,57,60,-3,48,45,3,,,,
+2026-11-17,"Minneapolis, MN",KMSP,stagnant,53,56,-3,38,43,-5,,,,
+2026-11-17,"Washington, DC",KDCA,stagnant,60,60,0,39,39,0,,,,
+2026-11-17,"Oklahoma City, OK",KOKC,stagnant,58,60,-2,37,34,3,,,,
+2026-11-17,"Seattle, WA",KSEA,stagnant,52,52,0,40,39,1,,,,
+2026-11-17,"Las Vegas, NV",KLAS,stagnant,65,62,3,51,49,2,,,,
+2026-11-17,"Boston, MA",KBOS,stagnant,56,57,-1,36,38,-2,,,,
+2026-11-17,"New Orleans, LA",KMSY,stagnant,68,66,2,51,52,-1,,,,
+2026-11-17,"San Antonio, TX",KSAT,stagnant,66,67,-1,44,43,1,,,,
+2026-11-18,"Los Angeles, CA",KLAX,stagnant,66,69,-3,50,51,-1,,,,
+2026-11-18,"New York City, NY",KNYC,moderate change,61,64,-3,43,46,-3,,,,
+2026-11-18,"Miami, FL",KMIA,moderate change,79,78,1,72,70,2,,,,
+2026-11-18,"Chicago, IL",KORD,moderate change,61,61,0,39,38,1,,,,
+2026-11-18,"Dallas, TX",KDFW,moderate change,68,71,-3,43,43,0,,,,
+2026-11-18,"Austin, TX",KAUS,stagnant,68,72,-4,44,39,5,,,,
+2026-11-18,"Philadelphia, PA",KPHL,moderate change,62,66,-4,38,38,0,,,,
+2026-11-18,"Houston, TX",KIAH,moderate change,72,72,0,48,50,-2,,,,
+2026-11-18,"Denver, CO",KDEN,rapidly changing,58,59,-1,35,34,1,,,,
+2026-11-18,"Phoenix, AZ",KPHX,rapidly changing,74,73,1,55,51,4,,,,
+2026-11-18,"Atlanta, GA",KATL,stagnant,64,66,-2,38,41,-3,,,,
+2026-11-18,"San Francisco, CA",KSFO,rapidly changing,58,58,0,49,52,-3,,,,
+2026-11-18,"Minneapolis, MN",KMSP,moderate change,59,59,0,41,43,-2,,,,
+2026-11-18,"Washington, DC",KDCA,moderate change,63,66,-3,40,38,2,,,,
+2026-11-18,"Oklahoma City, OK",KOKC,moderate change,62,66,-4,38,37,1,,,,
+2026-11-18,"Seattle, WA",KSEA,stagnant,51,52,-1,41,37,4,,,,
+2026-11-18,"Las Vegas, NV",KLAS,rapidly changing,61,62,-1,46,43,3,,,,
+2026-11-18,"Boston, MA",KBOS,moderate change,62,65,-3,40,45,-5,,,,
+2026-11-18,"New Orleans, LA",KMSY,moderate change,68,70,-2,56,58,-2,,,,
+2026-11-18,"San Antonio, TX",KSAT,stagnant,68,71,-3,45,44,1,,,,
+2026-11-19,"Los Angeles, CA",KLAX,stagnant,66,67,-1,58,57,1,,,,
+2026-11-19,"New York City, NY",KNYC,moderate change,64,64,0,45,46,-1,,,,
+2026-11-19,"Miami, FL",KMIA,stagnant,80,82,-2,72,73,-1,,,,
+2026-11-19,"Chicago, IL",KORD,rapidly changing,65,66,-1,43,49,-6,,,,
+2026-11-19,"Dallas, TX",KDFW,moderate change,71,74,-3,48,48,0,,,,
+2026-11-19,"Austin, TX",KAUS,rapidly changing,71,73,-2,48,47,1,,,,
+2026-11-19,"Philadelphia, PA",KPHL,stagnant,64,68,-4,38,38,0,,,,
+2026-11-19,"Houston, TX",KIAH,moderate change,75,77,-2,53,54,-1,,,,
+2026-11-19,"Denver, CO",KDEN,rapidly changing,57,55,2,30,24,6,,,,
+2026-11-19,"Phoenix, AZ",KPHX,moderate change,72,76,-4,52,54,-2,,,,
+2026-11-19,"Atlanta, GA",KATL,moderate change,68,71,-3,46,51,-5,,,,
+2026-11-19,"San Francisco, CA",KSFO,rapidly changing,57,57,0,50,50,0,,,,
+2026-11-19,"Minneapolis, MN",KMSP,rapidly changing,58,55,3,39,43,-4,,,,
+2026-11-19,"Washington, DC",KDCA,stagnant,66,67,-1,40,38,2,,,,
+2026-11-19,"Oklahoma City, OK",KOKC,moderate change,64,69,-5,42,45,-3,,,,
+2026-11-19,"Seattle, WA",KSEA,moderate change,51,49,2,37,36,1,,,,
+2026-11-19,"Las Vegas, NV",KLAS,rapidly changing,60,57,3,45,52,-7,,,,
+2026-11-19,"Boston, MA",KBOS,rapidly changing,62,63,-1,43,45,-2,,,,
+2026-11-19,"New Orleans, LA",KMSY,moderate change,70,71,-1,60,62,-2,,,,
+2026-11-19,"San Antonio, TX",KSAT,moderate change,70,73,-3,51,51,0,,,,
+2026-11-20,"Los Angeles, CA",KLAX,rapidly changing,66,65,1,54,50,4,,,,
+2026-11-20,"New York City, NY",KNYC,moderate change,65,68,-3,50,51,-1,,,,
+2026-11-20,"Miami, FL",KMIA,stagnant,81,82,-1,72,72,0,,,,
+2026-11-20,"Chicago, IL",KORD,rapidly changing,67,68,-1,48,43,5,,,,
+2026-11-20,"Dallas, TX",KDFW,stagnant,73,76,-3,52,53,-1,,,,
+2026-11-20,"Austin, TX",KAUS,stagnant,76,75,1,52,46,6,,,,
+2026-11-20,"Philadelphia, PA",KPHL,moderate change,66,70,-4,42,41,1,,,,
+2026-11-20,"Houston, TX",KIAH,stagnant,76,77,-1,56,56,0,,,,
+2026-11-20,"Denver, CO",KDEN,stagnant,60,65,-5,34,34,0,,,,
+2026-11-20,"Phoenix, AZ",KPHX,rapidly changing,72,72,0,52,53,-1,,,,
+2026-11-20,"Atlanta, GA",KATL,stagnant,70,69,1,51,54,-3,,,,
+2026-11-20,"San Francisco, CA",KSFO,stagnant,55,57,-2,48,48,0,,,,
+2026-11-20,"Minneapolis, MN",KMSP,stagnant,66,65,1,43,40,3,,,,
+2026-11-20,"Washington, DC",KDCA,stagnant,66,71,-5,42,40,2,,,,
+2026-11-20,"Oklahoma City, OK",KOKC,stagnant,68,70,-2,49,48,1,,,,
+2026-11-20,"Seattle, WA",KSEA,stagnant,48,43,5,36,33,3,,,,
+2026-11-20,"Las Vegas, NV",KLAS,stagnant,59,60,-1,44,44,0,,,,
+2026-11-20,"Boston, MA",KBOS,stagnant,64,68,-4,45,47,-2,,,,
+2026-11-20,"New Orleans, LA",KMSY,stagnant,72,72,0,62,62,0,,,,
+2026-11-20,"San Antonio, TX",KSAT,stagnant,74,73,1,54,50,4,,,,
+2026-11-21,"Los Angeles, CA",KLAX,rapidly changing,68,68,0,49,48,1,,,,
+2026-11-21,"New York City, NY",KNYC,moderate change,65,65,0,50,49,1,,,,
+2026-11-21,"Miami, FL",KMIA,moderate change,84,82,2,72,69,3,,,,
+2026-11-21,"Chicago, IL",KORD,moderate change,70,69,1,46,51,-5,,,,
+2026-11-21,"Dallas, TX",KDFW,stagnant,75,73,2,55,59,-4,,,,
+2026-11-21,"Austin, TX",KAUS,moderate change,76,74,2,52,49,3,,,,
+2026-11-21,"Philadelphia, PA",KPHL,moderate change,67,66,1,44,42,2,,,,
+2026-11-21,"Houston, TX",KIAH,stagnant,78,79,-1,58,57,1,,,,
+2026-11-21,"Denver, CO",KDEN,rapidly changing,52,46,6,27,23,4,,,,
+2026-11-21,"Phoenix, AZ",KPHX,stagnant,71,69,2,49,50,-1,,,,
+2026-11-21,"Atlanta, GA",KATL,stagnant,65,62,3,52,54,-2,,,,
+2026-11-21,"San Francisco, CA",KSFO,stagnant,57,58,-1,46,43,3,,,,
+2026-11-21,"Minneapolis, MN",KMSP,stagnant,64,63,1,52,43,9,,,,
+2026-11-21,"Washington, DC",KDCA,stagnant,65,67,-2,46,43,3,,,,
+2026-11-21,"Oklahoma City, OK",KOKC,stagnant,68,67,1,54,52,2,,,,
+2026-11-21,"Seattle, WA",KSEA,stagnant,47,46,1,35,33,2,,,,
+2026-11-21,"Las Vegas, NV",KLAS,stagnant,57,57,0,40,41,-1,,,,
+2026-11-21,"Boston, MA",KBOS,stagnant,60,59,1,46,42,4,,,,
+2026-11-21,"New Orleans, LA",KMSY,stagnant,74,74,0,63,59,4,,,,
+2026-11-21,"San Antonio, TX",KSAT,stagnant,73,71,2,56,54,2,,,,
+2026-11-22,"Los Angeles, CA",KLAX,moderate change,67,68,-1,50,48,2,,,,
+2026-11-22,"New York City, NY",KNYC,moderate change,63,61,2,54,54,0,,,,
+2026-11-22,"Miami, FL",KMIA,moderate change,83,85,-2,71,72,-1,,,,
+2026-11-22,"Chicago, IL",KORD,rapidly changing,65,59,6,44,36,8,,,,
+2026-11-22,"Dallas, TX",KDFW,rapidly changing,68,67,1,54,47,7,,,,
+2026-11-22,"Austin, TX",KAUS,moderate change,73,73,0,52,52,0,,,,
+2026-11-22,"Philadelphia, PA",KPHL,rapidly changing,64,67,-3,49,52,-3,,,,
+2026-11-22,"Houston, TX",KIAH,moderate change,80,85,-5,59,58,1,,,,
+2026-11-22,"Denver, CO",KDEN,moderate change,47,45,2,24,14,10,,,,
+2026-11-22,"Phoenix, AZ",KPHX,moderate change,70,73,-3,47,49,-2,,,,
+2026-11-22,"Atlanta, GA",KATL,stagnant,64,61,3,54,55,-1,,,,
+2026-11-22,"San Francisco, CA",KSFO,rapidly changing,55,55,0,47,49,-2,,,,
+2026-11-22,"Minneapolis, MN",KMSP,rapidly changing,49,43,6,38,30,8,,,,
+2026-11-22,"Washington, DC",KDCA,moderate change,67,65,2,48,52,-4,,,,
+2026-11-22,"Oklahoma City, OK",KOKC,rapidly changing,63,60,3,44,41,3,,,,
+2026-11-22,"Seattle, WA",KSEA,moderate change,46,48,-2,35,42,-7,,,,
+2026-11-22,"Las Vegas, NV",KLAS,moderate change,58,57,1,40,43,-3,,,,
+2026-11-22,"Boston, MA",KBOS,moderate change,61,57,4,46,44,2,,,,
+2026-11-22,"New Orleans, LA",KMSY,moderate change,74,78,-4,61,59,2,,,,
+2026-11-22,"San Antonio, TX",KSAT,rapidly changing,72,73,-1,55,54,1,,,,
+2026-11-23,"Los Angeles, CA",KLAX,rapidly changing,68,67,1,52,54,-2,,,,
+2026-11-23,"New York City, NY",KNYC,moderate change,64,69,-5,52,50,2,,,,
+2026-11-23,"Miami, FL",KMIA,moderate change,80,77,3,68,68,0,,,,
+2026-11-23,"Chicago, IL",KORD,rapidly changing,49,43,6,36,28,8,,,,
+2026-11-23,"Dallas, TX",KDFW,moderate change,59,57,2,47,40,7,,,,
+2026-11-23,"Austin, TX",KAUS,rapidly changing,64,61,3,47,45,2,,,,
+2026-11-23,"Philadelphia, PA",KPHL,moderate change,67,69,-2,50,54,-4,,,,
+2026-11-23,"Houston, TX",KIAH,rapidly changing,73,63,10,57,55,2,,,,
+2026-11-23,"Denver, CO",KDEN,rapidly changing,42,40,2,20,25,-5,,,,
+2026-11-23,"Phoenix, AZ",KPHX,moderate change,71,70,1,48,50,-2,,,,
+2026-11-23,"Atlanta, GA",KATL,moderate change,66,68,-2,54,53,1,,,,
+2026-11-23,"San Francisco, CA",KSFO,moderate change,57,56,1,47,43,4,,,,
+2026-11-23,"Minneapolis, MN",KMSP,rapidly changing,38,30,8,24,22,2,,,,
+2026-11-23,"Washington, DC",KDCA,moderate change,66,71,-5,51,51,0,,,,
+2026-11-23,"Oklahoma City, OK",KOKC,rapidly changing,51,51,0,35,33,2,,,,
+2026-11-23,"Seattle, WA",KSEA,moderate change,50,54,-4,40,44,-4,,,,
+2026-11-23,"Las Vegas, NV",KLAS,rapidly changing,58,61,-3,42,43,-1,,,,
+2026-11-23,"Boston, MA",KBOS,moderate change,62,69,-7,50,48,2,,,,
+2026-11-23,"New Orleans, LA",KMSY,rapidly changing,71,68,3,62,58,4,,,,
+2026-11-23,"San Antonio, TX",KSAT,rapidly changing,65,64,1,50,47,3,,,,
+2026-11-24,"Los Angeles, CA",KLAX,moderate change,70,74,-4,54,52,2,,,,
+2026-11-24,"New York City, NY",KNYC,rapidly changing,59,51,8,44,39,5,,,,
+2026-11-24,"Miami, FL",KMIA,moderate change,79,79,0,67,68,-1,,,,
+2026-11-24,"Chicago, IL",KORD,rapidly changing,39,42,-3,27,25,2,,,,
+2026-11-24,"Dallas, TX",KDFW,moderate change,52,47,5,35,41,-6,,,,
+2026-11-24,"Austin, TX",KAUS,moderate change,56,53,3,42,42,0,,,,
+2026-11-24,"Philadelphia, PA",KPHL,rapidly changing,61,54,7,45,39,6,,,,
+2026-11-24,"Houston, TX",KIAH,moderate change,64,60,4,47,44,3,,,,
+2026-11-24,"Denver, CO",KDEN,moderate change,48,53,-5,22,18,4,,,,
+2026-11-24,"Phoenix, AZ",KPHX,rapidly changing,71,74,-3,47,48,-1,,,,
+2026-11-24,"Atlanta, GA",KATL,moderate change,62,65,-3,52,45,7,,,,
+2026-11-24,"San Francisco, CA",KSFO,moderate change,58,62,-4,48,45,3,,,,
+2026-11-24,"Minneapolis, MN",KMSP,moderate change,36,34,2,16,18,-2,,,,
+2026-11-24,"Washington, DC",KDCA,rapidly changing,62,53,9,44,40,4,,,,
+2026-11-24,"Oklahoma City, OK",KOKC,moderate change,45,42,3,29,31,-2,,,,
+2026-11-24,"Seattle, WA",KSEA,moderate change,54,60,-6,44,44,0,,,,
+2026-11-24,"Las Vegas, NV",KLAS,rapidly changing,60,63,-3,42,43,-1,,,,
+2026-11-24,"Boston, MA",KBOS,rapidly changing,59,48,11,44,34,10,,,,
+2026-11-24,"New Orleans, LA",KMSY,moderate change,62,59,3,57,55,2,,,,
+2026-11-24,"San Antonio, TX",KSAT,moderate change,58,54,4,42,41,1,,,,
+2026-11-25,"Los Angeles, CA",KLAX,moderate change,73,75,-2,55,54,1,,,,
+2026-11-25,"New York City, NY",KNYC,moderate change,49,45,4,36,35,1,,,,
+2026-11-25,"Miami, FL",KMIA,moderate change,78,73,5,71,70,1,,,,
+2026-11-25,"Chicago, IL",KORD,moderate change,42,42,0,27,33,-6,,,,
+2026-11-25,"Dallas, TX",KDFW,moderate change,55,54,1,34,34,0,,,,
+2026-11-25,"Austin, TX",KAUS,rapidly changing,59,58,1,38,33,5,,,,
+2026-11-25,"Philadelphia, PA",KPHL,moderate change,54,48,6,35,35,0,,,,
+2026-11-25,"Houston, TX",KIAH,rapidly changing,61,61,0,42,39,3,,,,
+2026-11-25,"Denver, CO",KDEN,rapidly changing,49,48,1,22,25,-3,,,,
+2026-11-25,"Phoenix, AZ",KPHX,stagnant,74,76,-2,49,52,-3,,,,
+2026-11-25,"Atlanta, GA",KATL,moderate change,57,55,2,47,44,3,,,,
+2026-11-25,"San Francisco, CA",KSFO,rapidly changing,60,62,-2,50,53,-3,,,,
+2026-11-25,"Minneapolis, MN",KMSP,moderate change,38,39,-1,19,26,-7,,,,
+2026-11-25,"Washington, DC",KDCA,moderate change,54,48,6,35,36,-1,,,,
+2026-11-25,"Oklahoma City, OK",KOKC,stagnant,45,46,-1,26,25,1,,,,
+2026-11-25,"Seattle, WA",KSEA,rapidly changing,58,60,-2,46,49,-3,,,,
+2026-11-25,"Las Vegas, NV",KLAS,moderate change,63,63,0,44,44,0,,,,
+2026-11-25,"Boston, MA",KBOS,rapidly changing,49,44,5,33,31,2,,,,
+2026-11-25,"New Orleans, LA",KMSY,moderate change,59,55,4,51,47,4,,,,
+2026-11-25,"San Antonio, TX",KSAT,rapidly changing,60,61,-1,39,35,4,,,,
+2026-11-26,"Los Angeles, CA",KLAX,moderate change,79,80,-1,54,54,0,,,,
+2026-11-26,"New York City, NY",KNYC,rapidly changing,50,52,-2,40,42,-2,,,,
+2026-11-26,"Miami, FL",KMIA,rapidly changing,80,79,1,68,66,2,,,,
+2026-11-26,"Chicago, IL",KORD,moderate change,43,45,-2,34,39,-5,,,,
+2026-11-26,"Dallas, TX",KDFW,rapidly changing,53,54,-1,30,34,-4,,,,
+2026-11-26,"Austin, TX",KAUS,rapidly changing,58,60,-2,30,33,-3,,,,
+2026-11-26,"Philadelphia, PA",KPHL,rapidly changing,52,57,-5,42,45,-3,,,,
+2026-11-26,"Houston, TX",KIAH,rapidly changing,62,61,1,34,39,-5,,,,
+2026-11-26,"Denver, CO",KDEN,moderate change,56,58,-2,25,27,-2,,,,
+2026-11-26,"Phoenix, AZ",KPHX,moderate change,76,80,-4,52,52,0,,,,
+2026-11-26,"Atlanta, GA",KATL,moderate change,51,50,1,42,37,5,,,,
+2026-11-26,"San Francisco, CA",KSFO,stagnant,62,64,-2,50,51,-1,,,,
+2026-11-26,"Minneapolis, MN",KMSP,moderate change,39,40,-1,22,22,0,,,,
+2026-11-26,"Washington, DC",KDCA,rapidly changing,56,57,-1,44,46,-2,,,,
+2026-11-26,"Oklahoma City, OK",KOKC,rapidly changing,47,47,0,24,28,-4,,,,
+2026-11-26,"Seattle, WA",KSEA,rapidly changing,59,55,4,50,49,1,,,,
+2026-11-26,"Las Vegas, NV",KLAS,moderate change,65,68,-3,44,44,0,,,,
+2026-11-26,"Boston, MA",KBOS,moderate change,46,49,-3,33,36,-3,,,,
+2026-11-26,"New Orleans, LA",KMSY,rapidly changing,56,58,-2,44,39,5,,,,
+2026-11-26,"San Antonio, TX",KSAT,rapidly changing,60,63,-3,33,34,-1,,,,
+2026-11-27,"Los Angeles, CA",KLAX,rapidly changing,80,82,-2,56,57,-1,,,0.0,
+2026-11-27,"New York City, NY",KNYC,rapidly changing,50,57,-7,46,45,1,,,0.26,
+2026-11-27,"Miami, FL",KMIA,moderate change,74,74,0,64,61,3,,,0.0,
+2026-11-27,"Chicago, IL",KORD,rapidly changing,44,47,-3,34,37,-3,,,0.21,
+2026-11-27,"Dallas, TX",KDFW,rapidly changing,64,69,-5,33,33,0,,,0.0,
+2026-11-27,"Austin, TX",KAUS,rapidly changing,66,69,-3,32,33,-1,,,0.0,
+2026-11-27,"Philadelphia, PA",KPHL,rapidly changing,55,59,-4,44,46,-2,,,0.11,
+2026-11-27,"Houston, TX",KIAH,rapidly changing,65,65,0,37,39,-2,,,0.0,
+2026-11-27,"Denver, CO",KDEN,moderate change,60,63,-3,30,39,-9,,,0.0,
+2026-11-27,"Phoenix, AZ",KPHX,moderate change,78,77,1,50,52,-2,,,,
+2026-11-27,"Atlanta, GA",KATL,rapidly changing,48,51,-3,37,38,-1,,,0.001,
+2026-11-27,"San Francisco, CA",KSFO,moderate change,62,64,-2,50,49,1,,,0.0,
+2026-11-27,"Minneapolis, MN",KMSP,stagnant,42,43,-1,20,21,-1,,,0.001,
+2026-11-27,"Washington, DC",KDCA,moderate change,58,55,3,45,47,-2,,,0.001,
+2026-11-27,"Oklahoma City, OK",KOKC,rapidly changing,58,65,-7,29,27,2,,,0.0,
+2026-11-27,"Seattle, WA",KSEA,rapidly changing,54,49,5,45,45,0,,,0.17,
+2026-11-27,"Las Vegas, NV",KLAS,moderate change,67,69,-2,46,46,0,,,0.0,
+2026-11-27,"Boston, MA",KBOS,rapidly changing,53,59,-6,44,47,-3,,,0.41,
+2026-11-27,"New Orleans, LA",KMSY,rapidly changing,58,56,2,38,40,-2,,,0.0,
+2026-11-27,"San Antonio, TX",KSAT,moderate change,65,67,-2,35,39,-4,,,0.0,
