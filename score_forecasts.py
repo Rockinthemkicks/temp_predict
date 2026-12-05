@@ -430,6 +430,15 @@ def main():
     if errors:
         body += "\n\nFETCH PROBLEMS:\n  " + "\n  ".join(errors)
 
+    # What learn.py adopted this morning (it runs just before this script).
+    try:
+        with open(ROOT / "model" / "learning_summary.txt") as f:
+            first, rest = f.readline().strip(), f.read()
+        if first == today.isoformat() and rest.strip():
+            body += "\n\n" + rest.rstrip()
+    except OSError:
+        pass
+
     print(body)
 
     marker = HISTORY_CSV.parent / "last_emailed.txt"

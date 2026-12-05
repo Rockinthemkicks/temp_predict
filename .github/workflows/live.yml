@@ -1,0 +1,56 @@
+name: Live forecast (hourly)
+on:
+  # Main trigger: cron-job.org calls the workflow_dispatch API every hour
+  # (about 10 minutes past, after the hourly weather reports come in).
+  # GitHub's own schedule is a backup; it often runs late or skips hours.
+  workflow_dispatch:
+  schedule:
+    - cron: "40 * * * *"
+
+permissions:
+  contents: write   # push the prediction log to the live-log branch
+  pages: write      # publish the page
+  id-token: write
+
+concurrency:
+  group: live-forecast
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests certifi
+      - name: Fetch the prediction log
+        run: |
+          (git fetch -q --depth 1 origin live-log && git show FETCH_HEAD:live_log.csv > live_log.csv) || { rm -f live_log.csv; echo "starting a new log"; }
+          cp model/weights.json site/weights.json 2>/dev/null || true
+      - run: python -u live_forecast.py --out site/latest.json --log live_log.csv
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Save the prediction log to the live-log branch
+        if: always()
+        run: |
+          [ -f live_log.csv ] || exit 0
+          mkdir -p /tmp/logrepo && cp live_log.csv /tmp/logrepo/
+          cd /tmp/logrepo
+          git init -q -b live-log
+          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin live-log; then git reset -q --soft FETCH_HEAD; fi
+          git add live_log.csv
+          git commit -q -m "Live predictions $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:live-log && exit 0; git fetch -q --depth 1 origin live-log && git reset -q --soft FETCH_HEAD; sleep 3; done
+          exit 1

@@ -182,7 +182,7 @@ REGIME_WEIGHTS_SCORECARD = {r: dict(REGIME_WEIGHTS_SCORECARD_ONE)
 #           official low for the day it starts, so at midnight lows are NBM.
 REGIME_WEIGHTS_NBM_ONE = {
     "nbm": 1.0,
-    "mos_gfs_nx_high": 1.0, "mos_gfs_nx_low": 0.25,
+    "mos_gfs_nx_high": 1.0, "mos_gfs_nx_low": 0.0,   # Dec 5: GFS lows ran +1.6F warm
     "raw_mos_high": 0.25, "raw_mos_low": 0.0,
     "delta": 0.02, "persistence": 0.0,
     "analog": 0.02, "dewpoint": 0.0,
@@ -947,15 +947,7 @@ def _pick(row, *names):
     return None
 
 
-def method_mos_official_maxmin(station, model="GFS", target_date=None):
-    label = f"{model} MOS official max/min"
-    target = (datetime.strptime(target_date, "%Y-%m-%d").date() if target_date
-              else effective_now().date() + timedelta(days=1))
-    mos = fetch_mos(station, model=model)
-    data = mos.get("data", [])
-    if data and model not in _logged_mos_fields:
-        _logged_mos_fields.add(model)
-        print(f"[{model} MOS fields] {sorted(data[0].keys())}", file=sys.stderr, flush=True)
+def _maxmin_from_rows(data, target):
     max_ftime = f"{target + timedelta(days=1)} 00:00"
     min_ftime = f"{target} 12:00"
     hi = lo = None
@@ -965,11 +957,50 @@ def method_mos_official_maxmin(station, model="GFS", target_date=None):
             hi = _pick(r, "n_x", "txn", "x_n", "tmax")
         elif ft == min_ftime:
             lo = _pick(r, "n_x", "txn", "x_n", "tmin")
+    return hi, lo
+
+
+def _fallback_runtimes(model, target):
+    """Earlier model runs that still contain the target day's overnight low.
+    Dec 5 2026: at midnight the newest NBM run on IEM often starts AFTER the
+    overnight low period began, so it leaves the low out (the Blend's low
+    was missing on 81 of 140 city-days Nov 29-Dec 4, and lows fell back to
+    weaker methods: 3.5F average miss instead of ~2.0F). The GFS 00Z run
+    never has it. The run from 00Z on the target day (NBM) or 18Z the day
+    before (GFS) does."""
+    base = datetime(target.year, target.month, target.day, tzinfo=timezone.utc)
+    hours = (0, -6, -12) if model.upper() == "NBS" else (-6, -12)
+    return [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%MZ") for h in hours]
+
+
+def method_mos_official_maxmin(station, model="GFS", target_date=None):
+    label = f"{model} MOS official max/min"
+    target = (datetime.strptime(target_date, "%Y-%m-%d").date() if target_date
+              else effective_now().date() + timedelta(days=1))
+    mos = fetch_mos(station, model=model)
+    data = mos.get("data", [])
+    if data and model not in _logged_mos_fields:
+        _logged_mos_fields.add(model)
+        print(f"[{model} MOS fields] {sorted(data[0].keys())}", file=sys.stderr, flush=True)
+    hi, lo = _maxmin_from_rows(data, target)
+    used = {"high": "latest" if hi is not None else None, "low": "latest" if lo is not None else None}
+    if hi is None or lo is None:
+        for rt in _fallback_runtimes(model, target):
+            try:
+                fhi, flo = _maxmin_from_rows(fetch_mos(station, model=model, runtime=rt).get("data", []), target)
+            except Exception:
+                continue
+            if hi is None and fhi is not None:
+                hi, used["high"] = fhi, rt
+            if lo is None and flo is not None:
+                lo, used["low"] = flo, rt
+            if hi is not None and lo is not None:
+                break
     if hi is None and lo is None:
-        return {"method": label, "error": f"no max/min rows for {target} (looked for {max_ftime}, {min_ftime})"}
+        return {"method": label, "error": f"no max/min rows for {target}"}
     if model.upper() == "NBS":
         label = "National Blend of Models"
-    return {"method": label, "forecast_high_f": hi, "forecast_low_f": lo}
+    return {"method": label, "forecast_high_f": hi, "forecast_low_f": lo, "runs_used": used}
 
 
 # ----------------------------------------------------------------------
@@ -1016,8 +1047,12 @@ GFS_QPF_CATEGORY_INCHES = {0: 0.0, 1: 0.04, 2: 0.17, 3: 0.37, 4: 0.72, 5: 1.4, 6
 # so it gets a small weight until the scorecard has graded it.
 PRECIP_WEIGHTS = {
     "amount": {"nbm": 1.0, "gfs_mos": 0.25, "open_meteo": 0.25},
-    "chance": {"nbm": 1.0, "gfs_mos": 1.0, "open_meteo": 0.25},
+    "chance": {"nbm": 1.0, "gfs_mos": 0.5, "open_meteo": 2.0},
 }
+# Dec 5 2026 (first live week, 133 graded city-days, 36 wet): Open-Meteo's
+# chance was the best calibrated (Brier 0.057 vs 0.097 NBM, 0.095 GFS), so
+# chance now leans on it: Brier 0.082 -> 0.056, rain/no-rain right 119 -> 126
+# of 133. Amount weights unchanged (refits did worse on held-out days).
 
 
 def std_offset_hours(station, lon):
@@ -2270,6 +2305,63 @@ def send_email(subject, body, to_addr, from_addr=None, app_password=None):
         server.sendmail(from_addr, [to_addr], msg.as_string())
 
 
+# ----------------------------------------------------------------------
+# Learned settings (model/weights.json, written each morning by learn.py)
+# ----------------------------------------------------------------------
+LEARNED = {"loaded": False, "city_shift": {"high": {}, "low": {}}}
+
+
+def apply_learned_model(path=None):
+    """Load the mix weights and corrections learn.py adopted. Anything
+    missing, malformed or out of range is ignored, so the hand-set values
+    above stay in charge."""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "model", "weights.json")
+    try:
+        with open(path) as f:
+            w = json.load(f)
+    except (OSError, ValueError):
+        return False
+
+    def ok(v):
+        return isinstance(v, (int, float)) and 0 <= v <= 5
+
+    try:
+        for side in ("high", "low"):
+            t = (w.get("temp") or {}).get(side) or {}
+            for regime in REGIME_WEIGHTS_NBM.values():
+                if ok(t.get("nbm")):
+                    regime[f"nbm_{side}"] = float(t["nbm"])
+                if ok(t.get("gfs")):
+                    regime[f"mos_gfs_nx_{side}"] = float(t["gfs"])
+                if ok(t.get("raw_mos")):
+                    regime[f"raw_mos_{side}"] = float(t["raw_mos"])
+        names = {"nbm": "nbm", "gfs": "gfs_mos", "om": "open_meteo"}
+        for kind in ("amount", "chance"):
+            pw = (w.get("precip") or {}).get(kind) or {}
+            vals = {names[k]: float(v) for k, v in pw.items() if k in names and ok(v)}
+            if vals and sum(vals.values()) > 0:
+                PRECIP_WEIGHTS[kind] = vals
+        for side in ("high", "low"):
+            cb = (w.get("city_bias") or {}).get(side) or {}
+            if cb.get("enabled"):
+                LEARNED["city_shift"][side] = {k: max(-4.0, min(4.0, float(v)))
+                                              for k, v in (cb.get("shift") or {}).items()}
+        LEARNED["live_bias"] = w.get("live_bias") or {}
+        LEARNED["loaded"] = True
+    except Exception as e:
+        print(f"Ignoring learned settings: {e}", file=sys.stderr)
+        return False
+    return True
+
+
+def learned_city_corrections():
+    out = {}
+    for side in ("high", "low"):
+        for stn, v in LEARNED["city_shift"].get(side, {}).items():
+            out.setdefault(stn, {})[side] = v
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description="Multi-method temperature forecasting tool")
     p.add_argument("--lat", type=float, default=None, help="Target latitude")
@@ -2345,7 +2437,7 @@ def main():
                 low_valid_hour=args.low_valid_hour, dewpoint_subtract=args.dewpoint_subtract,
                 upstream_station=args.upstream_station, regime_weights=args.regime_weights,
             )
-            corrections = {}
+            corrections = learned_city_corrections()
             if BIAS_CORRECTION_ENABLED and not os.environ.get("TEMP_FORECAST_NO_CORRECTION"):
                 try:
                     corrections = learn_bias_corrections()
@@ -2410,6 +2502,8 @@ def main():
         print(str(e), file=sys.stderr)
         sys.exit(1)
 
+
+apply_learned_model()
 
 if __name__ == "__main__":
     main()

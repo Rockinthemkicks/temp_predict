@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live City Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a station board you glance at between flights - calm, exact.
+   IDEA: an airport weather board; each city a row, numbers do the talking.
+   PICTURE: the board itself, today's high/low large, colored by temperature.
+   COLOUR/TYPE: white or deep night, ink, temperature scale for figures; Libre Franklin.
+   LAYOUT: header strip, search + favorites, one card per city; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1217);--card:light-dark(#fff,#161c23);--ink:light-dark(#14181d,#e8edf2);--mute:light-dark(#5d6873,#93a0ad);--line:light-dark(#e2e6ea,#26303a);--acc:light-dark(#0d7680,#4fc3cc)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:20px max(4vw,16px) 12px;max-width:1100px;margin:auto}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mute);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input[type=search]{flex:1 1 220px;font:16px inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+button{font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.name{font-weight:800;font-size:18px}
+.star{border:0;background:none;min-height:auto;padding:0 2px;font-size:20px;color:var(--mute)}
+.star[aria-pressed=true]{background:none;color:#e0a100}
+.time{color:var(--mute);font-size:13px;white-space:nowrap}
+.big{display:flex;gap:18px;align-items:flex-end;margin:8px 0 4px}
+.big div{display:flex;flex-direction:column}
+.lab{font-size:13px;color:var(--mute)}
+.num{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.facts{font-size:14px;color:var(--mute);display:grid;gap:2px}
+.facts b{color:var(--ink);font-weight:600}
+.tmr{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.tmr span{white-space:nowrap}
+.err{color:#b3261e;font-size:13px}
+.empty{color:var(--mute);padding:24px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Live high &amp; low forecast</h1>
+  <div class="sub" id="status">Loading the latest update…</div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Find a city" aria-label="Find a city">
+    <button id="favs" aria-pressed="false">Starred only</button>
+  </div>
+</header>
+<main id="list" aria-live="polite"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data=null, favOnly=false, favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));favOnly=localStorage.getItem('favOnly')==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('favs',JSON.stringify([...favs]));localStorage.setItem('favOnly',favOnly?'1':'0')}catch(e){}};
+const deg=v=>v==null?'–':Math.round(v)+'°';
+const inch=v=>v==null?'–':(v<0.005?'0"':v.toFixed(2)+'"');
+// temperature color: blue (cold) -> teal -> amber -> red (hot)
+const tcol=v=>{if(v==null)return'inherit';const s=[[10,'#3a5bd9'],[32,'#2b8fd6'],[50,'#0d9488'],[65,'#c98a00'],[80,'#e0622b'],[95,'#c0262d']];
+  for(let i=1;i<s.length;i++)if(v<=s[i][0])return s[i-1][1];return s[s.length-1][1]};
+function render(){
+  const list=$('#list'); if(!data){return}
+  const q=$('#q').value.trim().toLowerCase();
+  let cs=data.cities.filter(c=>!q||c.city.toLowerCase().includes(q));
+  if(favOnly) cs=cs.filter(c=>favs.has(c.station));
+  cs.sort((a,b)=>(favs.has(b.station)-favs.has(a.station)));
+  if(!cs.length){list.innerHTML=`<div class="empty">${favOnly?'No starred cities yet: tap ☆ on a city to star it.':'No city matches that search.'}</div>`;return}
+  list.innerHTML=cs.map(c=>{
+    const t=c.today||{}, m=c.tomorrow||{};
+    if(!c.today) return `<article class="card"><div class="name">${esc(c.city)}</div><div class="err">No update this hour: ${esc((c.errors||[]).join('; '))}</div></article>`;
+    const mid=(t.midnight_high!=null)?`Midnight forecast was ${deg(t.midnight_high)} / ${deg(t.midnight_low)}`:'';
+    const pr=`${inch(t.precip_so_far)} so far, ${inch(t.precip_expected)} expected${t.precip_chance_rest!=null?` · ${Math.round(t.precip_chance_rest)}% chance rest of day`:''}`;
+    return `<article class="card">
+      <div class="top"><div><button class="star" data-st="${esc(c.station)}" aria-pressed="${favs.has(c.station)}" aria-label="Star ${esc(c.city)}">${favs.has(c.station)?'★':'☆'}</button> <span class="name">${esc(c.city)}</span></div><span class="time">${esc(c.local_time)} local</span></div>
+      <div class="big">
+        <div><span class="lab">Today's high</span><span class="num" style="color:${tcol(t.high)}">${deg(t.high)}</span></div>
+        <div><span class="lab">Today's low</span><span class="num" style="color:${tcol(t.low)}">${deg(t.low)}</span></div>
+      </div>
+      <div class="facts">
+        <span>Now <b>${deg(t.current_temp)}</b>${t.current_time?` at ${esc(t.current_time)}`:''} · so far <b>${deg(t.high_so_far)}</b> / <b>${deg(t.low_so_far)}</b></span>
+        <span>${esc(mid)}</span>
+        <span>Precip: ${esc(pr)}</span>
+      </div>
+      <div class="tmr"><b>Tomorrow</b><span>High ${deg(m.high)}</span><span>Low ${deg(m.low)}</span><span>${inch(m.precip)}${m.precip_chance!=null?` · ${Math.round(m.precip_chance)}%`:''}</span></div>
+    </article>`}).join('');
+}
+async function load(){
+  try{
+    const r=await fetch('latest.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    data=await r.json();
+    const mins=Math.round((Date.now()-Date.parse(data.generated_utc))/60000);
+    $('#status').textContent=`Updated ${data.generated_mt} (${mins<1?'just now':mins+' min ago'}). Updates hourly; this page refreshes itself. "Today" is the official climate day (midnight to midnight, local standard time).`;
+    render();
+  }catch(e){$('#status').textContent='Could not load the latest update ('+e.message+'). Retrying in 5 minutes.'}
+}
+$('#q').addEventListener('input',render);
+$('#favs').setAttribute('aria-pressed',favOnly);
+$('#favs').addEventListener('click',()=>{favOnly=!favOnly;$('#favs').setAttribute('aria-pressed',favOnly);save();render()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const s=b.dataset.st;favs.has(s)?favs.delete(s):favs.add(s);save();render()});
+load(); setInterval(load,5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
