@@ -156,33 +156,46 @@ def _path(series, start, end):
     return [(t, v) for t, v in zip(series["time"], series["temp"]) if start <= t < end and v is not None]
 
 
-def predict_extreme(kind, series, day_start, day_end, now, obs, anchor):
-    """kind 'high' or 'low'. Returns (prediction, details)."""
-    full = _path(series, day_start, day_end)
+def predict_extreme(kind, series, day_start, day_end, now, obs, anchors):
+    """kind 'high' or 'low'. anchors: [(start, end, value)] -- the National
+    Blend's max or min for the period it covers. Each one sets the level of
+    the hourly path only inside its own period (NBM's max covers about 7 AM
+    to 7 PM local; its min covers 7 PM to 8 AM), so tonight's hours follow
+    TOMORROW's overnight low rather than this morning's."""
+    pick = max if kind == "high" else min
+    hours = [(t, v) for t, v in zip(series["time"], series["temp"]) if v is not None]
+    full = [(t, v) for t, v in hours if day_start <= t < day_end]
     if not full:
         return None, {"note": "no hourly forecast"}
-    pick = max if kind == "high" else min
-    model_extreme = pick(v for _, v in full)
-    shift = 0.0
-    if anchor is not None:
-        shift = max(-MAX_ANCHOR_SHIFT_F, min(MAX_ANCHOR_SHIFT_F, anchor - model_extreme))
+    shifts = []
+    for a_start, a_end, value in anchors:
+        seg = [v for t, v in hours if a_start <= t < a_end]
+        if value is None or not seg:
+            continue
+        shifts.append((a_start, a_end, max(-MAX_ANCHOR_SHIFT_F, min(MAX_ANCHOR_SHIFT_F, value - pick(seg)))))
+
+    def shift_at(t):
+        for a_start, a_end, sh in shifts:
+            if a_start <= t < a_end:
+                return sh
+        return 0.0
+
     gap, gap_time = 0.0, now
     if obs["current_temp"] is not None and obs["current_time"] is not None:
         t_obs = obs["current_time"]
-        near = min(full, key=lambda tv: abs((tv[0] - t_obs).total_seconds()))
+        near = min(hours, key=lambda tv: abs((tv[0] - t_obs).total_seconds()))
         if abs((near[0] - t_obs).total_seconds()) <= 2 * 3600:
-            gap, gap_time = obs["current_temp"] - (near[1] + shift), t_obs
-    ahead = [(t, v + shift + gap * math.exp(-max(0.0, (t - gap_time).total_seconds() / 3600) / NOWCAST_DECAY_H))
+            gap, gap_time = obs["current_temp"] - (near[1] + shift_at(near[0])), t_obs
+    ahead = [(t, v + shift_at(t) + gap * math.exp(-max(0.0, (t - gap_time).total_seconds() / 3600) / NOWCAST_DECAY_H))
              for t, v in full if t > now]
     so_far = obs["high_so_far"] if kind == "high" else obs["low_so_far"]
-    candidates = [v for _, v in ahead]
-    if so_far is not None:
-        candidates.append(so_far)
+    candidates = [v for _, v in ahead] + ([so_far] if so_far is not None else [])
     if not candidates:
         return None, {}
-    pred = pick(candidates)
-    return round(pred, 1), {"anchor": anchor, "shift": round(shift, 1), "gap_now": round(gap, 1),
-                            "expected_ahead": round(pick(v for _, v in ahead), 1) if ahead else None}
+    return round(pick(candidates), 1), {
+        "anchors": [(a.isoformat(), b.isoformat(), round(sh, 1)) for a, b, sh in shifts],
+        "gap_now": round(gap, 1),
+        "expected_ahead": round(pick(v for _, v in ahead), 1) if ahead else None}
 
 
 def rest_of_day_precip(series, now, day_end):
@@ -250,13 +263,17 @@ def run_city(city, series, now, midnight_rows):
         errors.append(f"observations: {e}")
 
     src_today = nbm_gfs(st, today)
-    nbm_today = src_today.get("nbm") or {}
+    tmr_src = nbm_gfs(st, tomorrow)
     cshift = tf.LEARNED["city_shift"]
-    def anchored(side):
-        v = nbm_today.get(f"forecast_{side}_f")
+    def anchored(src, side):
+        v = (src.get("nbm") or {}).get(f"forecast_{side}_f")
         return None if v is None else v + cshift.get(side, {}).get(st, 0.0)
-    hi_raw, hi_d = predict_extreme("high", series, day_start, day_end, now, obs, anchored("high"))
-    lo_raw, lo_d = predict_extreme("low", series, day_start, day_end, now, obs, anchored("low"))
+    H = lambda h: day_start + timedelta(hours=h)   # local standard clock hour on the climate day
+    hi_raw, hi_d = predict_extreme("high", series, day_start, day_end, now, obs,
+                                   [(H(7), H(19), anchored(src_today, "high"))])
+    lo_raw, lo_d = predict_extreme("low", series, day_start, day_end, now, obs,
+                                   [(H(-5), H(8), anchored(src_today, "low")),
+                                    (H(19), H(32), anchored(tmr_src, "low"))])
     # Learned lean by time of day (learn.py), never contradicting what has
     # already been observed. The raw values are what gets logged.
     hours_left = (day_end - now).total_seconds() / 3600
@@ -276,7 +293,6 @@ def run_city(city, series, now, midnight_rows):
     rest_amt, rest_pop = rest_of_day_precip(series, now, day_end)
     so_far_p = obs["precip_so_far"] or 0.0
 
-    tmr_src = nbm_gfs(st, tomorrow)
     tmr = blend_tomorrow(tmr_src)
     for side in ("high", "low"):
         if tmr[side] is not None:
@@ -302,6 +318,8 @@ def run_city(city, series, now, midnight_rows):
             "precip_expected": round(so_far_p + rest_amt, 2),
             "precip_chance_rest": rest_pop,
             "midnight_high": tf._to_float(mid.get("fc_high")), "midnight_low": tf._to_float(mid.get("fc_low")),
+            "nbm_high": (src_today.get("nbm") or {}).get("forecast_high_f"),
+            "nbm_low": (src_today.get("nbm") or {}).get("forecast_low_f"),
             "detail": {"high": hi_d, "low": lo_d},
         },
         "tomorrow": {
@@ -360,7 +378,7 @@ def main():
                 w.writerow([payload["generated_utc"], r["station"], t.get("date"), r.get("hours_left"),
                             t.get("raw_high"), t.get("raw_low"), t.get("high"), t.get("low"),
                             t.get("high_so_far"), t.get("low_so_far"),
-                            t.get("current_temp"), (d.get("high") or {}).get("anchor"), (d.get("low") or {}).get("anchor"),
+                            t.get("current_temp"), t.get("nbm_high"), t.get("nbm_low"),
                             t.get("precip_so_far"), t.get("precip_expected"), t.get("precip_chance_rest"),
                             m.get("high"), m.get("low"), m.get("precip"), m.get("precip_chance")])
     print(f"Wrote {args.out} ({len(results)} cities)", file=sys.stderr)
