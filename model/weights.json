@@ -1,0 +1,48 @@
+{
+ "city_bias": {
+  "high": {
+   "enabled": false,
+   "shift": {}
+  },
+  "low": {
+   "enabled": false,
+   "shift": {}
+  }
+ },
+ "graded_days_used": 11,
+ "live_bias": {
+  "high": {
+   "enabled": false,
+   "shift": {}
+  },
+  "low": {
+   "enabled": false,
+   "shift": {}
+  }
+ },
+ "precip": {
+  "amount": {
+   "gfs": 0.25,
+   "nbm": 1.0,
+   "om": 0.25
+  },
+  "chance": {
+   "gfs": 0,
+   "nbm": 0.5,
+   "om": 2.0
+  }
+ },
+ "temp": {
+  "high": {
+   "gfs": 1.0,
+   "nbm": 1.0,
+   "raw_mos": 0.25
+  },
+  "low": {
+   "gfs": 0.0,
+   "nbm": 1.0,
+   "raw_mos": 0.0
+  }
+ },
+ "updated": "2026-12-05"
+}
