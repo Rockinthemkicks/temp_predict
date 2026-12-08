@@ -19,3 +19,4 @@ Error trends down over weeks.
 
 ## Improvement notes
 - 2026-12-07: Workflow doc created with the Agent Handbook.
+- 2026-12-08: learn.py now also learns live_spread (typical miss of the live high/low by time left in the day, after the time-of-day lean) into weights.json. It only sets the width of the app's likely ranges; it never changes a forecast number. The app (site/index.html) now reads weights.json on every open and applies live_bias and live_spread.

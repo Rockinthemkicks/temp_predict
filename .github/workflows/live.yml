@@ -5,7 +5,7 @@ on:
   # GitHub's own schedule is a backup; it often runs late or skips hours.
   workflow_dispatch:
   schedule:
-    - cron: "40 * * * *"
+    - cron: "10,40 * * * *"   # twice an hour: GitHub skips many runs, and every run is learning data
 
 permissions:
   contents: write   # push the prediction log to the live-log branch

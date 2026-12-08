@@ -288,11 +288,10 @@ def bucket(hours_left):
     return None
 
 
-def learn_live(actual, today, notes):
-    if not os.path.exists(LIVE_LOG):
-        notes.append("Live forecast: no prediction log yet.")
-        return {"high": {"enabled": False, "shift": {}}, "low": {"enabled": False, "shift": {}}}
+def live_rows(actual, today):
     rows = []
+    if not os.path.exists(LIVE_LOG):
+        return rows
     with open(LIVE_LOG, newline="") as f:
         for r in csv.DictReader(f):
             d = r.get("target_date")
@@ -303,6 +302,14 @@ def learn_live(actual, today, notes):
             rows.append({"target_date": d, "b": bucket(hl), "station": r["station"],
                          "pred_high": num(r.get("pred_high")), "pred_low": num(r.get("pred_low")),
                          "act_high": num(h.get("act_high")), "act_low": num(h.get("act_low"))})
+    return rows
+
+
+def learn_live(actual, today, notes):
+    if not os.path.exists(LIVE_LOG):
+        notes.append("Live forecast: no prediction log yet.")
+        return {"high": {"enabled": False, "shift": {}}, "low": {"enabled": False, "shift": {}}}
+    rows = live_rows(actual, today)
     res = {}
     for side in ("high", "low"):
         rs = [r for r in rows if r[f"pred_{side}"] is not None and r[f"act_{side}"] is not None and r["b"]]
@@ -338,6 +345,33 @@ def learn_live(actual, today, notes):
 
 
 # ----------------------------------------------------------------------
+# 5. How wide the live page's "likely range" should be
+# ----------------------------------------------------------------------
+LIVE_SPREAD_MIN_N = 20       # graded hourly predictions needed in a time-of-day bucket
+LIVE_SPREAD_FLOOR = 0.8      # never claim more certainty than this (F)
+
+
+def learn_live_spread(actual, today, live_bias, notes):
+    """Typical miss (root-mean-square, F) of the live high/low by time left in
+    the day, after the learned time-of-day lean. This only sets how wide the
+    app's likely ranges are; it never changes a forecast number. Buckets with
+    too little graded data are left out and the app uses its built-in values."""
+    rows = live_rows(actual, today)
+    out = {}
+    for side in ("high", "low"):
+        sh = (live_bias.get(side) or {}).get("shift", {}) if (live_bias.get(side) or {}).get("enabled") else {}
+        by = defaultdict(list)
+        for r in rows:
+            if r["b"] and r[f"pred_{side}"] is not None and r[f"act_{side}"] is not None:
+                by[r["b"]].append(r[f"pred_{side}"] + sh.get(r["b"], 0.0) - r[f"act_{side}"])
+        out[side] = {b: round(max(LIVE_SPREAD_FLOOR, (sum(e * e for e in es) / len(es)) ** 0.5), 2)
+                     for b, es in by.items() if len(es) >= LIVE_SPREAD_MIN_N}
+        detail = ", ".join(f"{name} ±{out[side][name]:.1f}F" for _, _, name in LIVE_BUCKETS if name in out[side])
+        notes.append(f"Live {side} likely-range width: " + (detail or f"not enough graded updates yet (need {LIVE_SPREAD_MIN_N} per time slot)") + ".")
+    return out
+
+
+# ----------------------------------------------------------------------
 def main():
     today = datetime.now(timezone.utc).astimezone(__import__("zoneinfo").ZoneInfo("America/Denver")).date()
     os.makedirs(MODEL_DIR, exist_ok=True)
@@ -356,6 +390,7 @@ def main():
     new["precip"] = learn_precip(rows, cur["precip"], notes)
     new["city_bias"] = learn_city_bias(rows, new["temp"], today, notes)
     new["live_bias"] = learn_live(actual, today, notes)
+    new["live_spread"] = learn_live_spread(actual, today, new["live_bias"], notes)
 
     changed = {k for k in ("temp", "precip", "city_bias", "live_bias") if new[k] != cur[k]}
     new["updated"] = today.isoformat()

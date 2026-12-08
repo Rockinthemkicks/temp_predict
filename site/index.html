@@ -81,7 +81,7 @@ footer{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 40px;font-size:13px;
 <footer>
   "Today" is the official NWS climate day: midnight to midnight, local standard time, the same day the scorecard grades.
   Live estimate = the hottest/coldest of what's been observed so far and the expected hours still ahead (the hourly forecast, leveled to the midnight forecast and nudged toward the latest observation).
-  Likely ranges are rough, from about two weeks of graded live predictions; they cover about 8 in 10 outcomes.
+  The app learns: every morning the scorer grades yesterday, retrains the forecast mix, the time-of-day correction and how wide the likely ranges are, and the app picks that up the next time it opens. Likely ranges cover about 8 in 10 outcomes.
   Observations: NWS (api.weather.gov), hourly reports, so the official high/low can differ by a degree. Hourly path and rain: Open-Meteo.
 </footer>
 <script>
@@ -113,7 +113,12 @@ const CITIES=[
 ].map(([city,lat,lon,station,off,tz])=>({city,lat,lon,station,off,tz}));
 const H=3600e3, DECAY_H=6, MAX_SHIFT=8;
 // rough spread (deg F) of the live estimate vs the official value, by hours left in the climate day (Nov 29-Dec 6 live log)
+// fallback only: model/weights.json (retrained every morning by learn.py) replaces these once enough is graded
 const SIGMA={high:[2.8,3.4,4.1,4.1],low:[1.6,2.1,2.3,2.3]};
+const BUCKETS=[[18,25,'18-24 h left'],[12,18,'12-18 h left'],[6,12,'6-12 h left'],[0,6,'0-6 h left']];
+const bucketOf=h=>{for(const[a,b,n]of BUCKETS)if(h>=a&&h<b)return n;return null};
+let LEARNED=null;
+async function loadLearned(){try{LEARNED=await getJSON(REPO_RAW+'model/weights.json?t='+Date.now(),{cache:'no-store'})}catch(e){}}
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -196,7 +201,8 @@ function estimate(kind,path,day,now,obsSum,anchors){
 }
 function odds(kind,e,hoursLeft){
   const S=e.so,m=e.exp;if(m==null&&S==null)return[];
-  const sig=SIGMA[kind][Math.min(3,Math.floor(hoursLeft/6))];
+  const ls=LEARNED&&LEARNED.live_spread&&LEARNED.live_spread[kind];
+  const sig=(ls&&ls[bucketOf(hoursLeft)])||SIGMA[kind][Math.min(3,Math.floor(hoursLeft/6))];
   const cdf=v=>{if(m==null)return kind==='high'?(v>=S?1:0):(v>=S?1:0);
     const x=Phi((v-m)/sig);if(S==null)return x;return kind==='high'?(v>=S?x:0):(v>=S?1:x)};
   const c=e.value,out=[];
@@ -224,6 +230,10 @@ async function loadCity(c,path,now){
   r.high=estimate('high',r.path,day,now,r.sum,[{s:A(7),e:A(19),v:num(m.fc_high)}]);
   r.low=estimate('low',r.path,day,now,r.sum,[{s:A(-5),e:A(8),v:num(m.fc_low)}]);
   r.hoursLeft=Math.max(0,(day.end-now)/H);
+  // learned lean by time of day (learn.py), never contradicting what's already been observed
+  for(const side of['high','low']){const lb=LEARNED&&LEARNED.live_bias&&LEARNED.live_bias[side],e=r[side];
+    if(lb&&lb.enabled&&e.exp!=null){const sh=+((lb.shift||{})[bucketOf(r.hoursLeft)]||0);
+      if(sh){e.exp+=sh;e.lean=sh;const v=[e.exp,e.so].filter(x=>x!=null);e.value=side==='high'?Math.max(...v):Math.min(...v)}}}
   r.oh=odds('high',r.high,r.hoursLeft);r.ol=odds('low',r.low,r.hoursLeft);
   const rest=r.path.filter(p=>p.t>now&&p.t<=day.end);
   r.restP=rest.reduce((a,p)=>a+(p.p||0),0);
@@ -298,14 +308,14 @@ let busy=false,lastLoad=0;
 async function load(){
   if(busy)return;busy=true;const now=Date.now();
   $('#status').textContent='Getting the latest observations…';
-  let paths=[];
+  let paths=[];await loadLearned();
   try{paths=await hourlyAll()}catch(e){$('#status').textContent='Hourly forecast unavailable ('+e.message+'); showing observations only.'}
   let done=0;
   const order=[...CITIES].sort((a,b)=>favs.has(b.station)-favs.has(a.station));
   await pool(order,5,async c=>{await loadCity(c,paths[CITIES.indexOf(c)],now).catch(e=>{});done++;render();
     $('#status').textContent=`Updating… ${done} of ${CITIES.length} cities`});
   lastLoad=Date.now();busy=false;
-  $('#status').textContent=`Live as of ${fmtT(lastLoad,Intl.DateTimeFormat().resolvedOptions().timeZone)}. Refreshes when you open the app and every 10 minutes.`;
+  $('#status').textContent=`Live as of ${fmtT(lastLoad,Intl.DateTimeFormat().resolvedOptions().timeZone)}. Refreshes when you open the app and every 10 minutes.`+(LEARNED&&LEARNED.updated?` Model retrained ${LEARNED.updated} from ${LEARNED.graded_days_used} graded days.`:'');
 }
 $('#q').addEventListener('input',render);
 $('#favs').setAttribute('aria-pressed',favOnly);

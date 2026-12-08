@@ -11,3 +11,4 @@ The last agent to work here leaves notes for the next one: what it did, what's h
 - Not tested end-to-end here (data sites unreachable from the agent sandbox); check the next live/forecast run includes KEWR.
 - Rebuilt site/index.html as an installable app (PWA) that computes the live high/low/rain in the browser on open. City list is now in THREE places: temp_forecast.py DEFAULT_CITIES, live_forecast.py DISPLAY_TZ, site/index.html CITIES. Confidence spreads (SIGMA) are hardcoded from the Nov 29-Dec 6 live log; refit when more is graded.
 - Open issue: cron-job.org hourly dispatch for live.yml stopped after 2026-12-06 (owner must check the job/token on cron-job.org).
+- Closed the learning loop for the app: learn.py writes live_spread; the app reads model/weights.json (live_bias + live_spread) from GitHub on each open. live.yml schedule now :10 and :40.
