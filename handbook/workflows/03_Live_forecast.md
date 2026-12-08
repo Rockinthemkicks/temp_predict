@@ -18,3 +18,4 @@ Page updated hourly.
 
 ## Improvement notes
 - 2026-12-07: Workflow doc created with the Agent Handbook.
+- 2026-12-08: Owner asked for a real-time view she can open anytime, with precipitation, an hourly chart, likely ranges and midnight-vs-NWS comparison, installable as a phone app. site/index.html now computes today's live estimates in the browser on every open (NWS observations + Open-Meteo hourly path + the midnight forecast CSV from GitHub), the same method as live_forecast.py. It is a PWA (manifest + sw.js). The hourly job still logs predictions and deploys the page; the page no longer depends on it being on time. Cron-job.org dispatch has not fired since 2026-12-06 (only GitHub's schedule runs, a few times a day).

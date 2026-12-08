@@ -2,111 +2,319 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live City Forecast</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Forecast</title>
+<meta name="theme-color" content="#0e1217">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a station board you glance at between flights - calm, exact.
    IDEA: an airport weather board; each city a row, numbers do the talking.
-   PICTURE: the board itself, today's high/low large, colored by temperature.
+   PICTURE: per city, today's live high/low large, and the day's temperature trace with rain bars.
    COLOUR/TYPE: white or deep night, ink, temperature scale for figures; Libre Franklin.
    LAYOUT: header strip, search + favorites, one card per city; stacks on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1217);--card:light-dark(#fff,#161c23);--ink:light-dark(#14181d,#e8edf2);--mute:light-dark(#5d6873,#93a0ad);--line:light-dark(#e2e6ea,#26303a);--acc:light-dark(#0d7680,#4fc3cc)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1217);--card:light-dark(#fff,#161c23);--ink:light-dark(#14181d,#e8edf2);--mute:light-dark(#5d6873,#93a0ad);--line:light-dark(#e2e6ea,#26303a);--acc:light-dark(#0d7680,#4fc3cc);--rain:light-dark(#2b6fd6,#6aa5ff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{padding:20px max(4vw,16px) 12px;max-width:1100px;margin:auto}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.05;margin:0 0 6px;font-weight:800}
 .sub{color:var(--mute);font-size:14px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-input[type=search]{flex:1 1 220px;font:16px inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+input[type=search]{flex:1 1 200px;font:16px inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 button{font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-main{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+main{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .name{font-weight:800;font-size:18px}
 .star{border:0;background:none;min-height:auto;padding:0 2px;font-size:20px;color:var(--mute)}
 .star[aria-pressed=true]{background:none;color:#e0a100}
 .time{color:var(--mute);font-size:13px;white-space:nowrap}
-.big{display:flex;gap:18px;align-items:flex-end;margin:8px 0 4px}
-.big div{display:flex;flex-direction:column}
+.big{display:flex;gap:22px;align-items:flex-end;margin:8px 0 2px;flex-wrap:wrap}
+.big>div{display:flex;flex-direction:column}
 .lab{font-size:13px;color:var(--mute)}
 .num{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.facts{font-size:14px;color:var(--mute);display:grid;gap:2px}
-.facts b{color:var(--ink);font-weight:600}
-.tmr{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
-.tmr span{white-space:nowrap}
-.err{color:#b3261e;font-size:13px}
+.rng{font-size:13px;color:var(--mute);white-space:nowrap}
+.now{font-size:14px;color:var(--mute);margin:4px 0 6px}
+.now b{color:var(--ink);font-weight:600}
+.fig{position:relative;height:150px;margin:6px 0 4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.key i{display:inline-block;width:16px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:4px}
+.key i.d{border-top-style:dashed;border-color:var(--acc)}
+.key i.r{height:8px;width:8px;border:0;background:var(--rain);opacity:.7}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 4px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{border-top:0;color:var(--mute);font-weight:600;font-size:12px}
+tr.live td{font-weight:800}
+.rain{margin-top:10px;font-size:14px}
+.rain b{font-weight:600}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
+.odds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 3em;gap:6px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.bar span:last-child{text-align:right;color:var(--mute)}
+.bar div{height:10px;border-radius:3px;background:var(--acc)}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+.err{color:#d93025;font-size:13px}
 .empty{color:var(--mute);padding:24px 0}
+footer{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
 <header>
-  <h1>Live high &amp; low forecast</h1>
-  <div class="sub" id="status">Loading the latest update…</div>
+  <h1>Live high, low &amp; rain</h1>
+  <div class="sub" id="status">Loading live observations…</div>
   <div class="tools">
     <input type="search" id="q" placeholder="Find a city" aria-label="Find a city">
     <button id="favs" aria-pressed="false">Starred only</button>
+    <button id="refresh">Refresh</button>
   </div>
 </header>
 <main id="list" aria-live="polite"></main>
+<footer>
+  "Today" is the official NWS climate day: midnight to midnight, local standard time, the same day the scorecard grades.
+  Live estimate = the hottest/coldest of what's been observed so far and the expected hours still ahead (the hourly forecast, leveled to the midnight forecast and nudged toward the latest observation).
+  Likely ranges are rough, from about two weeks of graded live predictions; they cover about 8 in 10 outcomes.
+  Observations: NWS (api.weather.gov), hourly reports, so the official high/low can differ by a degree. Hourly path and rain: Open-Meteo.
+</footer>
 <script>
 {
+const REPO_RAW='https://raw.githubusercontent.com/Rockinthemkicks/temp_predict/main/';
+// name, lat, lon, station, hours behind UTC in standard time, display time zone
+const CITIES=[
+ ['Los Angeles, CA',34.0522,-118.2437,'KLAX',8,'America/Los_Angeles'],
+ ['New York City, NY',40.7128,-74.0060,'KNYC',5,'America/New_York'],
+ ['Miami, FL',25.7617,-80.1918,'KMIA',5,'America/New_York'],
+ ['Chicago, IL',41.8781,-87.6298,'KORD',6,'America/Chicago'],
+ ['Dallas, TX',32.7767,-96.7970,'KDFW',6,'America/Chicago'],
+ ['Austin, TX',30.2672,-97.7431,'KAUS',6,'America/Chicago'],
+ ['Philadelphia, PA',39.9526,-75.1652,'KPHL',5,'America/New_York'],
+ ['Houston, TX',29.7604,-95.3698,'KIAH',6,'America/Chicago'],
+ ['Denver, CO',39.7392,-104.9903,'KDEN',7,'America/Denver'],
+ ['Phoenix, AZ',33.4484,-112.0740,'KPHX',7,'America/Phoenix'],
+ ['Atlanta, GA',33.7490,-84.3880,'KATL',5,'America/New_York'],
+ ['San Francisco, CA',37.7749,-122.4194,'KSFO',8,'America/Los_Angeles'],
+ ['Minneapolis, MN',44.9778,-93.2650,'KMSP',6,'America/Chicago'],
+ ['Washington, DC',38.9072,-77.0369,'KDCA',5,'America/New_York'],
+ ['Oklahoma City, OK',35.4676,-97.5164,'KOKC',6,'America/Chicago'],
+ ['Seattle, WA',47.6062,-122.3321,'KSEA',8,'America/Los_Angeles'],
+ ['Las Vegas, NV',36.1699,-115.1398,'KLAS',8,'America/Los_Angeles'],
+ ['Boston, MA',42.3601,-71.0589,'KBOS',5,'America/New_York'],
+ ['New Orleans, LA',29.9511,-90.0715,'KMSY',6,'America/Chicago'],
+ ['San Antonio, TX',29.4241,-98.4936,'KSAT',6,'America/Chicago'],
+ ['Newark, NJ',40.6895,-74.1745,'KEWR',5,'America/New_York'],
+].map(([city,lat,lon,station,off,tz])=>({city,lat,lon,station,off,tz}));
+const H=3600e3, DECAY_H=6, MAX_SHIFT=8;
+// rough spread (deg F) of the live estimate vs the official value, by hours left in the climate day (Nov 29-Dec 6 live log)
+const SIGMA={high:[2.8,3.4,4.1,4.1],low:[1.6,2.1,2.3,2.3]};
+
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let data=null, favOnly=false, favs=new Set();
-try{favs=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));favOnly=localStorage.getItem('favOnly')==='1'}catch(e){}
-const save=()=>{try{localStorage.setItem('favs',JSON.stringify([...favs]));localStorage.setItem('favOnly',favOnly?'1':'0')}catch(e){}};
-const deg=v=>v==null?'–':Math.round(v)+'°';
-const inch=v=>v==null?'–':(v<0.005?'0"':v.toFixed(2)+'"');
-// temperature color: blue (cold) -> teal -> amber -> red (hot)
+const deg=v=>v==null||isNaN(v)?'–':Math.round(v)+'°';
+const inch=v=>v==null||isNaN(v)?'–':(v<0.005?'0"':v.toFixed(2)+'"');
+const pct=v=>v==null||isNaN(v)?'–':Math.round(v)+'%';
+const num=v=>{if(v==null||v===''||v==='M')return null;const n=+v;return isNaN(n)?null:n};
 const tcol=v=>{if(v==null)return'inherit';const s=[[10,'#3a5bd9'],[32,'#2b8fd6'],[50,'#0d9488'],[65,'#c98a00'],[80,'#e0622b'],[95,'#c0262d']];
   for(let i=1;i<s.length;i++)if(v<=s[i][0])return s[i-1][1];return s[s.length-1][1]};
-function render(){
-  const list=$('#list'); if(!data){return}
-  const q=$('#q').value.trim().toLowerCase();
-  let cs=data.cities.filter(c=>!q||c.city.toLowerCase().includes(q));
-  if(favOnly) cs=cs.filter(c=>favs.has(c.station));
-  cs.sort((a,b)=>(favs.has(b.station)-favs.has(a.station)));
-  if(!cs.length){list.innerHTML=`<div class="empty">${favOnly?'No starred cities yet: tap ☆ on a city to star it.':'No city matches that search.'}</div>`;return}
-  list.innerHTML=cs.map(c=>{
-    const t=c.today||{}, m=c.tomorrow||{};
-    if(!c.today) return `<article class="card"><div class="name">${esc(c.city)}</div><div class="err">No update this hour: ${esc((c.errors||[]).join('; '))}</div></article>`;
-    const mid=(t.midnight_high!=null)?`Midnight forecast was ${deg(t.midnight_high)} / ${deg(t.midnight_low)}`:'';
-    const pr=`${inch(t.precip_so_far)} so far, ${inch(t.precip_expected)} expected${t.precip_chance_rest!=null?` · ${Math.round(t.precip_chance_rest)}% chance rest of day`:''}`;
-    return `<article class="card">
-      <div class="top"><div><button class="star" data-st="${esc(c.station)}" aria-pressed="${favs.has(c.station)}" aria-label="Star ${esc(c.city)}">${favs.has(c.station)?'★':'☆'}</button> <span class="name">${esc(c.city)}</span></div><span class="time">${esc(c.local_time)} local</span></div>
-      <div class="big">
-        <div><span class="lab">Today's high</span><span class="num" style="color:${tcol(t.high)}">${deg(t.high)}</span></div>
-        <div><span class="lab">Today's low</span><span class="num" style="color:${tcol(t.low)}">${deg(t.low)}</span></div>
-      </div>
-      <div class="facts">
-        <span>Now <b>${deg(t.current_temp)}</b>${t.current_time?` at ${esc(t.current_time)}`:''} · so far <b>${deg(t.high_so_far)}</b> / <b>${deg(t.low_so_far)}</b></span>
-        <span>${esc(mid)}</span>
-        <span>Precip: ${esc(pr)}</span>
-      </div>
-      <div class="tmr"><b>Tomorrow</b><span>High ${deg(m.high)}</span><span>Low ${deg(m.low)}</span><span>${inch(m.precip)}${m.precip_chance!=null?` · ${Math.round(m.precip_chance)}%`:''}</span></div>
-    </article>`}).join('');
+const fmtT=(t,tz,o={hour:'numeric',minute:'2-digit'})=>new Intl.DateTimeFormat('en-US',{timeZone:tz,...o}).format(t);
+
+let favOnly=false,favs=new Set(),state={};
+try{favs=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));favOnly=localStorage.getItem('favOnly')==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('favs',JSON.stringify([...favs]));localStorage.setItem('favOnly',favOnly?'1':'0')}catch(e){}};
+
+async function getJSON(url,opt){const r=await fetch(url,opt);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+    else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const h=rows.shift()||[];return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}
+async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;await fn(items[k])}}))}
+
+// --- climate day for a city
+function climateDay(c,now){
+  const ls=new Date(now-c.off*H);
+  const date=ls.toISOString().slice(0,10);  // local standard date
+  const start=Date.UTC(ls.getUTCFullYear(),ls.getUTCMonth(),ls.getUTCDate())+c.off*H;
+  return {date,start,end:start+24*H};
 }
+const midnightCache={};
+async function midnight(date){
+  if(!midnightCache[date])midnightCache[date]=fetch(REPO_RAW+'forecasts/'+date+'.csv',{cache:'no-store'})
+    .then(r=>r.ok?r.text():'').then(t=>Object.fromEntries(parseCSV(t).map(r=>[r.station,r]))).catch(()=>({}));
+  return midnightCache[date];
+}
+async function hourlyAll(){
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+'&longitude='+CITIES.map(c=>c.lon).join(',')+
+    '&hourly=temperature_2m,precipitation,precipitation_probability&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=GMT&past_days=1&forecast_days=3';
+  let d=await getJSON(u);d=Array.isArray(d)?d:[d];
+  return d.map(x=>{const h=x.hourly||{};return(h.time||[]).map((t,i)=>({t:Date.parse(t+':00Z'),temp:h.temperature_2m[i],p:h.precipitation[i],pop:h.precipitation_probability[i]}))});
+}
+async function observations(c,start){
+  const d=await getJSON('https://api.weather.gov/stations/'+c.station+'/observations?start='+new Date(start).toISOString().replace(/\.\d+Z$/,'Z'),{headers:{Accept:'application/geo+json'}});
+  return (d.features||[]).map(f=>{const p=f.properties;const tc=p.temperature&&p.temperature.value;const pr=p.precipitationLastHour&&p.precipitationLastHour.value;
+    return {t:Date.parse(p.timestamp),temp:tc==null?null:tc*9/5+32,p:pr==null?null:pr/25.4}}).filter(o=>o.t>=start).sort((a,b)=>a.t-b.t);
+}
+async function nwsForecast(c,now){
+  const k='nwsfc:'+c.station;let url=null;
+  try{url=localStorage.getItem(k)}catch(e){}
+  if(!url){const p=await getJSON('https://api.weather.gov/points/'+c.lat.toFixed(4)+','+c.lon.toFixed(4));url=p.properties.forecast;try{localStorage.setItem(k,url)}catch(e){}}
+  const f=await getJSON(url);const per=(f.properties&&f.properties.periods)||[];
+  const today=fmtT(now,c.tz,{year:'numeric',month:'2-digit',day:'2-digit'});
+  const day=per.find(p=>p.isDaytime&&fmtT(Date.parse(p.startTime),c.tz,{year:'numeric',month:'2-digit',day:'2-digit'})===today);
+  const night=per.find(p=>!p.isDaytime);
+  const toF=p=>p?(p.temperatureUnit==='C'?p.temperature*9/5+32:p.temperature):null;
+  return {high:toF(day),tonight:toF(night),text:day?day.shortForecast:(night?night.shortForecast:''),
+    pop:day&&day.probabilityOfPrecipitation?day.probabilityOfPrecipitation.value:null};
+}
+
+// --- the live estimate (same method as live_forecast.py)
+function Phi(z){const t=1/(1+0.3275911*Math.abs(z)/Math.SQRT2),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-z*z/2);return z>=0?(1+y)/2:(1-y)/2}
+function estimate(kind,path,day,now,obsSum,anchors){
+  const pick=kind==='high'?Math.max:Math.min;
+  const pts=path.filter(p=>p.temp!=null);
+  const shifts=anchors.filter(a=>a.v!=null).map(a=>{const seg=pts.filter(p=>p.t>=a.s&&p.t<a.e).map(p=>p.temp);
+    return seg.length?{s:a.s,e:a.e,sh:Math.max(-MAX_SHIFT,Math.min(MAX_SHIFT,a.v-pick(...seg)))}:null}).filter(Boolean);
+  const shiftAt=t=>{for(const s of shifts)if(t>=s.s&&t<s.e)return s.sh;return 0};
+  let gap=0,gt=now;
+  if(obsSum.cur!=null&&pts.length){const near=pts.reduce((a,b)=>Math.abs(b.t-obsSum.curT)<Math.abs(a.t-obsSum.curT)?b:a);
+    if(Math.abs(near.t-obsSum.curT)<=2*H){gap=obsSum.cur-(near.temp+shiftAt(near.t));gt=obsSum.curT}}
+  const ahead=pts.filter(p=>p.t>now&&p.t>=day.start&&p.t<day.end).map(p=>({t:p.t,temp:p.temp+shiftAt(p.t)+gap*Math.exp(-Math.max(0,(p.t-gt)/H)/DECAY_H)}));
+  const so=kind==='high'?obsSum.hi:obsSum.lo;
+  const exp=ahead.length?pick(...ahead.map(a=>a.temp)):null;
+  const vals=[exp,so].filter(v=>v!=null);
+  return {value:vals.length?pick(...vals):null,ahead,exp,so};
+}
+function odds(kind,e,hoursLeft){
+  const S=e.so,m=e.exp;if(m==null&&S==null)return[];
+  const sig=SIGMA[kind][Math.min(3,Math.floor(hoursLeft/6))];
+  const cdf=v=>{if(m==null)return kind==='high'?(v>=S?1:0):(v>=S?1:0);
+    const x=Phi((v-m)/sig);if(S==null)return x;return kind==='high'?(v>=S?x:0):(v>=S?1:x)};
+  const c=e.value,out=[];
+  for(let d=Math.round(c)-10;d<=Math.round(c)+10;d++){const p=cdf(d+.5)-cdf(d-.5);if(p>0.005)out.push({d,p})}
+  return out;
+}
+function range80(bins){let c=0,lo=null,hi=null;for(const b of bins){const n=c+b.p;if(lo==null&&n>=0.1)lo=b.d;if(hi==null&&n>=0.9)hi=b.d;c=n}return lo==null?null:[lo,hi??lo]}
+
+function summarize(obs){
+  const temps=obs.filter(o=>o.temp!=null);
+  const per={};for(const o of obs){if(o.p==null)continue;const k=Math.floor((o.t+10*60e3)/H);per[k]=Math.max(per[k]||0,o.p)}
+  const pv=Object.values(per);const last=temps[temps.length-1];
+  return {hi:temps.length?Math.max(...temps.map(o=>o.temp)):null,lo:temps.length?Math.min(...temps.map(o=>o.temp)):null,
+    precip:pv.length?pv.reduce((a,b)=>a+b,0):(temps.length?0:null),cur:last?last.temp:null,curT:last?last.t:null};
+}
+
+async function loadCity(c,path,now){
+  const day=climateDay(c,now);const r={c,day,errors:[]};
+  const [obs,mid,nws]=await Promise.all([
+    observations(c,day.start).catch(e=>{r.errors.push('observations: '+e.message);return[]}),
+    midnight(day.date),
+    nwsForecast(c,now).catch(e=>{r.errors.push('NWS forecast: '+e.message);return null})]);
+  r.obs=obs;r.sum=summarize(obs);r.mid=mid[c.station]||null;r.nws=nws;r.path=path||[];
+  const m=r.mid||{},A=h=>day.start+h*H;
+  r.high=estimate('high',r.path,day,now,r.sum,[{s:A(7),e:A(19),v:num(m.fc_high)}]);
+  r.low=estimate('low',r.path,day,now,r.sum,[{s:A(-5),e:A(8),v:num(m.fc_low)}]);
+  r.hoursLeft=Math.max(0,(day.end-now)/H);
+  r.oh=odds('high',r.high,r.hoursLeft);r.ol=odds('low',r.low,r.hoursLeft);
+  const rest=r.path.filter(p=>p.t>now&&p.t<=day.end);
+  r.restP=rest.reduce((a,p)=>a+(p.p||0),0);
+  const pops=rest.map(p=>p.pop).filter(v=>v!=null);r.restPop=pops.length?Math.max(...pops):null;
+  state[c.station]=r;
+}
+
+function card(r){
+  const c=r.c,s=r.sum,m=r.mid||{},n=r.nws||{};
+  const rh=range80(r.oh),rl=range80(r.ol);
+  const total=(s.precip||0)+(r.restP||0);
+  const bars=(b)=>{const mx=Math.max(...b.map(x=>x.p),0.01);return b.filter(x=>x.p>=0.02).map(x=>`<div class="bar"><span>${x.d}°</span><div style="width:${(x.p/mx*100).toFixed(0)}%"></div><span>${Math.round(x.p*100)}%</span></div>`).join('')};
+  return `<article class="card">
+    <div class="top"><div><button class="star" data-st="${esc(c.station)}" aria-pressed="${favs.has(c.station)}" aria-label="Star ${esc(c.city)}">${favs.has(c.station)?'★':'☆'}</button> <span class="name">${esc(c.city)}</span></div><span class="time">${esc(fmtT(Date.now(),c.tz))} local</span></div>
+    <div class="big">
+      <div><span class="lab">Live high</span><span class="num" style="color:${tcol(r.high.value)}">${deg(r.high.value)}</span><span class="rng">${rh?(rh[0]===rh[1]?'locked in':`likely ${rh[0]}–${rh[1]}°`):''}</span></div>
+      <div><span class="lab">Live low</span><span class="num" style="color:${tcol(r.low.value)}">${deg(r.low.value)}</span><span class="rng">${rl?(rl[0]===rl[1]?'locked in':`likely ${rl[0]}–${rl[1]}°`):''}</span></div>
+      <div><span class="lab">Rain today</span><span class="num" style="color:var(--rain)">${inch(total)}</span><span class="rng">${r.restPop!=null?pct(r.restPop)+' chance rest of day':''}</span></div>
+    </div>
+    <div class="now">Now <b>${deg(s.cur)}</b>${s.curT?` at ${esc(fmtT(s.curT,c.tz))}`:''} · so far <b>${deg(s.hi)}</b> / <b>${deg(s.lo)}</b> · rain so far <b>${inch(s.precip)}</b>${n.text?` · NWS: ${esc(n.text)}`:''}</div>
+    <div class="fig" data-st="${esc(c.station)}" role="img" aria-label="Temperature and rain through today in ${esc(c.city)}"><svg></svg></div>
+    <div class="key"><span><i></i>observed</span><span><i class="d"></i>expected</span><span><i class="r"></i>rain per hour</span></div>
+    <table><thead><tr><th>Forecast</th><th>High</th><th>Low</th><th>Rain</th><th>Chance</th></tr></thead><tbody>
+      <tr class="live"><td>Live estimate</td><td>${deg(r.high.value)}</td><td>${deg(r.low.value)}</td><td>${inch(total)}</td><td>${pct(r.restPop)}</td></tr>
+      <tr><td>Your midnight forecast</td><td>${deg(num(m.fc_high))}</td><td>${deg(num(m.fc_low))}</td><td>${inch(num(m.fc_precip))}</td><td>${pct(num(m.fc_pop))}</td></tr>
+      <tr><td>NWS model blend (midnight)</td><td>${deg(num(m.nbm_high))}</td><td>${deg(num(m.nbm_low))}</td><td>${inch(num(m.nbm_precip))}</td><td>${pct(num(m.nbm_pop))}</td></tr>
+      <tr><td>NWS forecast now</td><td>${deg(n.high)}</td><td>${n.tonight!=null?deg(n.tonight)+'*':'–'}</td><td>–</td><td>${pct(n.pop)}</td></tr>
+    </tbody></table>
+    <div class="note">*NWS gives tonight's low, which may fall after this climate day ends.${r.mid?'':' Midnight forecast for this day isn\'t posted yet.'}</div>
+    <details><summary>Odds by degree</summary><div class="odds"><div><div class="lab">High</div>${bars(r.oh)}</div><div><div class="lab">Low</div>${bars(r.ol)}</div></div></details>
+    ${r.errors.length?`<div class="err">${esc(r.errors.join('; '))}</div>`:''}
+  </article>`;
+}
+
+function draw(fig){
+  const r=state[fig.dataset.st],svg=fig.querySelector('svg');if(!r||!svg)return;
+  const W=fig.clientWidth,Hh=fig.clientHeight;if(!W)return;
+  const d=r.day,now=Date.now(),L=30,R=8,T=8,B=18,ph=Hh-T-B;
+  const obs=r.obs.filter(o=>o.temp!=null),exp=[...r.high.ahead];
+  const vals=[...obs.map(o=>o.temp),...exp.map(e=>e.temp)];
+  if(!vals.length){svg.innerHTML='';return}
+  let y0=Math.floor(Math.min(...vals)-3),y1=Math.ceil(Math.max(...vals)+3);
+  const x=t=>L+(t-d.start)/(24*H)*(W-L-R),y=v=>T+(y1-v)/(y1-y0)*ph;
+  const rainPts=[...r.obs.filter(o=>o.p!=null).map(o=>({t:o.t,p:o.p})),...r.path.filter(p=>p.t>now&&p.t<=d.end&&p.p>0).map(p=>({t:p.t-H/2,p:p.p,f:1}))];
+  const pmax=Math.max(0.1,...rainPts.map(p=>p.p)),bw=Math.max(2,(W-L-R)/24-2);
+  let g='';
+  for(let h=0;h<=24;h+=6){const t=d.start+h*H,X=x(t);g+=`<line x1="${X}" x2="${X}" y1="${T}" y2="${T+ph}" stroke="var(--line)"/>`;
+    if(h<24||W>420)g+=`<text x="${X}" y="${Hh-4}" font-size="11" fill="var(--mute)" text-anchor="middle">${esc(fmtT(t,r.c.tz,{hour:'numeric'}).replace(' ','').toLowerCase())}</text>`}
+  const step=(y1-y0)>24?10:5;
+  for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${L-4}" y="${y(v)+4}" font-size="11" fill="var(--mute)" text-anchor="end">${v}°</text>`;
+  g+=rainPts.map(p=>{const h=p.p/pmax*ph*0.35;return`<rect x="${x(p.t)-bw/2}" y="${T+ph-h}" width="${bw}" height="${h}" fill="var(--rain)" opacity="${p.f?0.35:0.75}"/>`}).join('');
+  if(now>=d.start&&now<=d.end)g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${T}" y2="${T+ph}" stroke="var(--acc)" stroke-width="1.5"/>`;
+  if(obs.length)g+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${obs.map(o=>x(o.t).toFixed(1)+','+y(o.temp).toFixed(1)).join(' ')}"/>`;
+  const last=obs[obs.length-1],ex=(last?[{t:last.t,temp:last.temp}]:[]).concat(exp);
+  if(ex.length>1)g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4" points="${ex.map(o=>x(o.t).toFixed(1)+','+y(o.temp).toFixed(1)).join(' ')}"/>`;
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+
+function render(){
+  const list=$('#list'),q=$('#q').value.trim().toLowerCase();
+  let cs=CITIES.filter(c=>state[c.station]&&(!q||c.city.toLowerCase().includes(q)));
+  if(favOnly)cs=cs.filter(c=>favs.has(c.station));
+  cs.sort((a,b)=>favs.has(b.station)-favs.has(a.station));
+  ro.disconnect();
+  if(!cs.length){list.innerHTML=`<div class="empty">${favOnly?'No starred cities yet: tap ☆ on a city to star it.':(Object.keys(state).length?'No city matches that search.':'Loading…')}</div>`;return}
+  list.innerHTML=cs.map(c=>card(state[c.station])).join('');
+  list.querySelectorAll('.fig').forEach(f=>{ro.observe(f);draw(f)});
+}
+
+let busy=false,lastLoad=0;
 async function load(){
-  try{
-    const r=await fetch('latest.json?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    data=await r.json();
-    const mins=Math.round((Date.now()-Date.parse(data.generated_utc))/60000);
-    $('#status').textContent=`Updated ${data.generated_mt} (${mins<1?'just now':mins+' min ago'}). Updates hourly; this page refreshes itself. "Today" is the official climate day (midnight to midnight, local standard time).`;
-    render();
-  }catch(e){$('#status').textContent='Could not load the latest update ('+e.message+'). Retrying in 5 minutes.'}
+  if(busy)return;busy=true;const now=Date.now();
+  $('#status').textContent='Getting the latest observations…';
+  let paths=[];
+  try{paths=await hourlyAll()}catch(e){$('#status').textContent='Hourly forecast unavailable ('+e.message+'); showing observations only.'}
+  let done=0;
+  const order=[...CITIES].sort((a,b)=>favs.has(b.station)-favs.has(a.station));
+  await pool(order,5,async c=>{await loadCity(c,paths[CITIES.indexOf(c)],now).catch(e=>{});done++;render();
+    $('#status').textContent=`Updating… ${done} of ${CITIES.length} cities`});
+  lastLoad=Date.now();busy=false;
+  $('#status').textContent=`Live as of ${fmtT(lastLoad,Intl.DateTimeFormat().resolvedOptions().timeZone)}. Refreshes when you open the app and every 10 minutes.`;
 }
 $('#q').addEventListener('input',render);
 $('#favs').setAttribute('aria-pressed',favOnly);
 $('#favs').addEventListener('click',()=>{favOnly=!favOnly;$('#favs').setAttribute('aria-pressed',favOnly);save();render()});
+$('#refresh').addEventListener('click',load);
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const s=b.dataset.st;favs.has(s)?favs.delete(s):favs.add(s);save();render()});
-load(); setInterval(load,5*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+load();setInterval(()=>{if(!document.hidden)load()},10*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>2*60e3)load()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
