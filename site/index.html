@@ -229,7 +229,7 @@ async function loadCity(c,path,now){
   r.obs=obs;r.sum=summarize(obs);r.mid=mid[c.station]||null;r.nws=nws;r.path=path||[];
   const m=r.mid||{},A=h=>day.start+h*H;
   r.high=estimate('high',r.path,day,now,r.sum,[{s:A(7),e:A(19),v:num(m.fc_high)}]);
-  r.low=estimate('low',r.path,day,now,r.sum,[{s:A(-5),e:A(8),v:num(m.fc_low)}]);
+  r.low=estimate('low',r.path,day,now,r.sum,[{s:A(-5),e:A(8),v:num(m.fc_low)},{s:A(19),e:A(32),v:num(m.nbm_next_low)}]);
   r.hoursLeft=Math.max(0,(day.end-now)/H);
   // learned lean by time of day (learn.py), never contradicting what's already been observed
   for(const side of['high','low']){const lb=LEARNED&&LEARNED.live_bias&&LEARNED.live_bias[side],e=r[side];

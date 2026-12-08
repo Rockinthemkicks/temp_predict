@@ -46,3 +46,8 @@ Changed: temp
 - City corrections for lows: off (replay: 2.83F with vs 2.82F without).
 - Live highs: 2 graded days of hourly updates so far; learning starts at 5.
 - Live lows: 2 graded days of hourly updates so far; learning starts at 5.
+
+## 2026-12-08 (afternoon, added by Claude at the owner's request)
+Changed: late_low
+
+- Evening cold-front lows: ON -- held-out miss 1.88F vs 2.42F without (offset +5F; 127 city-days, 0 with tonight's low saved from the same run; the fallback uses the next day's later Blend run, so this test is slightly generous). learn.py re-checks this every morning and turns it off if it stops beating the forecast without it.

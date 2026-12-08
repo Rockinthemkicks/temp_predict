@@ -5,12 +5,20 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Lessons (active)
 
 - **#1** (2026-12-08, Claude (Manager)): The city list lives in three places (temp_forecast.py DEFAULT_CITIES, live_forecast.py DISPLAY_TZ, site/index.html CITIES); update all three when adding a city.
+- **#2** (2026-12-08, Claude (Manager)): The official low is the calendar (climate-day) minimum, but NBM's min is the overnight 7pm-8am period. On evening cold-front days the real low comes just before midnight; check tonight's min too.
 
 ## Recent problems
 
 - None.
 
 ## Reports (newest first)
+
+```
+[Claude (Manager)] Finished — 2026-12-08 15:15 · Workflow 02
+• Did: Found and fixed lows missing evening cold fronts (late_low); learned setting, on after beating held-out test
+• Next: Watch tomorrow's scorecard; learn.py re-tests it daily
+• Blocked: cron-job.org hourly trigger
+```
 
 ```
 [Claude (Manager)] Finished — 2026-12-08 10:29 · Workflow 02

@@ -58,6 +58,7 @@ DEFAULTS = {
                "chance": {"nbm": 1.0, "gfs": 0.5, "om": 2.0}},
     "city_bias": {"high": {"enabled": False, "shift": {}}, "low": {"enabled": False, "shift": {}}},
     "live_bias": {"high": {"enabled": False, "shift": {}}, "low": {"enabled": False, "shift": {}}},
+    "late_low": {"enabled": False, "offset": 6.0},
 }
 TEMP_COLS = {"nbm": "nbm_{s}", "gfs": "mos_gfs_nx_{s}", "raw_mos": "raw_mos_{s}"}
 PRECIP_COLS = {"amount": {"nbm": "nbm_precip", "gfs": "gfs_precip", "om": "om_precip"},
@@ -345,6 +346,49 @@ def learn_live(actual, today, notes):
 
 
 # ----------------------------------------------------------------------
+# 6. Evening cold fronts: low = min(usual low, tonight's Blend low + offset)
+# ----------------------------------------------------------------------
+LATE_LOW_OFFSETS = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0]
+
+
+def learn_late_low(rows, temp_w, cur, notes):
+    """Tonight's Blend minimum comes from the forecast's own nbm_next_low
+    column (saved from Dec 9 2026). For older days it falls back to the next
+    day's saved Blend low, which came from a run 24 h later -- slightly
+    better information than the midnight run had, so the test is a little
+    generous until enough days carry their own column."""
+    by_key = {(r["target_date"], r["station"]): r for r in rows}
+    data, own = [], 0
+    for r in rows:
+        base, act = temp_blend(r, "low", temp_w["low"]), r["act_low"]
+        nxt = num(r.get("nbm_next_low"))
+        if nxt is not None:
+            own += 1
+        else:
+            nd = (date.fromisoformat(r["target_date"]) + timedelta(days=1)).isoformat()
+            nr = by_key.get((nd, r["station"]))
+            nxt = num(nr.get("nbm_low")) if nr else None
+        if base is not None and act is not None and nxt is not None:
+            data.append({"target_date": r["target_date"], "base": base, "nxt": nxt, "act": act})
+    if len(days_of(data)) < MIN_DAYS:
+        notes.append(f"Evening cold-front lows: only {len(days_of(data))} usable days; off.")
+        return {"enabled": False, "offset": cur.get("offset", 6.0)}
+
+    def mae(sub, k):
+        if k is None:
+            return st.mean(abs(round(x["base"]) - x["act"]) for x in sub)
+        return st.mean(abs(round(min(x["base"], x["nxt"] + k)) - x["act"]) for x in sub)
+    cands = [None] + LATE_LOW_OFFSETS
+    off_score = mae(data, None)
+    cv = loo(data, cands, mae)
+    best = min(LATE_LOW_OFFSETS, key=lambda k: mae(data, k))
+    on = cv is not None and cv < off_score - TEMP_MARGIN_F and mae(data, best) < off_score
+    notes.append(f"Evening cold-front lows: {'ON' if on else 'off'} -- held-out miss {cv:.2f}F vs {off_score:.2f}F without "
+                 f"(offset {best:+.0f}F; {len(data)} city-days, {own} with tonight's low saved from the same run).")
+    return {"enabled": bool(on), "offset": best if on else cur.get("offset", 6.0)}
+
+
+# ----------------------------------------------------------------------
 # 5. How wide the live page's "likely range" should be
 # ----------------------------------------------------------------------
 LIVE_SPREAD_MIN_N = 20       # graded hourly predictions needed in a time-of-day bucket
@@ -390,9 +434,10 @@ def main():
     new["precip"] = learn_precip(rows, cur["precip"], notes)
     new["city_bias"] = learn_city_bias(rows, new["temp"], today, notes)
     new["live_bias"] = learn_live(actual, today, notes)
+    new["late_low"] = learn_late_low(rows, new["temp"], cur.get("late_low", {}), notes)
     new["live_spread"] = learn_live_spread(actual, today, new["live_bias"], notes)
 
-    changed = {k for k in ("temp", "precip", "city_bias", "live_bias") if new[k] != cur[k]}
+    changed = {k for k in ("temp", "precip", "city_bias", "live_bias", "late_low") if new[k] != cur[k]}
     new["updated"] = today.isoformat()
     new["graded_days_used"] = len(days_of(rows))
     with open(WEIGHTS, "w") as f:

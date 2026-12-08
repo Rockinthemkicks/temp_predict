@@ -10,6 +10,10 @@
   }
  },
  "graded_days_used": 13,
+ "late_low": {
+  "enabled": true,
+  "offset": 5.0
+ },
  "live_bias": {
   "high": {
    "enabled": false,

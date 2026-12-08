@@ -1000,7 +1000,16 @@ def method_mos_official_maxmin(station, model="GFS", target_date=None):
         return {"method": label, "error": f"no max/min rows for {target}"}
     if model.upper() == "NBS":
         label = "National Blend of Models"
-    return {"method": label, "forecast_high_f": hi, "forecast_low_f": lo, "runs_used": used}
+    # Tonight's overnight minimum (the period ending 12Z the NEXT day), from
+    # the same run. Dec 8 2026: when a cold front arrives in the evening the
+    # official low comes just before midnight, not in the morning; the
+    # morning-only minimum then runs ~5F warm. See LATE_LOW below.
+    try:
+        next_lo = _maxmin_from_rows(data, target + timedelta(days=1))[1]
+    except Exception:
+        next_lo = None
+    return {"method": label, "forecast_high_f": hi, "forecast_low_f": lo, "runs_used": used,
+            "next_low_f": next_lo}
 
 
 # ----------------------------------------------------------------------
@@ -1816,6 +1825,19 @@ def postprocess_results(results, corrections=None):
             if part and shift:
                 part["value_f"] = round(part["value_f"] + shift, 1)
                 syn["correction_" + k] = shift
+        # Evening cold front: the day's official low can come just before
+        # midnight. If tonight's Blend minimum (+ a learned offset for the
+        # warmer hours before midnight) is below the morning-based low, use it.
+        # Only on when learn.py has shown it beats the forecast without it.
+        ll = LEARNED.get("late_low") or {}
+        nxt = (rep.get("nbm") or {}).get("next_low_f")
+        lo = syn.get("low")
+        if ll.get("enabled") and lo and nxt is not None:
+            cand = round(float(nxt) + float(ll.get("offset", 6.0)), 1)
+            if cand < lo["value_f"]:
+                syn["late_low_from"] = lo["value_f"]
+                lo["value_f"] = cand
+                notes.append(f"low lowered for an evening cold front (tonight's Blend low {nxt:.0f}F)")
         hi, lo = syn.get("high"), syn.get("low")
         if hi and lo and hi["value_f"] < lo["value_f"] + MIN_HIGH_LOW_GAP_F:
             # Impossible pair (e.g. Dallas 48/54 on Nov 4). Fall back to the
@@ -1860,6 +1882,7 @@ def _method_values(rep):
         "nbm_high": g("nbm", "forecast_high_f"),
         "nbm_low": g("nbm", "forecast_low_f"),
         **_precip_values(rep),
+        "nbm_next_low": g("nbm", "next_low_f"),
     }
 
 
@@ -2348,6 +2371,10 @@ def apply_learned_model(path=None):
                 LEARNED["city_shift"][side] = {k: max(-4.0, min(4.0, float(v)))
                                               for k, v in (cb.get("shift") or {}).items()}
         LEARNED["live_bias"] = w.get("live_bias") or {}
+        ll = w.get("late_low") or {}
+        off = ll.get("offset")
+        if isinstance(off, (int, float)) and 0 <= off <= 15:
+            LEARNED["late_low"] = {"enabled": bool(ll.get("enabled")), "offset": float(off)}
         LEARNED["loaded"] = True
     except Exception as e:
         print(f"Ignoring learned settings: {e}", file=sys.stderr)
