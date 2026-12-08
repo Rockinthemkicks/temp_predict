@@ -9,7 +9,7 @@
    "shift": {}
   }
  },
- "graded_days_used": 12,
+ "graded_days_used": 13,
  "live_bias": {
   "high": {
    "enabled": false,
@@ -39,10 +39,10 @@
    "raw_mos": 0.1
   },
   "low": {
-   "gfs": 0.0,
+   "gfs": 0.25,
    "nbm": 1.0,
-   "raw_mos": 0.0
+   "raw_mos": 0
   }
  },
- "updated": "2026-12-07"
+ "updated": "2026-12-08"
 }

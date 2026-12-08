@@ -34,3 +34,15 @@ Changed: precip, temp
 - City corrections for lows: off (replay: 2.55F with vs 2.51F without).
 - Live highs: 1 graded days of hourly updates so far; learning starts at 5.
 - Live lows: 1 graded days of hourly updates so far; learning starts at 5.
+
+## 2026-12-08
+Changed: temp
+
+- Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.53F average miss, 260 city-days; best alternative 1.55F on held-out days).
+- Lows: switched mix to Blend 1, GFS MOS 0.25 -- held-out miss 2.38F vs 2.43F now (169 city-days).
+- Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.065; alternative 0.066 held out; 171 city-days, 57 wet).
+- Precip amount (average miss): current GFS MOS 0.5, Blend 0.5 still best (0.071"; alternative 0.075" held out; 171 city-days, 57 wet).
+- City corrections for highs: off (replay: 1.55F with vs 1.54F without).
+- City corrections for lows: off (replay: 2.83F with vs 2.82F without).
+- Live highs: 2 graded days of hourly updates so far; learning starts at 5.
+- Live lows: 2 graded days of hourly updates so far; learning starts at 5.

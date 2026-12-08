@@ -13,6 +13,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-08 07:31 · Workflow 02
+• Did:
+   – graded saved forecasts against official NWS highs/lows
+   – emailed the morning scorecard
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-08 07:30 · Workflow 02
+• Did: learned from 13 graded days; changed temp
+• Key findings:
+   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.53F average miss, 260 city-days; best alternative 1.55F on held-out days).
+   – Lows: switched mix to Blend 1, GFS MOS 0.25 -- held-out miss 2.38F vs 2.43F now (169 city-days).
+   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.065; alternative 0.066 held out; 171 city-days, 57 wet).
+• Blocked: nothing
+```
+
+```
 [Claude (Manager)] Finished — 2026-12-08 06:41 · Workflow 03
 • Did: Rebuilt the live page as an installable app: live high/low/rain computed on open, hourly chart, likely ranges, midnight vs NWS; added Newark
 • Next: Owner installs it from Chrome; refit likely-range spreads as more live predictions are graded
