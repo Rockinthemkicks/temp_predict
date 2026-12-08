@@ -1,0 +1,41 @@
+name: Weekly manager review
+
+# Claude (Manager) reads the week's I'm finished reports and lessons, gives each agent feedback,
+# turns mistakes into lessons, retires stale ones and lists proposed changes for the owner in
+# handbook/team_log/decisions.md. See handbook/AGENT_HANDBOOK.md.
+
+on:
+  schedule:
+    - cron: "41 2 * * 1"     # Sunday 7:41 PM Mountain (Monday 02:41 UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: team-log
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manager review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HANDBOOK_PROJECT: "Temperature forecast"
+        run: python -m handbook.manager
+      - name: Save team log
+        if: always()
+        run: |
+          git config user.name "agent-manager"
+          git config user.email "agent-manager@users.noreply.github.com"
+          git add handbook/
+          git diff --cached --quiet || (git commit -m "handbook: weekly manager review" && git pull --rebase && git push)

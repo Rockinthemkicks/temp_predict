@@ -2453,6 +2453,7 @@ def main():
                     save_batch_forecast_csv(results, args.save_forecasts)
                 except Exception as e:  # never let saving block the email
                     print(f"Could not save forecast CSV: {e}", file=sys.stderr)
+                    print(f"[report] blocked: could not save the forecast CSV: {e}")
             if args.email:
                 today = local_today().isoformat()
                 send_email(
@@ -2460,6 +2461,7 @@ def main():
                     body=format_batch_email_body(results),
                     to_addr=args.email_to, from_addr=args.email_from,
                 )
+                print(f"[report] did: emailed the forecast for {len(results)} cities")
         else:
             report = build_report(args)
             if args.json:

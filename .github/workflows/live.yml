@@ -33,13 +33,19 @@ jobs:
         run: |
           (git fetch -q --depth 1 origin live-log && git show FETCH_HEAD:live_log.csv > live_log.csv) || { rm -f live_log.csv; echo "starting a new log"; }
           cp model/weights.json site/weights.json 2>/dev/null || true
-      - run: python -u live_forecast.py --out site/latest.json --log live_log.csv
+      - run: python -m handbook.kit run --agent "Live" --workflow 03 --notify failures --quiet-if-idle -- python -u live_forecast.py --out site/latest.json --log live_log.csv
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Save the team log (only when the live run failed)
+        if: failure()
+        run: |
+          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
+          git add handbook/
+          git diff --cached --quiet || (git commit -m "handbook: live forecast problem" && git pull --rebase && git push) || true
       - name: Save the prediction log to the live-log branch
         if: always()
         run: |

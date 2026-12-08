@@ -440,6 +440,9 @@ def main():
         pass
 
     print(body)
+    print("[report] did: graded saved forecasts against official NWS highs/lows")
+    for e in errors[:3]:
+        print(f"[report] blocked: fetch problem: {str(e)[:200]}")
 
     marker = HISTORY_CSV.parent / "last_emailed.txt"
     if args.email and args.once_per_day:
@@ -458,6 +461,7 @@ def main():
             sys.exit("Email requested but GMAIL_ADDRESS / GMAIL_APP_PASSWORD are not set.")
         send_email(f"Forecast scorecard -- {today:%b %d}", body, to_addr, user, password)
         print(f"\nEmailed scorecard to {to_addr}")
+        print("[report] did: emailed the morning scorecard")
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text(today.isoformat() + "\n")
 
