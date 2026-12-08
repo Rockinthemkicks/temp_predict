@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests certifi
-      - run: python -u temp_forecast.py --all-cities --email --save-forecasts forecasts
+      - run: python -m handbook.kit run --agent "Forecaster" --workflow 01 -- python -u temp_forecast.py --all-cities --email --save-forecasts forecasts
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git add forecasts/
+          git add forecasts/ handbook/
           if git diff --cached --quiet; then
             echo "No forecast file to save."
             exit 0

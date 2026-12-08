@@ -373,6 +373,10 @@ def main():
         f.write(f"\n## {today}\n" + ("Changed: " + ", ".join(sorted(changed)) if changed else "No changes.") +
                 "\n\n" + "\n".join("- " + n for n in notes) + "\n")
     print(head + body)
+    print(f"[report] did: learned from {new['graded_days_used']} graded days; "
+          + ("changed " + ", ".join(sorted(changed)) if changed else "kept the current settings (still best)"))
+    for n in notes[:3]:
+        print(f"[report] finding: {n[:200]}")
 
 
 if __name__ == "__main__":
