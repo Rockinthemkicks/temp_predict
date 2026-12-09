@@ -36,7 +36,7 @@ def _workflow_docs():
 
 def _ask_claude(prompt, system):
     key = os.environ["ANTHROPIC_API_KEY"]
-    body = json.dumps({"model": MODEL, "max_tokens": 3000, "system": system,
+    body = json.dumps({"model": MODEL, "max_tokens": 8000, "system": system,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST", headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -45,7 +45,14 @@ def _ask_claude(prompt, system):
     text = "".join(b.get("text", "") for b in data.get("content", []))
     m = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
     text = m.group(1) if m else text
-    return json.loads(text[text.find("{"): text.rfind("}") + 1])
+    try:
+        return json.loads(text[text.find("{"): text.rfind("}") + 1])
+    except json.JSONDecodeError:
+        if "_retry" not in prompt:  # retry once only
+            # Too long or malformed: ask once more for a shorter answer.
+            return _ask_claude(prompt + "\n\n_retry: your last answer was cut off or not valid JSON. "
+                               "Reply with shorter JSON only (max 2 sentences per item).", system)
+        raise
 
 
 SYSTEM = """You are Claude, the Manager of a small team of AI agents that work for the owner.
