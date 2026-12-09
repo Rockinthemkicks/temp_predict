@@ -21,3 +21,4 @@ Error trends down over weeks.
 - 2026-12-07: Workflow doc created with the Agent Handbook.
 - 2026-12-08: learn.py now also learns live_spread (typical miss of the live high/low by time left in the day, after the time-of-day lean) into weights.json. It only sets the width of the app's likely ranges; it never changes a forecast number. The app (site/index.html) now reads weights.json on every open and applies live_bias and live_spread.
 - 2026-12-08: learn.py also learns late_low (evening cold-front lows). First check: on, offset +5F, held-out low miss 1.88F vs 2.42F.
+- 2026-12-09: Minimum improvement: a model change needs at least 0.10°F better held-out error (learn.py TEMP_MARGIN_F, was 0.03), on top of the 5-graded-day minimum. (Owner-approved.)
