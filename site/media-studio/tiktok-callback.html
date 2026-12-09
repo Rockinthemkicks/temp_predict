@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Media Studio Agents — sign-in code</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Sign-in code</h1>
+<p id="msg">Looking for the code…</p>
+<div id="box" class="code" hidden></div>
+<button id="copy" hidden>Copy code</button>
+<p><small>Paste this code into Terminal where <code>get_tokens.py</code> is waiting. It works once and expires in a few minutes.
+Nothing is sent or stored by this page.</small></p>
+<script>
+var p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error_description")||p.get("error");
+var m=document.getElementById("msg"),b=document.getElementById("box"),k=document.getElementById("copy");
+if(c){m.textContent="Approved. Here is the code:";b.textContent=c;b.hidden=false;k.hidden=false;
+k.onclick=function(){navigator.clipboard.writeText(c).then(function(){k.textContent="Copied ✓"})}}
+else if(e){m.textContent="TikTok said: "+e}else{m.textContent="No code in this link. Start again from get_tokens.py."}
+</script></body></html>

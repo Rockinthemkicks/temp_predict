@@ -1,0 +1,4 @@
+body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}
+h1{font-size:1.6rem}h2{font-size:1.1rem;margin-top:1.6em}small{color:#666}
+.code{font-family:ui-monospace,Menlo,monospace;background:#f3f3f3;padding:14px;border-radius:8px;word-break:break-all;font-size:1rem}
+button{margin-top:12px;font-size:1rem;padding:10px 18px;border-radius:8px;border:0;background:#fe2c55;color:#fff;cursor:pointer}
