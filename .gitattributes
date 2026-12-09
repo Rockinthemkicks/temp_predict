@@ -1,0 +1,7 @@
+# Several agents append to the team log at the same time. "union" keeps both sides' lines instead of
+# failing the save with a conflict (TEAM_LOG.md is rebuilt from the .jsonl files on the next write).
+handbook/team_log/reports.jsonl merge=union
+handbook/team_log/learnings.jsonl merge=union
+handbook/team_log/social_insights.jsonl merge=union
+handbook/team_log/decisions.md merge=union
+handbook/TEAM_LOG.md merge=union
