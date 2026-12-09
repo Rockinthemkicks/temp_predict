@@ -14,6 +14,15 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Manager] Finished — 2026-12-09 15:26 · Workflow weekly review
+• Did: Weekly review of the team log
+• Key findings:
+   – 15 reports from Claude (Manager), Forecaster, Learner, Manager, Scorer; 0 needed attention.
+   – 2 active lessons.
+• Blocked: nothing
+```
+
+```
 [Manager] Finished — 2026-12-09 15:10 · Workflow weekly review
 • Did: Weekly review of the team log
 • Key findings:
