@@ -699,3 +699,23 @@ target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_lo
 2026-12-07,"Boston, MA",KBOS,rapidly changing,61,70,-9,44,42,2,0.751,100,0.59,0.161
 2026-12-07,"New Orleans, LA",KMSY,rapidly changing,66,68,-2,55,55,0,0.007,22,0.0,0.007
 2026-12-07,"San Antonio, TX",KSAT,rapidly changing,62,62,0,44,45,-1,0.0,0,0.0,0.0
+2026-12-08,"Los Angeles, CA",KLAX,moderate change,71,69,2,50,46,4,0.0,0,0.0,0.0
+2026-12-08,"New York City, NY",KNYC,rapidly changing,49,49,0,39,40,-1,0.0,0,0.0,0.0
+2026-12-08,"Miami, FL",KMIA,stagnant,86,87,-1,73,73,0,0.0,3,0.0,0.0
+2026-12-08,"Chicago, IL",KORD,rapidly changing,46,45,1,31,33,-2,0.0,0,0.0,0.0
+2026-12-08,"Dallas, TX",KDFW,rapidly changing,57,60,-3,34,34,0,0.0,3,0.001,0.0
+2026-12-08,"Austin, TX",KAUS,rapidly changing,60,54,6,34,33,1,0.0,29,0.01,-0.01
+2026-12-08,"Philadelphia, PA",KPHL,rapidly changing,49,50,-1,35,36,-1,0.0,0,0.0,0.0
+2026-12-08,"Houston, TX",KIAH,rapidly changing,62,60,2,42,43,-1,0.0,13,0.0,0.0
+2026-12-08,"Denver, CO",KDEN,moderate change,42,38,4,14,13,1,0.0,0,0.0,0.0
+2026-12-08,"Phoenix, AZ",KPHX,moderate change,68,68,0,46,49,-3,0.0,0,,
+2026-12-08,"Atlanta, GA",KATL,rapidly changing,60,64,-4,42,42,0,0.0,2,0.0,0.0
+2026-12-08,"San Francisco, CA",KSFO,rapidly changing,61,61,0,43,43,0,0.0,1,0.0,0.0
+2026-12-08,"Minneapolis, MN",KMSP,rapidly changing,44,45,-1,26,28,-2,0.0,0,0.0,0.0
+2026-12-08,"Washington, DC",KDCA,rapidly changing,52,53,-1,34,38,-4,0.0,0,0.0,0.0
+2026-12-08,"Oklahoma City, OK",KOKC,rapidly changing,53,54,-1,26,28,-2,0.0,1,0.0,0.0
+2026-12-08,"Seattle, WA",KSEA,rapidly changing,54,55,-1,48,49,-1,0.47,74,0.37,0.1
+2026-12-08,"Las Vegas, NV",KLAS,moderate change,59,59,0,43,45,-2,0.0,0,0.0,0.0
+2026-12-08,"Boston, MA",KBOS,rapidly changing,48,47,1,36,36,0,0.0,1,0.0,0.0
+2026-12-08,"New Orleans, LA",KMSY,rapidly changing,62,60,2,49,51,-2,0.0,3,0.0,0.0
+2026-12-08,"San Antonio, TX",KSAT,rapidly changing,60,55,5,38,39,-1,0.0,13,0.01,-0.01

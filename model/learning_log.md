@@ -51,3 +51,18 @@ Changed: temp
 Changed: late_low
 
 - Evening cold-front lows: ON -- held-out miss 1.88F vs 2.42F without (offset +5F; 127 city-days, 0 with tonight's low saved from the same run; the fallback uses the next day's later Blend run, so this test is slightly generous). learn.py re-checks this every morning and turns it off if it stops beating the forecast without it.
+
+## 2026-12-09
+No changes.
+
+- Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.59F average miss, 280 city-days; best alternative 1.70F on held-out days).
+- Lows: current mix GFS MOS 0.25, Blend 1 still best (2.56F average miss, 189 city-days; best alternative 2.64F on held-out days).
+- Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.062; alternative 0.063 held out; 190 city-days, 61 wet).
+- Precip amount (average miss): current GFS MOS 0.5, Blend 0.5 still best (0.067"; alternative 0.071" held out; 190 city-days, 61 wet).
+- City corrections for highs: off (replay: 1.61F with vs 1.62F without).
+- City corrections for lows: off (replay: 3.04F with vs 3.05F without).
+- Live highs: 3 graded days of hourly updates so far; learning starts at 5.
+- Live lows: 3 graded days of hourly updates so far; learning starts at 5.
+- Evening cold-front lows: ON -- held-out miss 1.88F vs 2.42F without (offset +5F; 127 city-days, 0 with tonight's low saved from the same run).
+- Live high likely-range width: 18-24 h left ±1.9F, 12-18 h left ±3.3F, 6-12 h left ±3.3F, 0-6 h left ±2.5F.
+- Live low likely-range width: 18-24 h left ±2.0F, 12-18 h left ±2.1F, 6-12 h left ±2.1F, 0-6 h left ±1.6F.
