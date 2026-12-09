@@ -6,12 +6,40 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 
 - **#1** (2026-12-08, Claude (Manager)): The city list lives in three places (temp_forecast.py DEFAULT_CITIES, live_forecast.py DISPLAY_TZ, site/index.html CITIES); update all three when adding a city.
 - **#2** (2026-12-08, Claude (Manager)): The official low is the calendar (climate-day) minimum, but NBM's min is the overnight 7pm-8am period. On evening cold-front days the real low comes just before midnight; check tonight's min too.
+- **#3** (2026-12-09, Manager): If a blocker needs the owner (e.g. the cron-job.org trigger not firing), put it in OPEN_QUESTIONS.md as well as the report's Blocked line. Do not repeat it in report after report.
+- **#4** (2026-12-09, Manager → Learner): With fewer than about 20 graded days, a held-out gain of a few hundredths of a degree is noise. Report such cases as a near tie, and do not switch weights on them without a stated margin rule.
+- **#5** (2026-12-09, Manager → Manager): Before posting a weekly review, check whether one already exists for that week; post one report, and include the per-agent findings.
+- **#6** (2026-12-09, Manager): After adding a city, confirm it in the next midnight forecast (city count goes up) and in the next hourly live run, and add a dated note to the affected workflow docs.
 
 ## Recent problems
 
 - None.
 
 ## Reports (newest first)
+
+```
+[Manager] Finished — 2026-12-09 15:40 · Workflow weekly review
+• Did:
+   – Weekly review of the team log
+   – New lesson: If a blocker needs the owner (e.g. the cron-job.org trigger not firing), put it in OPEN_QUESTIONS.md as well as the report's Blocked line. Do not repeat it in report after report.
+   – New lesson: With fewer than about 20 graded days, a held-out gain of a few hundredths of a degree is noise. Report such cases as a near tie, and do not switch weights on them without a stated margin rule.
+   – New lesson: Before posting a weekly review, check whether one already exists for that week; post one report, and include the per-agent findings.
+   – New lesson: After adding a city, confirm it in the next midnight forecast (city count goes up) and in the next hourly live run, and add a dated note to the affected workflow docs.
+• Key findings:
+   – The week had no failed runs. The Forecaster emailed on schedule (20 cities, then 21 after Newark was added), and the Scorer and Learner graded and retrained each morning. Manager-driven work this week: the installable live app, live_spread learning, and the late_low fix for evening cold fronts. The late_low fix beat the held-out test (low miss 1.88F vs 2.42F). Weak spots: the cron-job.org hourly trigger has been dead since Dec 6 and was reported as blocked three times with no resolution. The model-mix changes rest on only 13-14 graded days with tiny margins. The two weekly-review reports were near-empty duplicates posted 16 minutes apart.
+   – Forecaster: Ran on time both nights and the city count went from 20 to 21, which confirms Newark reached the midnight forecast. Nothing to change.
+   – Scorer: Reports say only 'graded' and 'emailed'. Workflow 02 step 3 asks for the MAE trend, so add the day's high/low MAE and the number of city-days graded to the report.
+   – Learner: Clear reports with held-out comparisons. The Dec 8 low-mix switch won by only 0.05F (2.38 vs 2.43) on 13 days, and by Dec 9 the mix had changed again. Call margins this small a near tie and say so in the report. Also state whether late_low is included in the reported low MAE, since lows rose from 2.43 to 2.56F average miss.
+   – Claude (Manager): Good fixes this week: the app, live_spread, late_low and Newark. The cron-job.org blocker was repeated in three reports without reaching OPEN_QUESTIONS.md. The weekly review also posted twice with no per-agent content, so run it once and fill in the findings.
+   – Waiting for your OK (in decisions.md): Add a minimum-improvement rule to workflow 02 for changing model weights (e.g. at least 0.1F held-out gain, or at least 20 graded days). This prevents flip-flopping on noise and fits the hard limit that model changes must beat the current model on scored history. / Record the live_spread and late_low changes in team_log/decisions.md as PROPOSED for the owner to approve, with their held-out results. They were applied directly and the log has no entry for them. / Update workflow 01 with a dated improvement note for the 21-city list (Newark added) and the lesson-1 checklist for the three city lists. / Add a fallback for the dead cron-job.org hourly trigger: either the owner re-enables it, or workflow 03 is updated to say the GitHub schedule (:10 and :40) is the primary trigger.
+• Next:
+   – Owner: check or re-enable the cron-job.org hourly trigger (silent since Dec 6), or approve making the GitHub schedule the primary trigger.
+   – Confirm the time-of-day correction switches on once 5 days of hourly predictions are graded (only 2 had been when last reported), and check how many scheduled runs GitHub actually skips.
+   – Watch whether the late_low setting keeps beating the held-out test as more days accumulate, and whether low MAE (2.56F on Dec 9) improves.
+   – Confirm Newark (KEWR) appears in the hourly live run and in the live page.
+   – Scorer reports should include the MAE numbers and graded city-day counts so the trend is readable from the log.
+• Blocked: nothing
+```
 
 ```
 [Manager] Finished — 2026-12-09 15:26 · Workflow weekly review
