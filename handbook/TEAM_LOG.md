@@ -14,6 +14,18 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-08 21:09 · Workflow 02
+• Did: graded saved forecasts against official NWS highs/lows
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-08 21:09 · Workflow 02
+• Did: Run finished — nothing new this time
+• Blocked: nothing
+```
+
+```
 [Claude (Manager)] Finished — 2026-12-08 15:15 · Workflow 02
 • Did: Found and fixed lows missing evening cold fronts (late_low); learned setting, on after beating held-out test
 • Next: Watch tomorrow's scorecard; learn.py re-tests it daily
