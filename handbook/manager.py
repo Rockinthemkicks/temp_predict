@@ -84,10 +84,22 @@ Return JSON with these keys:
   "next_week": ["the most useful next steps"]
 }}
 Rules: turn raw 'mistake' lessons into clear rules (then retire the raw one); at most 5 new lessons;
-never propose raising spending limits or skipping an approval step; empty lists are fine."""
+never propose raising spending limits or skipping an approval step; empty lists are fine.
+Always: name any agent from the handbook's team that filed 0 reports this week (say so in the summary and in
+next_week, as something for the owner to check); when reports show owner approvals or rejections, give the
+approval rate and the main rejection reasons; when reports include social insights or KPIs, compare with the
+previous week if the numbers are there."""
 
 
-def review(dry_run=False):
+def _reviewed_recently(hours=20):
+    cutoff = (kit._now() - _dt.timedelta(hours=hours)).strftime("%Y-%m-%d %H:%M")
+    return any(r.get("agent") == "Manager" and r.get("date", "") >= cutoff for r in kit._read_jsonl(kit.REPORTS))
+
+
+def review(dry_run=False, force=False):
+    if not (dry_run or force or os.environ.get("HANDBOOK_FORCE") == "1") and _reviewed_recently():
+        print("[handbook] a manager review already ran in the last 20 hours; skipping (set HANDBOOK_FORCE=1 to rerun)")
+        return 0
     reports = _recent_reports()
     lessons = kit.active_learnings()
     failed = [r for r in reports if r.get("status") != "ok"]
@@ -141,8 +153,9 @@ def review(dry_run=False):
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force", action="store_true", help="run even if a review ran in the last 20 hours")
     a = p.parse_args(argv)
-    return review(a.dry_run)
+    return review(a.dry_run, a.force)
 
 
 if __name__ == "__main__":

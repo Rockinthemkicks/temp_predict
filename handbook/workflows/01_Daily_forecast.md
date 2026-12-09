@@ -19,3 +19,4 @@ Email arrives; file saved.
 
 ## Improvement notes
 - 2026-12-07: Workflow doc created with the Agent Handbook.
+- 2026-12-09: 21 cities now (Newark added). When adding a city, update all three city lists (lesson 1).

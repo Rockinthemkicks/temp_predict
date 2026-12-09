@@ -298,8 +298,11 @@ def run_command(cmd, agent, workflow="", quiet_if_idle=False, tail_lines=15, not
     for lesson in lessons:
         learn(agent, lesson, source=f"workflow {workflow} run {_stamp()}")
     if code != 0:
-        err = [l for l in tail if l.strip()][-6:]
-        collected["blocked"].append(f"Run failed (exit {code}). Last output: " + " | ".join(err)[:700])
+        # Prefer the agent's own blocked lines over raw output, so lessons aren't polluted (approved 2026-12-09).
+        reported = list(collected["blocked"])
+        err = reported[-3:] or [l for l in tail if l.strip()][-6:]
+        collected["blocked"].append(f"Run failed (exit {code})." + ("" if reported else
+                                    " Last output: " + " | ".join(err)[:700]))
         repeat = _same_failure_recently(agent, workflow, collected["blocked"][-1])
         _record_mistake(agent, workflow, err)
         run_url = _run_url()
