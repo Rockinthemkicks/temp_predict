@@ -719,3 +719,24 @@ target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_lo
 2026-12-08,"Boston, MA",KBOS,rapidly changing,48,47,1,36,36,0,0.0,1,0.0,0.0
 2026-12-08,"New Orleans, LA",KMSY,rapidly changing,62,60,2,49,51,-2,0.0,3,0.0,0.0
 2026-12-08,"San Antonio, TX",KSAT,rapidly changing,60,55,5,38,39,-1,0.0,13,0.01,-0.01
+2026-12-09,"Los Angeles, CA",KLAX,moderate change,74,76,-2,51,48,3,0.0,0,0.0,0.0
+2026-12-09,"New York City, NY",KNYC,rapidly changing,51,51,0,38,38,0,0.0,1,0.0,0.0
+2026-12-09,"Miami, FL",KMIA,moderate change,85,85,0,73,71,2,0.0,3,0.0,0.0
+2026-12-09,"Chicago, IL",KORD,rapidly changing,47,46,1,30,31,-1,0.0,0,0.0,0.0
+2026-12-09,"Dallas, TX",KDFW,rapidly changing,64,65,-1,40,41,-1,0.0,1,0.0,0.0
+2026-12-09,"Austin, TX",KAUS,rapidly changing,68,66,2,41,39,2,0.015,20,0.001,0.015
+2026-12-09,"Philadelphia, PA",KPHL,rapidly changing,52,52,0,35,35,0,0.0,0,0.0,0.0
+2026-12-09,"Houston, TX",KIAH,rapidly changing,62,58,4,45,46,-1,0.01,6,0.0,0.01
+2026-12-09,"Denver, CO",KDEN,rapidly changing,46,48,-2,22,26,-4,0.0,1,0.0,0.0
+2026-12-09,"Phoenix, AZ",KPHX,rapidly changing,68,68,0,42,46,-4,0.0,0,0.0,0.0
+2026-12-09,"Atlanta, GA",KATL,rapidly changing,57,53,4,44,48,-4,0.094,53,0.03,0.064
+2026-12-09,"San Francisco, CA",KSFO,stagnant,63,59,4,46,45,1,0.0,0,0.0,0.0
+2026-12-09,"Minneapolis, MN",KMSP,stagnant,45,43,2,32,34,-2,0.0,33,0.0,0.0
+2026-12-09,"Washington, DC",KDCA,rapidly changing,55,55,0,35,36,-1,0.0,3,0.0,0.0
+2026-12-09,"Oklahoma City, OK",KOKC,rapidly changing,57,57,0,31,30,1,0.0,0,0.0,0.0
+2026-12-09,"Seattle, WA",KSEA,rapidly changing,55,55,0,47,47,0,0.363,77,0.16,0.203
+2026-12-09,"Las Vegas, NV",KLAS,rapidly changing,60,63,-3,43,41,2,0.0,0,0.0,0.0
+2026-12-09,"Boston, MA",KBOS,rapidly changing,50,51,-1,36,35,1,0.0,1,0.0,0.0
+2026-12-09,"New Orleans, LA",KMSY,rapidly changing,59,59,0,50,51,-1,0.105,48,0.2,-0.095
+2026-12-09,"San Antonio, TX",KSAT,rapidly changing,68,66,2,45,46,-1,0.0,3,0.001,0.0
+2026-12-09,"Newark, NJ",KEWR,rapidly changing,52,53,-1,34,31,3,0.0,1,0.0,0.0
