@@ -18,6 +18,12 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Forecaster] Finished — 2026-12-10 00:15 · Workflow 01
+• Did: emailed the forecast for 21 cities
+• Blocked: nothing
+```
+
+```
 [Manager] Finished — 2026-12-09 15:40 · Workflow weekly review
 • Did:
    – Weekly review of the team log
