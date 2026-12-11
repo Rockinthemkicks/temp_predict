@@ -18,6 +18,18 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-11 07:30 · Workflow 02
+• Did: graded saved forecasts against official NWS highs/lows
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-11 07:30 · Workflow 02
+• Did: Run finished — nothing new this time
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-11 02:47 · Workflow 02
 • Did:
    – graded saved forecasts against official NWS highs/lows
