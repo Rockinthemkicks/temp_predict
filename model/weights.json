@@ -9,10 +9,10 @@
    "shift": {}
   }
  },
- "graded_days_used": 16,
+ "graded_days_used": 17,
  "late_low": {
   "enabled": true,
-  "offset": 6.0
+  "offset": 5.0
  },
  "live_bias": {
   "high": {
@@ -26,16 +26,16 @@
  },
  "live_spread": {
   "high": {
-   "0-6 h left": 1.36,
-   "12-18 h left": 1.97,
-   "18-24 h left": 1.79,
-   "6-12 h left": 1.57
+   "0-6 h left": 1.22,
+   "12-18 h left": 2.02,
+   "18-24 h left": 2.16,
+   "6-12 h left": 1.39
   },
   "low": {
-   "0-6 h left": 1.44,
-   "12-18 h left": 1.97,
-   "18-24 h left": 2.22,
-   "6-12 h left": 2.0
+   "0-6 h left": 1.54,
+   "12-18 h left": 1.85,
+   "18-24 h left": 2.11,
+   "6-12 h left": 1.89
   }
  },
  "precip": {
@@ -62,5 +62,5 @@
    "raw_mos": 0
   }
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-12"
 }
