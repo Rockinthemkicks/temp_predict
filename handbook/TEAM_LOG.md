@@ -18,6 +18,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-13 01:00 · Workflow 02
+• Did:
+   – graded saved forecasts against official NWS highs/lows
+   – emailed the morning scorecard
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-13 00:59 · Workflow 02
+• Did: learned from 18 graded days; changed late_low
+• Key findings:
+   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.57F average miss, 363 city-days; best alternative 1.65F on held-out days).
+   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.29F average miss, 272 city-days; best alternative 2.36F on held-out days).
+   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.061; alternative 0.061 held out; 247 city-days, 69 wet).
+• Blocked: nothing
+```
+
+```
 [Forecaster] Finished — 2026-12-13 00:02 · Workflow 01
 • Did: emailed the forecast for 21 cities
 • Blocked: nothing
