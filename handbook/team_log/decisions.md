@@ -15,3 +15,10 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 - APPROVED (2026-12-09): Record of model changes applied directly earlier: the `live_spread` and `late_low` settings (commit b1ca21f 'Catch evening cold-front lows'). Future model changes go through the held-out rule in workflow 02.
 
 ### 2026-12-09 — owner approved all 4 proposals above; Claude implemented them (see workflow docs' Improvement notes).
+
+### 2026-12-14 10:59 — proposed by the Manager (waiting for the owner)
+- PROPOSED: Update workflow 02: the Scorer and Learner now run twice a day (an early run around 01:00–03:00 that sends the scorecard, and the 07:30 run that reports 'nothing new'), but the doc lists only 7:30 AM. Either document the two runs and which one emails, or confirm the early run is unintended. Please also confirm that grading at that hour uses final official NWS values.
+- PROPOSED: Add a rule to workflow 02 that a Learner report which changes any setting (including late_low) must list the old/new values, the held-out numbers and the margin check. Consider also requiring a minimum number of days between changes to the same setting.
+- PROPOSED: Add a required line to the Scorer report format in workflow 02: day MAE (high/low), cumulative MAE, city-days graded.
+- PROPOSED: Workflow 03: have Live post one short weekly status line (runs, failures, city count, whether the time-of-day correction is on) so the Manager can tell it is healthy from the report log.
+- PROPOSED: Record the live_spread and late_low changes in team_log/decisions.md as PROPOSED for owner approval, with their held-out results, if that is still not done.
