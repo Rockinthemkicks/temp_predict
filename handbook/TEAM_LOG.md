@@ -18,6 +18,12 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Forecaster] Finished — 2026-12-14 00:02 · Workflow 01
+• Did: emailed the forecast for 21 cities
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-13 07:30 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
