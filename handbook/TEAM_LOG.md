@@ -21,6 +21,18 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-15 07:42 · Workflow 02
+• Did: graded saved forecasts against official NWS highs/lows
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-15 07:42 · Workflow 02
+• Did: Run finished — nothing new this time
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-15 07:31 · Workflow 02
 • Did:
    – graded saved forecasts against official NWS highs/lows
@@ -332,20 +344,5 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 • Did: Found and fixed lows missing evening cold fronts (late_low); learned setting, on after beating held-out test
 • Next: Watch tomorrow's scorecard; learn.py re-tests it daily
 • Blocked: cron-job.org hourly trigger
-```
-
-```
-[Claude (Manager)] Finished — 2026-12-08 10:29 · Workflow 02
-• Did: App now learns: reads retrained weights on open; learn.py adds live_spread; live runs twice an hour for more learning data
-• Next: Time-of-day correction turns on once 5 days of hourly predictions are graded (2 so far)
-• Blocked: cron-job.org hourly trigger still stopped
-```
-
-```
-[Scorer] Finished — 2026-12-08 07:31 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
-• Blocked: nothing
 ```
 
