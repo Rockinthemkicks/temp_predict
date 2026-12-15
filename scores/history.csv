@@ -824,3 +824,24 @@ target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_lo
 2026-12-13,"New Orleans, LA",KMSY,rapidly changing,70,70,0,63,61,2,2.725,96,1.34,1.385
 2026-12-13,"San Antonio, TX",KSAT,rapidly changing,68,63,5,42,45,-3,0.0,14,0.001,0.0
 2026-12-13,"Newark, NJ",KEWR,moderate change,55,58,-3,34,34,0,0.0,3,0.0,0.0
+2026-12-14,"Los Angeles, CA",KLAX,rapidly changing,72,73,-1,46,48,-2,0.0,0,0.0,0.0
+2026-12-14,"New York City, NY",KNYC,moderate change,64,65,-1,48,51,-3,0.654,95,1.97,-1.316
+2026-12-14,"Miami, FL",KMIA,moderate change,85,86,-1,76,78,-2,0.016,31,0.0,0.016
+2026-12-14,"Chicago, IL",KORD,rapidly changing,41,36,5,29,31,-2,0.015,46,0.01,0.005
+2026-12-14,"Dallas, TX",KDFW,rapidly changing,51,51,0,36,38,-2,0.01,53,0.05,-0.04
+2026-12-14,"Austin, TX",KAUS,rapidly changing,56,54,2,34,35,-1,0.0,0,0.001,0.0
+2026-12-14,"Philadelphia, PA",KPHL,rapidly changing,64,64,0,45,45,0,0.625,96,1.24,-0.615
+2026-12-14,"Houston, TX",KIAH,rapidly changing,55,53,2,41,43,-2,0.005,17,0.001,0.005
+2026-12-14,"Denver, CO",KDEN,rapidly changing,36,35,1,17,18,-1,0.0,2,0.0,0.0
+2026-12-14,"Phoenix, AZ",KPHX,rapidly changing,63,61,2,38,41,-3,0.0,0,0.0,0.0
+2026-12-14,"Atlanta, GA",KATL,rapidly changing,67,67,0,50,56,-6,0.495,81,0.62,-0.125
+2026-12-14,"San Francisco, CA",KSFO,rapidly changing,60,59,1,43,43,0,0.0,0,0.0,0.0
+2026-12-14,"Minneapolis, MN",KMSP,rapidly changing,33,34,-1,16,18,-2,0.0,0,0.0,0.0
+2026-12-14,"Washington, DC",KDCA,rapidly changing,64,62,2,49,48,1,0.57,98,1.06,-0.49
+2026-12-14,"Oklahoma City, OK",KOKC,rapidly changing,47,48,-1,30,32,-2,0.02,26,0.001,0.02
+2026-12-14,"Seattle, WA",KSEA,rapidly changing,52,53,-1,45,45,0,0.164,88,0.15,0.014
+2026-12-14,"Las Vegas, NV",KLAS,rapidly changing,58,58,0,37,36,1,0.0,0,0.0,0.0
+2026-12-14,"Boston, MA",KBOS,rapidly changing,62,59,3,43,43,0,0.416,96,0.48,-0.064
+2026-12-14,"New Orleans, LA",KMSY,moderate change,69,69,0,46,50,-4,0.035,26,0.14,-0.105
+2026-12-14,"San Antonio, TX",KSAT,rapidly changing,57,57,0,36,36,0,0.0,0,0.0,0.0
+2026-12-14,"Newark, NJ",KEWR,rapidly changing,64,64,0,45,46,-1,0.613,93,1.55,-0.937

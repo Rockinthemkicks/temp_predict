@@ -21,6 +21,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-15 07:31 · Workflow 02
+• Did:
+   – graded saved forecasts against official NWS highs/lows
+   – emailed the morning scorecard
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-15 07:30 · Workflow 02
+• Did: learned from 20 graded days; kept the current settings (still best)
+• Key findings:
+   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.59F average miss, 405 city-days; best alternative 1.61F on held-out days).
+   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.30F average miss, 314 city-days; best alternative 2.30F on held-out days).
+   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.063; alternative 0.064 held out; 287 city-days, 74 wet).
+• Blocked: nothing
+```
+
+```
 [Forecaster] Finished — 2026-12-15 00:17 · Workflow 01
 • Did: emailed the forecast for 21 cities
 • Blocked: nothing
@@ -329,22 +347,5 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
    – graded saved forecasts against official NWS highs/lows
    – emailed the morning scorecard
 • Blocked: nothing
-```
-
-```
-[Learner] Finished — 2026-12-08 07:30 · Workflow 02
-• Did: learned from 13 graded days; changed temp
-• Key findings:
-   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.53F average miss, 260 city-days; best alternative 1.55F on held-out days).
-   – Lows: switched mix to Blend 1, GFS MOS 0.25 -- held-out miss 2.38F vs 2.43F now (169 city-days).
-   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.065; alternative 0.066 held out; 171 city-days, 57 wet).
-• Blocked: nothing
-```
-
-```
-[Claude (Manager)] Finished — 2026-12-08 06:41 · Workflow 03
-• Did: Rebuilt the live page as an installable app: live high/low/rain computed on open, hourly chart, likely ranges, midnight vs NWS; added Newark
-• Next: Owner installs it from Chrome; refit likely-range spreads as more live predictions are graded
-• Blocked: cron-job.org hourly trigger stopped firing after Dec 6; owner needs to check it
 ```
 
