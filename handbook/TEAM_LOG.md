@@ -21,6 +21,12 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Forecaster] Finished — 2026-12-15 00:17 · Workflow 01
+• Did: emailed the forecast for 21 cities
+• Blocked: nothing
+```
+
+```
 [Manager] Finished — 2026-12-14 10:59 · Workflow weekly review
 • Did:
    – Weekly review of the team log
@@ -340,12 +346,5 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 • Did: Rebuilt the live page as an installable app: live high/low/rain computed on open, hourly chart, likely ranges, midnight vs NWS; added Newark
 • Next: Owner installs it from Chrome; refit likely-range spreads as more live predictions are graded
 • Blocked: cron-job.org hourly trigger stopped firing after Dec 6; owner needs to check it
-```
-
-```
-[Claude (Manager)] Finished — 2026-12-08 06:33 · Workflow 01
-• Did: Added Newark, NJ (KEWR) to the city list and live page
-• Next: Confirm KEWR appears in the next hourly live run and the midnight forecast
-• Blocked: nothing
 ```
 
