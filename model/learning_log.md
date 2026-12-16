@@ -156,3 +156,18 @@ No changes.
 - Evening cold-front lows: ON -- held-out miss 1.75F vs 2.32F without (offset +6F; 272 city-days, 105 with tonight's low saved from the same run).
 - Live high likely-range width: 18-24 h left ±2.2F, 12-18 h left ±2.0F, 6-12 h left ±1.2F, 0-6 h left ±1.0F.
 - Live low likely-range width: 18-24 h left ±2.2F, 12-18 h left ±1.9F, 6-12 h left ±1.8F, 0-6 h left ±1.4F.
+
+## 2026-12-16
+Changed: late_low
+
+- Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.57F average miss, 426 city-days; best alternative 1.57F on held-out days).
+- Lows: current mix GFS MOS 0.25, Blend 1 still best (2.27F average miss, 335 city-days; best alternative 2.27F on held-out days).
+- Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.063; alternative 0.064 held out; 308 city-days, 84 wet).
+- Precip amount (average miss): current GFS MOS 0.5, Blend 0.5 still best (0.067"; alternative 0.068" held out; 308 city-days, 84 wet).
+- City corrections for highs: off (replay: 1.60F with vs 1.59F without).
+- City corrections for lows: off (replay: 2.47F with vs 2.43F without).
+- Live highs (10 days): average miss by time left in the day: 18-24 h left 1.7F; 12-18 h left 1.5F; 6-12 h left 0.7F; 0-6 h left 0.6F. Time-of-day correction off (1.14F with vs 1.08F without).
+- Live lows (10 days): average miss by time left in the day: 18-24 h left 1.7F; 12-18 h left 1.4F; 6-12 h left 1.2F; 0-6 h left 0.9F. Time-of-day correction off (1.30F with vs 1.28F without).
+- Evening cold-front lows: ON -- held-out miss 1.78F vs 2.28F without (offset +7F; 293 city-days, 126 with tonight's low saved from the same run).
+- Live high likely-range width: 18-24 h left ±2.2F, 12-18 h left ±2.0F, 6-12 h left ±1.2F, 0-6 h left ±1.0F.
+- Live low likely-range width: 18-24 h left ±2.3F, 12-18 h left ±2.2F, 6-12 h left ±1.9F, 0-6 h left ±1.4F.
