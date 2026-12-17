@@ -21,6 +21,18 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-16 17:57 · Workflow 02
+• Did: graded saved forecasts against official NWS highs/lows
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-16 17:57 · Workflow 02
+• Did: Run finished — nothing new this time
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-16 07:30 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
@@ -327,23 +339,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 • Key findings:
    – 15 reports from Claude (Manager), Forecaster, Learner, Manager, Scorer; 0 needed attention.
    – 2 active lessons.
-• Blocked: nothing
-```
-
-```
-[Manager] Finished — 2026-12-09 15:10 · Workflow weekly review
-• Did: Weekly review of the team log
-• Key findings:
-   – 14 reports from Claude (Manager), Forecaster, Learner, Scorer; 0 needed attention.
-   – 2 active lessons.
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-09 07:31 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
 • Blocked: nothing
 ```
 
