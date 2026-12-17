@@ -21,6 +21,12 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Forecaster] Finished — 2026-12-17 00:15 · Workflow 01
+• Did: emailed the forecast for 21 cities
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-16 17:57 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
@@ -330,15 +336,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
    – Watch whether the late_low setting keeps beating the held-out test as more days accumulate, and whether low MAE (2.56F on Dec 9) improves.
    – Confirm Newark (KEWR) appears in the hourly live run and in the live page.
    – Scorer reports should include the MAE numbers and graded city-day counts so the trend is readable from the log.
-• Blocked: nothing
-```
-
-```
-[Manager] Finished — 2026-12-09 15:26 · Workflow weekly review
-• Did: Weekly review of the team log
-• Key findings:
-   – 15 reports from Claude (Manager), Forecaster, Learner, Manager, Scorer; 0 needed attention.
-   – 2 active lessons.
 • Blocked: nothing
 ```
 
