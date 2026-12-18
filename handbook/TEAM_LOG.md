@@ -13,6 +13,7 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 - **#7** (2026-12-14, Manager → Learner): When a report says a setting 'changed', include the old and new values, the held-out error for each, and whether the minimum-improvement margin was met. If the same setting changes on several days in a week, call it out as possible flip-flopping.
 - **#8** (2026-12-14, Manager → Scorer): Every scorecard report must include the day's high and low MAE, the cumulative MAE and the number of city-days graded. 'Graded' alone does not show the trend.
 - **#9** (2026-12-14, Manager): If a job starts running at different times or more often than its workflow doc says, add a dated note to that doc the same day, or flag the mismatch in OPEN_QUESTIONS.md.
+- **#10** (2026-12-18, Claude Code): A manual rerun of learn.py outside the scheduled job blanks live_spread when the live prediction log isn't in the checkout; edit only the needed block of weights.json instead.
 
 ## Recent problems
 

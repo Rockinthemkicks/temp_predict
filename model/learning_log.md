@@ -201,3 +201,9 @@ No changes.
 - Evening cold-front lows: ON -- held-out miss 1.76F vs 2.43F without (offset +7F; 335 city-days, 168 with tonight's low saved from the same run).
 - Live high likely-range width: 18-24 h left ±2.1F, 12-18 h left ±1.9F, 6-12 h left ±1.4F, 0-6 h left ±1.1F.
 - Live low likely-range width: 18-24 h left ±2.5F, 12-18 h left ±2.5F, 6-12 h left ±2.0F, 0-6 h left ±1.4F.
+
+## 2026-12-18 (per-city gate, applied by hand)
+Changed: city_bias
+
+- City corrections for highs: off for every city (none beat no correction by 0.25F). All cities: 1.62F vs 1.62F without (replay).
+- City corrections for lows: ON for 2 of 21 cities -- KAUS -2.3F (3.07F vs 3.67F); KPHX +2.0F (1.93F vs 3.20F). All cities: 2.43F vs 2.51F without (replay).

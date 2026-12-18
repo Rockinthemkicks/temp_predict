@@ -5,8 +5,11 @@
    "shift": {}
   },
   "low": {
-   "enabled": false,
-   "shift": {}
+   "enabled": true,
+   "shift": {
+    "KAUS": -2.3,
+    "KPHX": 2.0
+   }
   }
  },
  "graded_days_used": 23,
