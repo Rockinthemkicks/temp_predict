@@ -13,6 +13,9 @@ and re-tunes, from the last LEARN_WINDOW_DAYS days:
   3. per-city temperature corrections (only switched on if they help)
   4. the live hourly forecast's lean by time of day (e.g. the 8 AM update
      running 1F cold), from the prediction log on the live-log branch
+  5. bracket probabilities: how spread out the misses are, per city, so the
+     forecast can say how likely each 2F bracket is (brackets.py); checked
+     for calibration by walk-forward replay, written to model/calibration.md
 
 The rule for every change: a candidate is adopted only if it beats the
 current setting on days it was NOT fitted on (leave-one-day-out, or a
@@ -33,6 +36,8 @@ import os
 import statistics as st
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+
+import brackets
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(ROOT, "model")
@@ -455,6 +460,7 @@ def main():
     new["live_bias"] = learn_live(actual, today, notes)
     new["late_low"] = learn_late_low(rows, new["temp"], cur.get("late_low", {}), notes)
     new["live_spread"] = learn_live_spread(actual, today, new["live_bias"], notes)
+    new["brackets"] = brackets.learn_brackets(rows, new, today, notes, temp_blend, num)
 
     changed = {k for k in ("temp", "precip", "city_bias", "live_bias", "late_low") if new[k] != cur[k]}
     new["updated"] = today.isoformat()

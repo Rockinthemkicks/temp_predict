@@ -207,3 +207,9 @@ Changed: city_bias
 
 - City corrections for highs: off for every city (none beat no correction by 0.25F). All cities: 1.62F vs 1.62F without (replay).
 - City corrections for lows: ON for 2 of 21 cities -- KAUS -2.3F (3.07F vs 3.67F); KPHX +2.0F (1.93F vs 3.20F). All cities: 2.43F vs 2.51F without (replay).
+
+## 2026-12-18 (bracket probabilities added)
+Changed: brackets (new)
+
+- Bracket odds for highs: using 'bell curve, one spread for all cities' (walk-forward log score 2.245; normal_pooled 2.245; normal_city 2.273; shape_pooled 2.233; shape_city 2.234). Most likely 2F bracket: said 36%, happened 47%. 80% range (really 85%) held the actual 86% of the time (349 city-days replayed).
+- Bracket odds for lows: using 'shape of past misses (fat tails), one spread for all cities' (walk-forward log score 2.420; normal_pooled 2.566; normal_city 2.552; shape_pooled 2.420; shape_city 2.434). Most likely 2F bracket: said 32%, happened 38%. 80% range (really 86%) held the actual 88% of the time (277 city-days replayed).

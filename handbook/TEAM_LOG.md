@@ -22,6 +22,14 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Claude Code] Finished — 2026-12-18 09:52 · Workflow 02
+• Did: Added bracket probabilities (brackets.py) with walk-forward calibration check; learn.py now updates them daily
+• Key findings: Highs bell curve underconfident: top 2F bracket said 36%, happened 47% (349 city-days); lows fat-tail model chosen, said 32% happened 38%
+• Next: Paper-trading log vs market prices (needs owner OK)
+• Blocked: nothing
+```
+
+```
 [Claude Code] Finished — 2026-12-18 09:25 · Workflow 02
 • Did: Made learn.py city corrections per-city (0.25F margin, 7+ days per city); checked forecasters already apply shift.get(station, 0)
 • Next: Next morning learn run writes the per-city shifts (test run: lows ON for KAUS, KPHX; highs off)
@@ -314,14 +322,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Learner] Finished — 2026-12-11 07:30 · Workflow 02
 • Did: Run finished — nothing new this time
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-11 02:47 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
 • Blocked: nothing
 ```
 

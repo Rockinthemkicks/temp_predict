@@ -7,3 +7,4 @@ Updated 2026-12-07. Agents update this after significant work.
 - 21 cities as of 2026-12-08 (Newark KEWR added).
 - Live page is now an installable phone app that updates in the browser on every open (2026-12-08).
 - City corrections in learn.py are switched on per city (gate: 0.25F better over 7+ graded days) since 2026-12-18.
+- Bracket probabilities (brackets.py) since 2026-12-18: per-degree and 2F bracket odds from the saved forecast; calibration in model/calibration.md.

@@ -5,3 +5,5 @@ Claim a task by putting your agent name in Owner before starting. Never take ove
 | Task | Owner | Status |
 |---|---|---|
 | Precipitation amount predictions | unassigned | open |
+| Bracket probabilities + calibration (for Kalshi-style brackets) | Claude Code | done 2026-12-18 |
+| Paper-trading log: compare bracket odds with market prices (needs owner OK + network host) | unassigned | PROPOSED |
