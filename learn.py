@@ -48,6 +48,8 @@ TEMP_MARGIN_F = 0.10       # an improvement smaller than this is treated as nois
 PRECIP_BRIER_MARGIN = 0.002
 PRECIP_AMOUNT_MARGIN = 0.002
 CITY_BIAS_WINDOW, CITY_BIAS_SHRINK, CITY_BIAS_CAP = 21, 7, 4.0
+CITY_GATE_MIN_DAYS = 7
+CITY_GATE_MARGIN_F = 0.25
 LIVE_BUCKETS = [(18, 25, "18-24 h left"), (12, 18, "12-18 h left"), (6, 12, "6-12 h left"), (0, 6, "0-6 h left")]
 LIVE_SHRINK, LIVE_CAP = 30, 3.0
 
@@ -254,23 +256,40 @@ def learn_city_bias(rows, temp_w, today, notes):
         ds = days_of(rs)
         if len(ds) < MIN_DAYS + 3:
             res[side] = {"enabled": False, "shift": {}}
+            notes.append(f"City corrections for {side}s: off (only {len(ds)} graded days).")
             continue
-        plain, corr = [], []
+        plain, corr = defaultdict(list), defaultdict(list)
         for d in ds[3:]:
             dd = date.fromisoformat(d)
             offs = city_offsets(rs, side, temp_w[side], dd - timedelta(days=2), CITY_BIAS_WINDOW)
             for r in rs:
                 if r["target_date"] != d:
                     continue
+                stn = r["station"]
                 v, a = temp_blend(r, side, temp_w[side]), r[f"act_{side}"]
-                plain.append(abs(round(v) - a))
-                corr.append(abs(round(v + offs.get(r["station"], 0.0)) - a))
-        p, c = st.mean(plain), st.mean(corr)
-        on = c < p - TEMP_MARGIN_F
-        shift = city_offsets(rs, side, temp_w[side], today - timedelta(days=1), CITY_BIAS_WINDOW) if on else {}
+                plain[stn].append(abs(round(v) - a))
+                corr[stn].append(abs(round(v + offs.get(stn, 0.0)) - a))
+        latest = city_offsets(rs, side, temp_w[side], today - timedelta(days=1), CITY_BIAS_WINDOW)
+        shift, passed = {}, []
+        for stn in sorted(plain):
+            if len(plain[stn]) < CITY_GATE_MIN_DAYS:
+                continue
+            p, c = st.mean(plain[stn]), st.mean(corr[stn])
+            off = latest.get(stn, 0.0)
+            if c < p - CITY_GATE_MARGIN_F and off != 0.0:
+                shift[stn] = off
+                passed.append(f"{stn} {off:+.1f}F ({c:.2f}F vs {p:.2f}F)")
+        all_plain = [x for v in plain.values() for x in v]
+        all_mixed = [x for stn in plain for x in (corr[stn] if stn in shift else plain[stn])]
+        p_all, c_all = st.mean(all_plain), st.mean(all_mixed)
+        on = bool(shift)
         res[side] = {"enabled": on, "shift": shift}
-        notes.append(f"City corrections for {side}s: {'ON' if on else 'off'} (replay: {c:.2f}F with vs {p:.2f}F without"
-                     + (f"; biggest: {biggest(shift)}" if on else "") + ").")
+        notes.append(
+            f"City corrections for {side}s: "
+            + (f"ON for {len(shift)} of {len(plain)} cities -- " + "; ".join(passed)
+               if on else f"off for every city (none beat no correction by {CITY_GATE_MARGIN_F:.2f}F)")
+            + f". All cities: {c_all:.2f}F vs {p_all:.2f}F without (replay)."
+        )
     return res
 
 

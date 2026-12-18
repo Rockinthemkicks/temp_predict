@@ -6,3 +6,4 @@ Updated 2026-12-07. Agents update this after significant work.
 - Agent Handbook and team log added 2026-12-07.
 - 21 cities as of 2026-12-08 (Newark KEWR added).
 - Live page is now an installable phone app that updates in the browser on every open (2026-12-08).
+- City corrections in learn.py are switched on per city (gate: 0.25F better over 7+ graded days) since 2026-12-18.
