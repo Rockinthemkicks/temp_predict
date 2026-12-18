@@ -1038,7 +1038,7 @@ def method_mos_official_maxmin(station, model="GFS", target_date=None):
 CITY_STD_UTC_OFFSET = {
     "KLAX": 8, "KSFO": 8, "KSEA": 8, "KLAS": 8, "KPHX": 7, "KDEN": 7,
     "KDFW": 6, "KAUS": 6, "KIAH": 6, "KSAT": 6, "KOKC": 6, "KMSP": 6,
-    "KORD": 6, "KMSY": 6,
+    "KORD": 6, "KMSY": 6, "KMDW": 6, "KHOU": 6,
     "KNYC": 5, "KEWR": 5, "KPHL": 5, "KDCA": 5, "KBOS": 5, "KATL": 5, "KMIA": 5,
 }
 
@@ -1576,6 +1576,8 @@ DEFAULT_CITIES = [
     {"name": "New Orleans, LA",    "lat": 29.9511, "lon": -90.0715,  "station": "KMSY"},
     {"name": "San Antonio, TX",    "lat": 29.4241, "lon": -98.4936,  "station": "KSAT"},
     {"name": "Newark, NJ",         "lat": 40.6895, "lon": -74.1745,  "station": "KEWR"},
+    {"name": "Chicago Midway, IL", "lat": 41.7861, "lon": -87.7524,  "station": "KMDW"},
+    {"name": "Houston Hobby, TX",  "lat": 29.6375, "lon": -95.2825,  "station": "KHOU"},
 ]
 
 

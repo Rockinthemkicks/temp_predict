@@ -30,3 +30,8 @@ The last agent to work here leaves notes for the next one: what it did, what's h
 - Kalshi API facts (checked live): prices are *_dollars strings; volume is volume_fp; strike_type between/greater/less ("greater than 52" = 53 or above); middle brackets start on even degrees; settled markets have status "finalized" and expiration_value = the settled temperature.
 - First settled results arrive after Dec 19's markets settle (Dec 20 morning). The first runs that can bet: 07:45 UTC Dec 19 (lows + highs) and 13:45 UTC (highs).
 - Chicago (Midway) and Houston (Hobby) settle on other stations: logged, never bet. Question in OPEN_QUESTIONS.md.
+
+## 2026-12-18 — Claude Code (Midway + Hobby)
+- Added Chicago Midway (KMDW) and Houston Hobby (KHOU) at the owner's request: temp_forecast.py DEFAULT_CITIES + CITY_STD_UTC_OFFSET, live_forecast.py DISPLAY_TZ, site/index.html CITIES; paper_trade.py now maps Kalshi's Chicago/Houston series to them. O'Hare and Bush stay.
+- Not tested end-to-end here (weather data sites unreachable from the agent sandbox). Check the midnight forecast for Dec 19 lists 23 cities, the next live run includes both, and the Dec 20 scorecard grades them.
+- New cities have no history: no city correction, and bracket odds use the all-city spread until they have graded days.

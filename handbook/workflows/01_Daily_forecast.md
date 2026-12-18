@@ -20,3 +20,4 @@ Email arrives; file saved.
 ## Improvement notes
 - 2026-12-07: Workflow doc created with the Agent Handbook.
 - 2026-12-09: 21 cities now (Newark added). When adding a city, update all three city lists (lesson 1).
+- 2026-12-18: Added Chicago Midway (KMDW) and Houston Hobby (KHOU), the stations Kalshi settles Chicago and Houston on (23 cities).

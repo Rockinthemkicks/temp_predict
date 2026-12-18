@@ -20,3 +20,4 @@ After several weeks: our Brier score below the market's on the same brackets, pr
 
 ## Improvement notes
 - 2026-12-18: Workflow created at the owner's request. NO REAL ORDERS. Kalshi settles on the station named in each market's rules, via The Weather Company. Chicago settles on Midway (CLIMDW) and Houston on Hobby (CLIHOU), not our O'Hare/Bush stations: those are logged, never bet. Fee formula assumed ceil(0.07 x P x (1-P)) per contract; check Kalshi's current fee schedule.
+- 2026-12-18: Added Chicago Midway (KMDW) and Houston Hobby (KHOU), the stations Kalshi settles Chicago and Houston on (23 cities).

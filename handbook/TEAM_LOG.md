@@ -22,6 +22,13 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Claude Code] Finished — 2026-12-18 11:33 · Workflow 01
+• Did: Added Chicago Midway (KMDW) and Houston Hobby (KHOU) as forecast cities (23 total); paper trading maps Kalshi's Chicago/Houston markets to them
+• Next: Confirm both appear in the Dec 19 midnight forecast and next live run
+• Blocked: nothing
+```
+
+```
 [Claude Code] Finished — 2026-12-18 10:06 · Workflow 05
 • Did: Added paper trading against Kalshi prices (paper_trade.py, paper.yml); no real orders
 • Next: First paper bets at the 07:45 UTC run on Dec 19; first settled results Dec 20
@@ -317,12 +324,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Forecaster] Finished — 2026-12-12 00:11 · Workflow 01
 • Did: emailed the forecast for 21 cities
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-11 07:30 · Workflow 02
-• Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
 ```
 

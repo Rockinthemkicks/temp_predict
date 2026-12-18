@@ -47,7 +47,7 @@ DISPLAY_TZ = {
     "KLAS": "America/Los_Angeles", "KPHX": "America/Phoenix", "KDEN": "America/Denver",
     "KDFW": "America/Chicago", "KAUS": "America/Chicago", "KIAH": "America/Chicago",
     "KSAT": "America/Chicago", "KOKC": "America/Chicago", "KMSP": "America/Chicago",
-    "KORD": "America/Chicago", "KMSY": "America/Chicago",
+    "KORD": "America/Chicago", "KMSY": "America/Chicago", "KMDW": "America/Chicago", "KHOU": "America/Chicago",
     "KNYC": "America/New_York", "KEWR": "America/New_York", "KPHL": "America/New_York", "KDCA": "America/New_York",
     "KBOS": "America/New_York", "KATL": "America/New_York", "KMIA": "America/New_York",
 }

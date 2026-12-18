@@ -22,3 +22,6 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 - PROPOSED: Add a required line to the Scorer report format in workflow 02: day MAE (high/low), cumulative MAE, city-days graded.
 - PROPOSED: Workflow 03: have Live post one short weekly status line (runs, failures, city count, whether the time-of-day correction is on) so the Manager can tell it is healthy from the report log.
 - PROPOSED: Record the live_spread and late_low changes in team_log/decisions.md as PROPOSED for owner approval, with their held-out results, if that is still not done.
+
+### 2026-12-18 — owner decided (answered open question)
+- APPROVED: Add Chicago Midway (KMDW) and Houston Hobby (KHOU) as forecast cities, alongside O'Hare and Bush, because Kalshi's Chicago and Houston markets settle on them. Paper trading now uses KMDW/KHOU for those markets.

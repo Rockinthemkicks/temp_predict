@@ -62,8 +62,9 @@ PRICE_RANGE = (0.03, 0.97)   # a 1-2 cent price means the market already knows; 
 
 # Kalshi series -> the station we forecast. settles_on is the station the
 # market's rules name (checked 2026-12-18: "maximum temperature recorded at
-# Chicago (CLIMDW) ... according to The Weather Company"). When it is not our
-# station (Chicago = Midway, Houston = Hobby), brackets are logged, never bet.
+# Chicago (CLIMDW) ... according to The Weather Company"). Chicago settles on
+# Midway and Houston on Hobby, which we forecast since 2026-12-18 (KMDW, KHOU).
+# When settles_on is not our station, brackets are logged, never bet.
 SERIES = {
     "KXHIGHTATL": {"station": "KATL", "side": "high", "settles_on": "KATL"},
     "KXLOWTATL": {"station": "KATL", "side": "low", "settles_on": "KATL"},
@@ -79,8 +80,8 @@ SERIES = {
     "KXLOWTDAL": {"station": "KDFW", "side": "low", "settles_on": "KDFW"},
     "KXHIGHTEWR": {"station": "KEWR", "side": "high", "settles_on": "KEWR"},
     "KXLOWTEWR": {"station": "KEWR", "side": "low", "settles_on": "KEWR"},
-    "KXHIGHTHOU": {"station": "KIAH", "side": "high", "settles_on": "KHOU"},
-    "KXLOWTHOU": {"station": "KIAH", "side": "low", "settles_on": "KHOU"},
+    "KXHIGHTHOU": {"station": "KHOU", "side": "high", "settles_on": "KHOU"},
+    "KXLOWTHOU": {"station": "KHOU", "side": "low", "settles_on": "KHOU"},
     "KXHIGHTLV": {"station": "KLAS", "side": "high", "settles_on": "KLAS"},
     "KXLOWTLV": {"station": "KLAS", "side": "low", "settles_on": "KLAS"},
     "KXHIGHLAX": {"station": "KLAX", "side": "high", "settles_on": "KLAX"},
@@ -95,8 +96,8 @@ SERIES = {
     "KXLOWTNYC": {"station": "KNYC", "side": "low", "settles_on": "KNYC"},
     "KXHIGHTOKC": {"station": "KOKC", "side": "high", "settles_on": "KOKC"},
     "KXLOWTOKC": {"station": "KOKC", "side": "low", "settles_on": "KOKC"},
-    "KXHIGHCHI": {"station": "KORD", "side": "high", "settles_on": "KMDW"},
-    "KXLOWTCHI": {"station": "KORD", "side": "low", "settles_on": "KMDW"},
+    "KXHIGHCHI": {"station": "KMDW", "side": "high", "settles_on": "KMDW"},
+    "KXLOWTCHI": {"station": "KMDW", "side": "low", "settles_on": "KMDW"},
     "KXHIGHPHIL": {"station": "KPHL", "side": "high", "settles_on": "KPHL"},
     "KXLOWTPHIL": {"station": "KPHL", "side": "low", "settles_on": "KPHL"},
     "KXHIGHTPHX": {"station": "KPHX", "side": "high", "settles_on": "KPHX"},
