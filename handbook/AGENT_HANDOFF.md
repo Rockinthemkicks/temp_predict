@@ -24,3 +24,9 @@ The last agent to work here leaves notes for the next one: what it did, what's h
 - First result (24 graded days): highs use a single bell curve but are UNDERCONFIDENT (top 2F bracket said 36%, happened 47%); fat-tail shape model was better calibrated but only 0.012 better in log score, under the margin. Lows use the fat-tail shape (clearly better). Re-check as days accumulate.
 - Not wired into the email or live page yet. Kalshi settlement stations may differ from ours (e.g. Chicago market may settle on Midway, we forecast O'Hare) -- owner to verify per market.
 - Next (PROPOSED in backlog): paper-trading log against market prices.
+
+## 2026-12-18 — Claude Code (paper trading)
+- Added paper_trade.py + .github/workflows/paper.yml (workflow 05): logs every open Kalshi daily high/low bracket for our cities with our odds and paper-bets the best edge per city/side/day under cutoffs (lows before 3 AM local, highs before 9 AM local). NO real orders; Kalshi public data only. Log on the paper-log branch.
+- Kalshi API facts (checked live): prices are *_dollars strings; volume is volume_fp; strike_type between/greater/less ("greater than 52" = 53 or above); middle brackets start on even degrees; settled markets have status "finalized" and expiration_value = the settled temperature.
+- First settled results arrive after Dec 19's markets settle (Dec 20 morning). The first runs that can bet: 07:45 UTC Dec 19 (lows + highs) and 13:45 UTC (highs).
+- Chicago (Midway) and Houston (Hobby) settle on other stations: logged, never bet. Question in OPEN_QUESTIONS.md.
