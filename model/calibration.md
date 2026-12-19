@@ -1,4 +1,4 @@
-# Bracket probability calibration (2026-12-18)
+# Bracket probability calibration (2026-12-19)
 
 Walk-forward replay: every day is predicted using only results known by the night before.
 Brackets are every 2F range (both even and odd starts). A calibrated model's 'happened' column matches its 'predicted' column.
