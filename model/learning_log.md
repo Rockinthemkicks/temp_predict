@@ -230,3 +230,20 @@ Changed: city_bias
 - Live low likely-range width: 18-24 h left ±2.5F, 12-18 h left ±2.5F, 6-12 h left ±2.0F, 0-6 h left ±1.5F.
 - Bracket odds for highs: using 'bell curve, one spread for all cities' (walk-forward log score 2.245; normal_pooled 2.245; normal_city 2.273; shape_pooled 2.233; shape_city 2.234). Most likely 2F bracket: said 36%, happened 47%. 80% range (really 85%) held the actual 86% of the time (349 city-days replayed).
 - Bracket odds for lows: using 'shape of past misses (fat tails), one spread for all cities' (walk-forward log score 2.420; normal_pooled 2.566; normal_city 2.552; shape_pooled 2.420; shape_city 2.434). Most likely 2F bracket: said 32%, happened 38%. 80% range (really 86%) held the actual 88% of the time (277 city-days replayed).
+
+## 2026-12-20
+Changed: city_bias
+
+- Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.60F average miss, 509 city-days; best alternative 1.63F on held-out days).
+- Lows: current mix GFS MOS 0.25, Blend 1 still best (2.33F average miss, 418 city-days; best alternative 2.36F on held-out days).
+- Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.060; alternative 0.061 held out; 361 city-days, 96 wet).
+- Precip amount (average miss): current GFS MOS 0.5, Blend 0.5 still best (0.065"; alternative 0.065" held out; 361 city-days, 96 wet).
+- City corrections for highs: off for every city (none beat no correction by 0.25F). All cities: 1.62F vs 1.62F without (replay).
+- City corrections for lows: ON for 3 of 21 cities -- KAUS -2.5F (3.06F vs 3.75F); KMSY -1.5F (2.35F vs 2.65F); KPHX +2.2F (1.88F vs 3.19F). All cities: 2.36F vs 2.47F without (replay).
+- Live highs (14 days): average miss by time left in the day: 18-24 h left 1.6F; 12-18 h left 1.4F; 6-12 h left 0.8F; 0-6 h left 0.6F. Time-of-day correction off (1.10F with vs 1.09F without).
+- Live lows (14 days): average miss by time left in the day: 18-24 h left 1.9F; 12-18 h left 1.5F; 6-12 h left 1.2F; 0-6 h left 0.9F. Time-of-day correction off (1.37F with vs 1.36F without).
+- Evening cold-front lows: ON -- held-out miss 1.74F vs 2.35F without (offset +7F; 377 city-days, 209 with tonight's low saved from the same run).
+- Live high likely-range width: 18-24 h left ±2.1F, 12-18 h left ±1.9F, 6-12 h left ±1.4F, 0-6 h left ±1.1F.
+- Live low likely-range width: 18-24 h left ±2.5F, 12-18 h left ±2.4F, 6-12 h left ±1.9F, 0-6 h left ±1.4F.
+- Bracket odds for highs: using 'bell curve, one spread for all cities' (walk-forward log score 2.241; normal_pooled 2.241; normal_city 2.270; shape_pooled 2.231; shape_city 2.232). Most likely 2F bracket: said 36%, happened 47%. 80% range (really 85%) held the actual 85% of the time (370 city-days replayed).
+- Bracket odds for lows: using 'shape of past misses (fat tails), one spread for all cities' (walk-forward log score 2.392; normal_pooled 2.538; normal_city 2.520; shape_pooled 2.392; shape_city 2.401). Most likely 2F bracket: said 33%, happened 40%. 80% range (really 86%) held the actual 89% of the time (298 city-days replayed).

@@ -929,3 +929,26 @@ target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_lo
 2026-12-18,"New Orleans, LA",KMSY,moderate change,61,63,-2,45,42,3,0.0,0,0.0,0.0
 2026-12-18,"San Antonio, TX",KSAT,moderate change,65,70,-5,38,38,0,0.0,0,0.0,0.0
 2026-12-18,"Newark, NJ",KEWR,rapidly changing,48,48,0,31,29,2,0.0,2,0.0,0.0
+2026-12-19,"Los Angeles, CA",KLAX,stagnant,76,76,0,53,51,2,0.0,0,0.0,0.0
+2026-12-19,"New York City, NY",KNYC,rapidly changing,41,41,0,35,33,2,0.0,0,0.0,0.0
+2026-12-19,"Miami, FL",KMIA,rapidly changing,73,71,2,61,59,2,0.021,18,0.001,0.021
+2026-12-19,"Chicago, IL",KORD,moderate change,39,40,-1,19,21,-2,0.0,7,0.0,0.0
+2026-12-19,"Dallas, TX",KDFW,rapidly changing,61,62,-1,35,32,3,0.0,0,0.0,0.0
+2026-12-19,"Austin, TX",KAUS,rapidly changing,65,66,-1,32,28,4,0.0,0,0.0,0.0
+2026-12-19,"Philadelphia, PA",KPHL,rapidly changing,42,41,1,32,31,1,0.0,0,0.0,0.0
+2026-12-19,"Houston, TX",KIAH,rapidly changing,64,65,-1,41,40,1,0.0,1,0.0,0.0
+2026-12-19,"Denver, CO",KDEN,rapidly changing,60,62,-2,33,34,-1,0.0,0,0.0,0.0
+2026-12-19,"Phoenix, AZ",KPHX,stagnant,73,74,-1,47,46,1,0.0,0,0.0,0.0
+2026-12-19,"Atlanta, GA",KATL,rapidly changing,48,50,-2,33,31,2,0.0,0,0.0,0.0
+2026-12-19,"San Francisco, CA",KSFO,moderate change,62,60,2,46,46,0,0.0,0,0.0,0.0
+2026-12-19,"Minneapolis, MN",KMSP,rapidly changing,42,43,-1,18,23,-5,0.0,6,0.0,0.0
+2026-12-19,"Washington, DC",KDCA,rapidly changing,45,44,1,33,33,0,0.0,0,0.0,0.0
+2026-12-19,"Oklahoma City, OK",KOKC,rapidly changing,57,59,-2,27,25,2,0.0,0,0.0,0.0
+2026-12-19,"Seattle, WA",KSEA,rapidly changing,44,45,-1,41,38,3,0.202,81,0.44,-0.238
+2026-12-19,"Las Vegas, NV",KLAS,moderate change,64,64,0,46,43,3,0.0,0,0.0,0.0
+2026-12-19,"Boston, MA",KBOS,rapidly changing,41,43,-2,32,33,-1,0.0,0,0.0,0.0
+2026-12-19,"New Orleans, LA",KMSY,rapidly changing,56,55,1,42,42,0,0.0,0,0.0,0.0
+2026-12-19,"San Antonio, TX",KSAT,rapidly changing,64,66,-2,37,36,1,0.0,1,0.001,0.0
+2026-12-19,"Newark, NJ",KEWR,rapidly changing,43,42,1,32,33,-1,0.0,0,0.0,0.0
+2026-12-19,"Chicago Midway, IL",KMDW,moderate change,39,41,-2,20,22,-2,0.0,6,0.0,0.0
+2026-12-19,"Houston Hobby, TX",KHOU,rapidly changing,64,63,1,44,45,-1,0.0,0,0.0,0.0
