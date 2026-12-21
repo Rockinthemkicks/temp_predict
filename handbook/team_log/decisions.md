@@ -25,3 +25,12 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 
 ### 2026-12-18 — owner decided (answered open question)
 - APPROVED: Add Chicago Midway (KMDW) and Houston Hobby (KHOU) as forecast cities, alongside O'Hare and Bush, because Kalshi's Chicago and Houston markets settle on them. Paper trading now uses KMDW/KHOU for those markets.
+
+### 2026-12-21 02:39 — proposed by the Manager (waiting for the owner)
+- PROPOSED: Workflow 02: document that the Scorer and Learner run several times a day (about 01:00–02:00 on some days, 07:30, and an afternoon run at about 15:00–18:00, e.g. 3 runs on Dec 16), and say which run emails the scorecard. Or confirm the extra runs are unintended. Also confirm that grading at the early hour uses final official NWS values.
+- PROPOSED: Workflow 02: any Learner report that changes a setting (late_low, city_bias, weights) must list the old and new values, the held-out numbers and the margin check. Consider a minimum number of days between changes to the same setting.
+- PROPOSED: Workflow 02: required Scorer report line: day MAE (high/low), cumulative MAE, city-days graded.
+- PROPOSED: Workflow 02: approve or reject the per-city correction rule (0.25F margin, 7+ days per city) that Claude Code added on Dec 18, and record it in decisions.md.
+- PROPOSED: Workflow 03: Live posts one short weekly status line (runs, failures, city count, time-of-day correction on or off).
+- PROPOSED: Add the Paper trader to the handbook's team list (it runs workflow 05 but is not listed) and require a report per run.
+- PROPOSED: Record the live_spread and late_low changes in decisions.md as PROPOSED with their held-out results, if still not done.
