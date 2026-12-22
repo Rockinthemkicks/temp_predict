@@ -952,3 +952,26 @@ target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_lo
 2026-12-19,"Newark, NJ",KEWR,rapidly changing,43,42,1,32,33,-1,0.0,0,0.0,0.0
 2026-12-19,"Chicago Midway, IL",KMDW,moderate change,39,41,-2,20,22,-2,0.0,6,0.0,0.0
 2026-12-19,"Houston Hobby, TX",KHOU,rapidly changing,64,63,1,44,45,-1,0.0,0,0.0,0.0
+2026-12-20,"Los Angeles, CA",KLAX,moderate change,72,71,1,56,54,2,0.03,27,0.0,0.03
+2026-12-20,"New York City, NY",KNYC,rapidly changing,43,44,-1,30,30,0,0.0,10,0.0,0.0
+2026-12-20,"Miami, FL",KMIA,rapidly changing,73,70,3,55,57,-2,0.0,1,0.0,0.0
+2026-12-20,"Chicago, IL",KORD,rapidly changing,45,49,-4,33,34,-1,0.0,6,0.0,0.0
+2026-12-20,"Dallas, TX",KDFW,moderate change,68,68,0,42,37,5,0.0,0,0.0,0.0
+2026-12-20,"Austin, TX",KAUS,moderate change,67,65,2,39,46,-7,0.0,10,0.02,-0.02
+2026-12-20,"Philadelphia, PA",KPHL,moderate change,46,47,-1,27,27,0,0.0,8,0.0,0.0
+2026-12-20,"Houston, TX",KIAH,stagnant,64,60,4,46,46,0,0.105,31,0.35,-0.245
+2026-12-20,"Denver, CO",KDEN,rapidly changing,62,63,-1,36,34,2,0.0,0,0.0,0.0
+2026-12-20,"Phoenix, AZ",KPHX,stagnant,74,74,0,48,48,0,0.0,0,0.0,0.0
+2026-12-20,"Atlanta, GA",KATL,stagnant,56,58,-2,30,30,0,0.0,1,0.0,0.0
+2026-12-20,"San Francisco, CA",KSFO,moderate change,60,62,-2,49,46,3,0.29,80,0.28,0.01
+2026-12-20,"Minneapolis, MN",KMSP,rapidly changing,42,44,-2,32,31,1,0.0,21,0.001,0.0
+2026-12-20,"Washington, DC",KDCA,stagnant,49,49,0,28,29,-1,0.0,3,0.0,0.0
+2026-12-20,"Oklahoma City, OK",KOKC,stagnant,62,63,-1,37,31,6,0.0,0,0.0,0.0
+2026-12-20,"Seattle, WA",KSEA,stagnant,40,39,1,36,32,4,0.918,100,1.62,-0.702
+2026-12-20,"Las Vegas, NV",KLAS,stagnant,64,63,1,45,42,3,0.0,2,0.0,0.0
+2026-12-20,"Boston, MA",KBOS,stagnant,40,38,2,29,30,-1,0.0,62,0.0,0.0
+2026-12-20,"New Orleans, LA",KMSY,stagnant,61,58,3,41,41,0,0.0,3,0.0,0.0
+2026-12-20,"San Antonio, TX",KSAT,stagnant,66,63,3,46,49,-3,0.0,36,0.02,-0.02
+2026-12-20,"Newark, NJ",KEWR,stagnant,45,45,0,27,29,-2,0.0,10,0.0,0.0
+2026-12-20,"Chicago Midway, IL",KMDW,rapidly changing,46,49,-3,32,34,-2,0.0,5,0.0,0.0
+2026-12-20,"Houston Hobby, TX",KHOU,stagnant,64,61,3,50,51,-1,0.26,51,0.22,0.04
