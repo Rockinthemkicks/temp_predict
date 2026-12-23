@@ -998,3 +998,26 @@ target_date,city,station,pattern,fc_high,act_high,err_high,fc_low,act_low,err_lo
 2026-12-21,"Newark, NJ",KEWR,rapidly changing,52,55,-3,38,37,1,0.0,5,0.0,0.0
 2026-12-21,"Chicago Midway, IL",KMDW,rapidly changing,46,45,1,30,30,0,0.0,5,0.0,0.0
 2026-12-21,"Houston Hobby, TX",KHOU,rapidly changing,69,69,0,59,58,1,0.0,11,0.0,0.0
+2026-12-22,"Los Angeles, CA",KLAX,rapidly changing,62,61,1,47,51,-4,0.0,1,0.0,0.0
+2026-12-22,"New York City, NY",KNYC,rapidly changing,46,47,-1,35,37,-2,0.0,1,0.0,0.0
+2026-12-22,"Miami, FL",KMIA,rapidly changing,79,81,-2,70,72,-2,0.161,33,0.03,0.131
+2026-12-22,"Chicago, IL",KORD,rapidly changing,58,58,0,40,40,0,0.005,45,0.0,0.005
+2026-12-22,"Dallas, TX",KDFW,moderate change,75,73,2,47,62,-15,0.055,22,0.08,-0.025
+2026-12-22,"Austin, TX",KAUS,moderate change,76,74,2,55,50,5,0.02,22,0.001,0.02
+2026-12-22,"Philadelphia, PA",KPHL,rapidly changing,49,51,-2,33,33,0,0.0,0,0.0,0.0
+2026-12-22,"Houston, TX",KIAH,moderate change,76,76,0,62,64,-2,0.075,57,1.02,-0.945
+2026-12-22,"Denver, CO",KDEN,rapidly changing,33,29,4,19,16,3,0.005,22,0.001,0.005
+2026-12-22,"Phoenix, AZ",KPHX,rapidly changing,61,62,-1,44,48,-4,0.0,8,0.0,0.0
+2026-12-22,"Atlanta, GA",KATL,moderate change,61,62,-1,37,36,1,0.126,54,0.13,-0.004
+2026-12-22,"San Francisco, CA",KSFO,rapidly changing,54,54,0,42,43,-1,0.0,2,0.0,0.0
+2026-12-22,"Minneapolis, MN",KMSP,rapidly changing,44,41,3,31,33,-2,0.0,12,0.01,-0.01
+2026-12-22,"Washington, DC",KDCA,rapidly changing,54,55,-1,36,35,1,0.0,1,0.0,0.0
+2026-12-22,"Oklahoma City, OK",KOKC,rapidly changing,65,64,1,37,44,-7,0.135,70,0.2,-0.065
+2026-12-22,"Seattle, WA",KSEA,moderate change,37,39,-2,27,30,-3,0.0,17,0.001,0.0
+2026-12-22,"Las Vegas, NV",KLAS,rapidly changing,51,50,1,40,40,0,0.0,2,0.0,0.0
+2026-12-22,"Boston, MA",KBOS,rapidly changing,43,44,-1,32,35,-3,0.0,3,0.0,0.0
+2026-12-22,"New Orleans, LA",KMSY,moderate change,72,70,2,58,58,0,0.66,82,2.65,-1.99
+2026-12-22,"San Antonio, TX",KSAT,moderate change,74,71,3,56,55,1,0.0,14,0.01,-0.01
+2026-12-22,"Newark, NJ",KEWR,rapidly changing,48,48,0,33,35,-2,0.0,1,0.0,0.0
+2026-12-22,"Chicago Midway, IL",KMDW,rapidly changing,59,58,1,41,43,-2,0.005,44,0.01,-0.005
+2026-12-22,"Houston Hobby, TX",KHOU,moderate change,76,76,0,62,64,-2,0.105,59,0.94,-0.835
