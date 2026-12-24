@@ -37,3 +37,6 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 
 ### 2026-12-24 — proposed diagnostic only (owner review)
 - PROPOSED: Keep a fixed 50/50 blend of raw probability and contemporaneous market YES midpoint alongside the original probability, without changing paper entries or forecasts. Historical pre-cutoff first-eligible Brier: raw 0.1159, blend 0.0920, market 0.0837 (288 brackets, 3 dates, all highs). Separate prospective evaluation begins Dec 25 UTC; review only after substantially more independent days and do not replace raw odds or claim an edge based on this replay. The dashboard may display both with the original raw model clearly labeled. No real-money orders.
+
+### 2026-12-24 — owner approval
+- APPROVED: Merge PR #8 and activate the paper-only dashboard and parallel fixed probability shadow evaluation. This approval is limited to display/reporting and experimental comparison; it does not approve replacement of raw odds, altered entry or settlement rules, scheduling changes, spending, or real-money orders.
