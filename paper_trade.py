@@ -44,6 +44,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 import brackets
+from paper_shadow import shadow_report
 from live_forecast import DISPLAY_TZ
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -369,6 +370,8 @@ def report():
         n_bad = sum(len(v) for v in bad.values())
         lines.append(f"Kalshi's settled value vs our official number: {agree} match, {n_bad} differ"
                      + (" (" + "; ".join(f"{k}: " + ", ".join(v[:3]) for k, v in sorted(bad.items())) + ")" if bad else "") + ".")
+    # Independent, fixed-form probability comparison; does not change bets or grading.
+    lines.extend(shadow_report(log, DISPLAY_TZ, MAX_SPREAD))
     for l in lines:
         print("[report] finding: " + l)
     return lines

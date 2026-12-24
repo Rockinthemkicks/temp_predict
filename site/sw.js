@@ -1,7 +1,7 @@
 // App shell only: the page is fetched fresh when online (cached copy if offline).
 // Weather data (NWS, Open-Meteo, GitHub) is never cached here, so numbers are always live.
-const CACHE = 'live-forecast-v2';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'live-forecast-v3';
+const SHELL = ['./', 'index.html', 'paper-dashboard.js', 'paper-dashboard.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));

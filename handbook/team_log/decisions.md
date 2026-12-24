@@ -34,3 +34,6 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 - PROPOSED: Workflow 03: Live posts one short weekly status line (runs, failures, city count, time-of-day correction on or off).
 - PROPOSED: Add the Paper trader to the handbook's team list (it runs workflow 05 but is not listed) and require a report per run.
 - PROPOSED: Record the live_spread and late_low changes in decisions.md as PROPOSED with their held-out results, if still not done.
+
+### 2026-12-24 — proposed diagnostic only (owner review)
+- PROPOSED: Keep a fixed 50/50 blend of raw probability and contemporaneous market YES midpoint alongside the original probability, without changing paper entries or forecasts. Historical pre-cutoff first-eligible Brier: raw 0.1159, blend 0.0920, market 0.0837 (288 brackets, 3 dates, all highs). Separate prospective evaluation begins Dec 25 UTC; review only after substantially more independent days and do not replace raw odds or claim an edge based on this replay. The dashboard may display both with the original raw model clearly labeled. No real-money orders.
