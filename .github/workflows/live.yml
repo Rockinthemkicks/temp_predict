@@ -19,7 +19,9 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 20   # live_forecast.py stops starting new cities after 14 (LIVE_TIME_BUDGET)
+    env:
+      TEMP_FORECAST_RETRY_BUDGET: "90"   # seconds of retrying per run; keeps the last city inside the limit
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy_first.outputs.page_url }}

@@ -26,6 +26,13 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Claude] Finished — 2026-12-23 20:40 · Workflow 03
+• Did: made the live run save finished cities instead of being cancelled when weather servers are slow (pull request, waiting for the owner)
+• Next: check the first live runs after it is merged
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-23 16:44 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
@@ -327,12 +334,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
    – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.58F average miss, 447 city-days; best alternative 1.59F on held-out days).
    – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.34F average miss, 356 city-days; best alternative 2.39F on held-out days).
    – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.064; alternative 0.065 held out; 314 city-days, 87 wet).
-• Blocked: nothing
-```
-
-```
-[Forecaster] Finished — 2026-12-17 00:15 · Workflow 01
-• Did: emailed the forecast for 21 cities
 • Blocked: nothing
 ```
 

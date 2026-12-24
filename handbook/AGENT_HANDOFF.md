@@ -35,3 +35,8 @@ The last agent to work here leaves notes for the next one: what it did, what's h
 - Added Chicago Midway (KMDW) and Houston Hobby (KHOU) at the owner's request: temp_forecast.py DEFAULT_CITIES + CITY_STD_UTC_OFFSET, live_forecast.py DISPLAY_TZ, site/index.html CITIES; paper_trade.py now maps Kalshi's Chicago/Houston series to them. O'Hare and Bush stay.
 - Not tested end-to-end here (weather data sites unreachable from the agent sandbox). Check the midnight forecast for Dec 19 lists 23 cities, the next live run includes both, and the Dec 20 scorecard grades them.
 - New cities have no history: no city correction, and bracket odds use the all-city spread until they have graded days.
+
+## 2026-12-23 — Claude (live run timeouts)
+- live.yml was cancelled 11 times on Dec 23. In the logs, Iowa Mesonet MOS calls alone took 40-100 s; only one of the 11 runs shows an Open-Meteo 429. Added LIVE_TIME_BUDGET (840 s), a 90 s retry budget for live.yml, a rotating start city and one delayed retry of the shared Open-Meteo call.
+- Skipped cities are marked in latest.json and left out of live_log.csv.
+- Tested with simulated slow servers only (weather sites unreachable from the agent sandbox). Check the first runs after merging; a partial run shows a "ran out of time" warning.
