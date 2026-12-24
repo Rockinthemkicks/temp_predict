@@ -167,7 +167,8 @@ async function midnight(date){
 async function hourlyAll(){
   const u='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+'&longitude='+CITIES.map(c=>c.lon).join(',')+
     '&hourly=temperature_2m,precipitation,precipitation_probability&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=GMT&past_days=1&forecast_days=3';
-  let d=await getJSON(u);d=Array.isArray(d)?d:[d];
+  let d;try{d=await getJSON(u)}catch(e){await new Promise(r=>setTimeout(r,3000));d=await getJSON(u)}
+  d=Array.isArray(d)?d:[d];
   return d.map(x=>{const h=x.hourly||{};return(h.time||[]).map((t,i)=>({t:Date.parse(t+':00Z'),temp:h.temperature_2m[i],p:h.precipitation[i],pop:h.precipitation_probability[i]}))});
 }
 async function observations(c,start){
@@ -236,11 +237,22 @@ async function loadCity(c,path,now){
   r.high=estimate('high',r.path,day,now,r.sum,[{s:A(7),e:A(19),v:num(m.fc_high)}]);
   r.low=estimate('low',r.path,day,now,r.sum,[{s:A(-5),e:A(8),v:num(m.fc_low)},{s:A(19),e:A(32),v:num(m.nbm_next_low)}]);
   r.hoursLeft=Math.max(0,(day.end-now)/H);
+  // No hourly forecast: what's been observed so far is not the day's high or low yet. Use the midnight
+  // forecast while the usual time of the high (before 5 PM) or low (before 9 AM) is still ahead;
+  // after that, or once it's been passed, show the observed value, labelled "so far" and without odds.
+  r.noPath=!r.path.some(p=>p.temp!=null);
+  if(r.noPath&&r.hoursLeft>0){
+    const hr=24-r.hoursLeft;
+    for(const[side,until]of[['high',17],['low',9]]){const e=r[side],fc=num(m['fc_'+side]);
+      if(fc!=null&&hr<until&&(e.so==null||(side==='high'?e.so<fc:e.so>fc)))e.exp=e.value=fc;
+      else e.soFar=true}
+    r.errors.push('Hourly forecast unavailable: using the midnight forecast and observations');
+  }
   // learned lean by time of day (learn.py), never contradicting what's already been observed
   for(const side of['high','low']){const lb=LEARNED&&LEARNED.live_bias&&LEARNED.live_bias[side],e=r[side];
-    if(lb&&lb.enabled&&e.exp!=null){const sh=+((lb.shift||{})[bucketOf(r.hoursLeft)]||0);
+    if(lb&&lb.enabled&&e.exp!=null&&!r.noPath){const sh=+((lb.shift||{})[bucketOf(r.hoursLeft)]||0);
       if(sh){e.exp+=sh;e.lean=sh;const v=[e.exp,e.so].filter(x=>x!=null);e.value=side==='high'?Math.max(...v):Math.min(...v)}}}
-  r.oh=odds('high',r.high,r.hoursLeft);r.ol=odds('low',r.low,r.hoursLeft);
+  r.oh=r.high.soFar?[]:odds('high',r.high,r.hoursLeft);r.ol=r.low.soFar?[]:odds('low',r.low,r.hoursLeft);
   const rest=r.path.filter(p=>p.t>now&&p.t<=day.end);
   r.restP=rest.reduce((a,p)=>a+(p.p||0),0);
   const pops=rest.map(p=>p.pop).filter(v=>v!=null);r.restPop=pops.length?Math.max(...pops):null;
@@ -255,9 +267,9 @@ function card(r){
   return `<article class="card">
     <div class="top"><div><button class="star" data-st="${esc(c.station)}" aria-pressed="${favs.has(c.station)}" aria-label="Star ${esc(c.city)}">${favs.has(c.station)?'★':'☆'}</button> <span class="name">${esc(c.city)}</span></div><span class="time">${esc(fmtT(Date.now(),c.tz))} local</span></div>
     <div class="big">
-      <div><span class="lab">Live high</span><span class="num" style="color:${tcol(r.high.value)}">${deg(r.high.value)}</span><span class="rng">${rh?(rh[0]===rh[1]?'locked in':`likely ${rh[0]}–${rh[1]}°`):''}</span></div>
-      <div><span class="lab">Live low</span><span class="num" style="color:${tcol(r.low.value)}">${deg(r.low.value)}</span><span class="rng">${rl?(rl[0]===rl[1]?'locked in':`likely ${rl[0]}–${rl[1]}°`):''}</span></div>
-      <div><span class="lab">Rain today</span><span class="num" style="color:var(--rain)">${inch(total)}</span><span class="rng">${r.restPop!=null?pct(r.restPop)+' chance rest of day':''}</span></div>
+      <div><span class="lab">Live high</span><span class="num" style="color:${tcol(r.high.value)}">${deg(r.high.value)}</span><span class="rng">${rh?(rh[0]===rh[1]?'locked in':`likely ${rh[0]}–${rh[1]}°`):r.high.soFar?'so far':''}</span></div>
+      <div><span class="lab">Live low</span><span class="num" style="color:${tcol(r.low.value)}">${deg(r.low.value)}</span><span class="rng">${rl?(rl[0]===rl[1]?'locked in':`likely ${rl[0]}–${rl[1]}°`):r.low.soFar?'so far':''}</span></div>
+      <div><span class="lab">${r.noPath?'Rain so far':'Rain today'}</span><span class="num" style="color:var(--rain)">${inch(total)}</span><span class="rng">${r.restPop!=null?pct(r.restPop)+' chance rest of day':''}</span></div>
     </div>
     <div class="now">Now <b>${deg(s.cur)}</b>${s.curT?` at ${esc(fmtT(s.curT,c.tz))}`:''} · so far <b>${deg(s.hi)}</b> / <b>${deg(s.lo)}</b> · rain so far <b>${inch(s.precip)}</b>${n.text?` · NWS: ${esc(n.text)}`:''}</div>
     <div class="fig" data-st="${esc(c.station)}" role="img" aria-label="Temperature and rain through today in ${esc(c.city)}"><svg></svg></div>
@@ -314,14 +326,14 @@ let busy=false,lastLoad=0;
 async function load(){
   if(busy)return;busy=true;const now=Date.now();
   $('#status').textContent='Getting the latest observations…';
-  let paths=[];await loadLearned();
-  try{paths=await hourlyAll()}catch(e){$('#status').textContent='Hourly forecast unavailable ('+e.message+'); showing observations only.'}
+  let paths=[],warn='';await loadLearned();
+  try{paths=await hourlyAll()}catch(e){warn='Hourly forecast unavailable ('+e.message+'): using the midnight forecast and observations. '}
   let done=0;
   const order=[...CITIES].sort((a,b)=>favs.has(b.station)-favs.has(a.station));
   await pool(order,5,async c=>{await loadCity(c,paths[CITIES.indexOf(c)],now).catch(e=>{});done++;render();
     $('#status').textContent=`Updating… ${done} of ${CITIES.length} cities`});
   lastLoad=Date.now();busy=false;
-  $('#status').textContent=`Live as of ${fmtT(lastLoad,Intl.DateTimeFormat().resolvedOptions().timeZone)}. Refreshes when you open the app and every 10 minutes.`+(LEARNED&&LEARNED.updated?` Model retrained ${LEARNED.updated} from ${LEARNED.graded_days_used} graded days.`:'');
+  $('#status').textContent=warn+`Live as of ${fmtT(lastLoad,Intl.DateTimeFormat().resolvedOptions().timeZone)}. Refreshes when you open the app and every 10 minutes.`+(LEARNED&&LEARNED.updated?` Model retrained ${LEARNED.updated} from ${LEARNED.graded_days_used} graded days.`:'');
 }
 $('#q').addEventListener('input',render);
 $('#favs').setAttribute('aria-pressed',favOnly);

@@ -40,3 +40,6 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 
 ### 2026-12-24 — owner approval
 - APPROVED: Merge PR #8 and activate the paper-only dashboard and parallel fixed probability shadow evaluation. This approval is limited to display/reporting and experimental comparison; it does not approve replacement of raw odds, altered entry or settlement rules, scheduling changes, spending, or real-money orders.
+
+### 2026-12-24 - owner approval (reliability fixes)
+- APPROVED: Prepare a pull request fixing snapshot timing, the lost-save retry, the false 'locked in' display and the blank dashboard, with forecast and betting rules unchanged. Merging is the owner's decision.

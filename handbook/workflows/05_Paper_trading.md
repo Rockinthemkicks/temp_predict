@@ -4,7 +4,7 @@
 
 **Who:** Paper trader.
 
-**Schedule:** 07:45 and 13:45 UTC (`paper.yml`), i.e. just after the midnight forecast and before 9 AM Eastern.
+**Schedule:** Starts when the midnight forecast run (`forecast.yml`) finishes, about 12:16 AM Denver; plus a second look at 13:45 UTC on GitHub's own timer, which is often late (`paper.yml`).
 
 ## Steps
 1. `paper_trade.py settle`: fill in Kalshi's result and settled value for finished brackets; paper profit/loss.
@@ -21,3 +21,4 @@ After several weeks: our Brier score below the market's on the same brackets, pr
 ## Improvement notes
 - 2026-12-18: Workflow created at the owner's request. NO REAL ORDERS. Kalshi settles on the station named in each market's rules, via The Weather Company. Chicago settles on Midway (CLIMDW) and Houston on Hobby (CLIHOU), not our O'Hare/Bush stations: those are logged, never bet. Fee formula assumed ceil(0.07 x P x (1-P)) per contract; check Kalshi's current fee schedule.
 - 2026-12-18: Added Chicago Midway (KMDW) and Houston Hobby (KHOU), the stations Kalshi settles Chicago and Houston on (23 cities).
+- 2026-12-24: The 07:45 UTC timer was late or skipped every day since launch, so no low was ever bet before its 3 AM cutoff. The snapshot now starts when the forecast run finishes. Bets are therefore priced earlier (about 12:20 AM Denver, not morning): don't pool results from before and after this change. Log fetch/save moved to .github/scripts/ (a failed push used to be reported as saved without the new rows). Entry, fee and settlement rules unchanged.
