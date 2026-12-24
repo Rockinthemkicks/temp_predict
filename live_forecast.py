@@ -32,6 +32,7 @@ import json
 import math
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -40,6 +41,13 @@ from learn import bucket as hours_left_bucket
 
 NOWCAST_DECAY_H = 6.0     # e-folding time of the observed-minus-forecast gap
 MAX_ANCHOR_SHIFT_F = 8.0  # largest NBM-anchoring shift applied to the hourly path
+
+# Dec 23 2026: 11 hourly runs were cancelled at GitHub's 20-minute limit because
+# the weather servers were slow (about a minute per city), and a cancelled run
+# saves nothing. No new city is started after this many seconds, so whatever is
+# finished still gets logged and published.
+TIME_BUDGET_S = float(os.environ.get("LIVE_TIME_BUDGET", "840"))
+HOURLY_RETRY_WAIT_S = 60  # Open-Meteo's short-term rate limit is per minute
 
 # Real (daylight-saving aware) time zone, for showing local times only.
 DISPLAY_TZ = {
@@ -150,6 +158,26 @@ def fetch_hourly_all(cities):
         out.append({"time": times, "temp": h.get("temperature_2m", []),
                     "precip": h.get("precipitation", []), "pop": h.get("precipitation_probability", [])})
     return out
+
+
+def fetch_hourly_with_retry(cities):
+    """Every city's today forecast hangs on this one call, so if it fails
+    (e.g. 429 Too Many Requests) wait a minute and try once more."""
+    try:
+        return fetch_hourly_all(cities)
+    except Exception as e:
+        print(f"Hourly forecast failed, trying again in {HOURLY_RETRY_WAIT_S}s: {e}", file=sys.stderr, flush=True)
+        time.sleep(HOURLY_RETRY_WAIT_S)
+        return fetch_hourly_all(cities)
+
+
+def rotated(items, now):
+    """Start half a list further along each hour, so when time runs out it
+    isn't always the same cities that miss out."""
+    if not items:
+        return []
+    k = int(now.timestamp() // 3600) * max(1, len(items) // 2) % len(items)
+    return items[k:] + items[:k]
 
 
 def _path(series, start, end):
@@ -336,23 +364,33 @@ def main():
     ap.add_argument("--log", default=None, help="append this run's predictions to a CSV")
     args = ap.parse_args()
 
+    started = time.monotonic()
     now = datetime.now(timezone.utc)
     cities = tf.DEFAULT_CITIES
     try:
-        hourly = fetch_hourly_all(cities)
+        hourly = fetch_hourly_with_retry(cities)
     except Exception as e:
         print(f"Hourly forecast unavailable: {e}", file=sys.stderr)
         hourly = [{"time": [], "temp": [], "precip": [], "pop": []} for _ in cities]
 
-    results = []
-    for city, series in zip(cities, hourly):
+    done = {}
+    for city, series in rotated(list(zip(cities, hourly)), now):
+        if done and time.monotonic() - started > TIME_BUDGET_S:
+            break
         off = tf.std_offset_hours(city["station"], city["lon"])
         today = (now - timedelta(hours=off)).date()
         try:
-            results.append(run_city(city, series, now, midnight_forecast(today)))
+            done[city["station"]] = run_city(city, series, now, midnight_forecast(today))
         except Exception as e:
-            results.append({"city": city["name"], "station": city["station"], "errors": [str(e)]})
+            done[city["station"]] = {"city": city["name"], "station": city["station"], "errors": [str(e)]}
         print(f"{city['name']}: done", file=sys.stderr, flush=True)
+    skipped = [c for c in cities if c["station"] not in done]
+    if skipped:
+        print(f"::warning::Live forecast ran out of time: {len(done)} of {len(cities)} cities updated; "
+              f"skipped {', '.join(c['name'] for c in skipped)}", flush=True)
+    results = [done.get(c["station"]) or {"city": c["name"], "station": c["station"], "skipped": True,
+                                          "errors": ["skipped: the weather servers were slow this hour"]}
+               for c in cities]
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     payload = {"generated_utc": now.isoformat(timespec="seconds"),
@@ -372,6 +410,8 @@ def main():
                             "precip_so_far", "precip_expected", "precip_chance_rest",
                             "tomorrow_high", "tomorrow_low", "tomorrow_precip", "tomorrow_chance"])
             for r in results:
+                if r.get("skipped"):
+                    continue
                 t = r.get("today") or {}
                 d = t.get("detail") or {}
                 m = r.get("tomorrow") or {}
@@ -381,7 +421,7 @@ def main():
                             t.get("current_temp"), t.get("nbm_high"), t.get("nbm_low"),
                             t.get("precip_so_far"), t.get("precip_expected"), t.get("precip_chance_rest"),
                             m.get("high"), m.get("low"), m.get("precip"), m.get("precip_chance")])
-    print(f"Wrote {args.out} ({len(results)} cities)", file=sys.stderr)
+    print(f"Wrote {args.out} ({len(done)} of {len(cities)} cities)", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -22,3 +22,4 @@ Page updated hourly.
 - 2026-12-08: GitHub schedule now runs at :10 and :40 (more graded hourly predictions for learning; GitHub skips many scheduled runs).
 - 2026-12-09: The cron-job.org hourly trigger is gone; GitHub's own schedule (:10 and :40) is the primary trigger and ran 32 times in 2 days. Re-adding cron-job.org is optional (agent-hq SCHEDULES.md).
 - 2026-12-18: Added Chicago Midway (KMDW) and Houston Hobby (KHOU), the stations Kalshi settles Chicago and Houston on (23 cities).
+- 2026-12-23: 11 hourly runs hit the 20-minute limit and lost all their predictions because the weather servers were slow. live_forecast.py now starts no new city after 14 minutes, saves what's finished, begins with a different city each hour, and tries the shared Open-Meteo call again after a minute.
