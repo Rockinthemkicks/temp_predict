@@ -1,0 +1,25 @@
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]   # the bots' own daily saves don't trigger this
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install requests certifi
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/paper-dashboard.test.cjs

@@ -21,8 +21,10 @@ What the report answers
      each bracket's first snapshot.) If not, there is no edge, whatever the
      paper profit says.
   2. Paper profit after fees, per bet and in total.
-  3. Did the price move our way before the market closed? (closing price vs
-     entry price; consistently positive is the best sign of real edge.)
+  3. Did the price move our way after we bet? (market mid at the last snapshot
+     before the trading cutoff vs at entry; consistently positive is the best
+     sign of real edge. close_price is the last trade once the result was
+     known, so it is not used for this.)
   4. Does Kalshi's result agree with the official number we grade against?
      Disagreements mean the market settles on a different station or rule.
 
@@ -44,7 +46,8 @@ from zoneinfo import ZoneInfo
 import requests
 
 import brackets
-from paper_shadow import shadow_report
+from paper_shadow import new_highs_report, price_moves, shadow_report
+from shadow_odds import ShadowHighs
 from live_forecast import DISPLAY_TZ
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -112,7 +115,8 @@ SERIES = {
 }
 COLUMNS = ["snap_utc", "target_date", "series", "ticker", "station", "side", "lo", "hi", "fc", "our_p",
            "yes_bid", "yes_ask", "no_bid", "no_ask", "last_price", "volume", "bet", "entry", "fee", "edge",
-           "result", "kalshi_value", "close_price", "pnl"]
+           "result", "kalshi_value", "close_price", "pnl",
+           "shadow_p"]   # shadow_p: test odds for highs (shadow_odds.py), never used for bets
 
 
 # ----------------------------------------------------------------------
@@ -218,6 +222,7 @@ def forecast_for(target):
 
 def snapshot():
     models = brackets.load_models()
+    shadow = ShadowHighs()
     log = read_log()
     bet_on = {(r["target_date"], r["series"]) for r in log if r["bet"]}   # one bet per city, side and day
     best = {}
@@ -246,6 +251,8 @@ def snapshot():
                    "lo": "" if br[0] is None else br[0], "hi": "" if br[1] is None else br[1],
                    "fc": fc, "our_p": f"{p:.4f}", "yes_bid": yb, "yes_ask": ya, "no_bid": nb, "no_ask": na,
                    "last_price": cents(m, "last_price"), "volume": m.get("volume_fp", m.get("volume", ""))}
+            sp = shadow.prob(fcrow, *br) if cfg["side"] == "high" else None
+            row["shadow_p"] = "" if sp is None else f"{sp:.4f}"
             local = now.astimezone(ZoneInfo(DISPLAY_TZ.get(cfg["station"], "America/New_York")))
             event = (row["target_date"], series)
             tradeable = (cfg["settles_on"] == cfg["station"] and event not in bet_on
@@ -265,6 +272,8 @@ def snapshot():
         bets += 1
     write_log(log + rows)
     print(f"[report] did: paper snapshot of {len(rows)} brackets, {bets} paper bets (edge >= {EDGE_MIN:.2f} after fees)")
+    if shadow.problem:
+        print(f"[report] finding: new highs odds not logged: {shadow.problem}")
     for s in skipped:
         print(f"[report] finding: could not read {s}")
     return rows
@@ -342,16 +351,17 @@ def report():
         risk = sum(float(r["entry"]) + float(r["fee"]) for r in graded)
         wins = sum(float(r["pnl"]) > 0 for r in graded)
         claimed = st.mean(float(r["edge"]) for r in graded)
-        clv = [((float(r["close_price"]) - float(r["entry"])) if r["bet"] == "YES" else
-                ((1 - float(r["close_price"])) - float(r["entry"]))) for r in graded if r["close_price"] != ""]
         lines.append(f"Paper bets: {len(graded)} settled ({len(bets) - len(graded)} open), won {wins}; "
                      f"profit {pnl:+.2f} dollars on {risk:.2f} risked ({pnl / risk:+.0%}); "
                      f"edge we claimed {claimed:.3f}/contract, got {pnl / len(graded):+.3f}.")
-        if clv:
-            lines.append(f"Price moved our way before close on {sum(c > 0 for c in clv)} of {len(clv)} bets "
-                         f"(average {st.mean(clv):+.3f}).")
     else:
         lines.append(f"Paper bets: {len(bets)} placed, none settled yet.")
+    moves = price_moves(log, DISPLAY_TZ, MAX_SPREAD)
+    if moves:
+        lines.append(f"Price moved our way after entry, before the cutoff, on {sum(m > 0 for m in moves)} of {len(moves)} "
+                     f"bets with a later snapshot (average {st.mean(moves):+.3f}).")
+    elif bets:
+        lines.append("Price moves after entry: no bet has a second snapshot before its cutoff yet.")
     # Kalshi's settled value vs the official number we grade against (one per
     # city, side and day). Differences mean another station or data source.
     act = official_actuals()
@@ -372,6 +382,7 @@ def report():
                      + (" (" + "; ".join(f"{k}: " + ", ".join(v[:3]) for k, v in sorted(bad.items())) + ")" if bad else "") + ".")
     # Independent, fixed-form probability comparison; does not change bets or grading.
     lines.extend(shadow_report(log, DISPLAY_TZ, MAX_SPREAD))
+    lines.extend(new_highs_report(log, DISPLAY_TZ, MAX_SPREAD))
     for l in lines:
         print("[report] finding: " + l)
     return lines
