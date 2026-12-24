@@ -1,10 +1,16 @@
 name: Paper trading (no real orders)
 on:
   workflow_dispatch:
+  # Main trigger: as soon as the midnight (Denver) forecast run finishes, about
+  # 2:15 AM Eastern, before the 3 AM local cutoff for lows. GitHub's own timer
+  # ran 1-6 hours late or not at all (Dec 18-24), so no low could be paper-bet.
+  workflow_run:
+    workflows: ["Daily forecast email"]
+    types: [completed]
+    branches: [main]
   schedule:
-    # 07:45 UTC: just after the midnight (Denver) forecast is saved.
-    # 13:45 UTC: 8:45 AM Eastern / 5:45 AM Pacific, before trading cutoff (10 AM local).
-    - cron: "45 7,13 * * *"
+    # Second look, 8:45 AM Eastern in winter (often late). Highs stop at 9 AM local.
+    - cron: "45 13 * * *"
 
 permissions:
   contents: write   # push paper_log.csv to the paper-log branch
@@ -19,13 +25,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # includes the forecast that was just saved
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests certifi
       - name: Fetch the paper log
-        run: |
-          (git fetch -q --depth 1 origin paper-log && git show FETCH_HEAD:paper_log.csv > paper_log.csv) || { rm -f paper_log.csv; echo "starting a new log"; }
+        run: bash .github/scripts/fetch_log.sh paper-log paper_log.csv
       - run: python -m handbook.kit run --agent "Paper trader" --workflow 05 --notify failures -- python -u paper_trade.py all
       - name: Save the team log (only when the run failed)
         if: failure()
@@ -35,15 +42,6 @@ jobs:
           git diff --cached --quiet || (git commit -m "handbook: paper trading problem" && git pull --rebase && git push) || true
       - name: Save the paper log to the paper-log branch
         if: always()
-        run: |
-          [ -f paper_log.csv ] || exit 0
-          mkdir -p /tmp/logrepo && cp paper_log.csv /tmp/logrepo/
-          cd /tmp/logrepo
-          git init -q -b paper-log
-          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git fetch -q --depth 1 origin paper-log; then git reset -q --soft FETCH_HEAD; fi
-          git add paper_log.csv
-          git commit -q -m "Paper trades $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
-          for i in 1 2 3; do git push -q origin HEAD:paper-log && exit 0; git fetch -q --depth 1 origin paper-log && git reset -q --soft FETCH_HEAD; sleep 3; done
-          exit 1
+        env:
+          LOG_REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: bash .github/scripts/save_log.sh paper-log paper_log.csv "Paper trades $(date -u +%Y-%m-%dT%H:%MZ)"

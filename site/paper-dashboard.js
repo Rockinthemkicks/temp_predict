@@ -146,7 +146,7 @@
       '<p class="paper-signal-status paper-muted" role="status"></p><div class="paper-signals"></div><button type="button" class="paper-more" hidden>Show more</button>'+
       '</div><p class="paper-muted">Prices and fees are snapshot estimates from the <a href="https://github.com/Rockinthemkicks/temp_predict/blob/paper-log/paper_log.csv" target="_blank" rel="noopener">paper-trade log</a>. Fresh suggestions expire after 2 hours or the local trading cutoff (high 9 AM, low 3 AM), whichever comes first.</p></div>';
     const $e=s=>$(element,s),status=$e('.paper-status'),content=$e('.paper-content');
-    let rows=[],stats=null,limit=12,busy=false;
+    let rows=[],stats=null,limit=12,busy=false,failed='',loadedAt=0;
     const renderSignals=()=>{
       if(!stats)return;
       const current=now(),view=$e('.paper-view').value,station=$e('.paper-city').value,sort=$e('.paper-sort').value;
@@ -163,6 +163,7 @@
       $e('.paper-more').hidden=list.length<=limit;
       const age=stats.latest?current-stats.latest:null;
       status.textContent=stats.latest?'Latest logged snapshot: '+formatTime(stats.latest)+(age>MAX_AGE?' · stale for suggestions':' · captured quotes, not live prices'):'No snapshots recorded yet.';
+      if(failed)status.textContent="Couldn't refresh ("+failed+'); showing data loaded '+formatTime(loadedAt)+'. '+status.textContent;
     };
     function render(){
       stats=summarize(rows,cityMap);
@@ -183,8 +184,11 @@
       try{
         const resp=await fetcher(source+'?t='+now(),{cache:'no-store'});
         if(!resp.ok)throw new Error('HTTP '+resp.status);
-        rows=parseCSV(await resp.text());render();
-      }catch(err){rows=[];stats=null;content.hidden=true;status.textContent='Paper-trading data unavailable. No recommendations shown. '+(err?.message||'');}
+        rows=parseCSV(await resp.text());failed='';loadedAt=now();render();
+      }catch(err){
+        // Keep what was already loaded; picks still expire on their own clock.
+        if(stats){failed=err?.message||'no connection';renderSignals();}
+        else status.textContent='Paper-trading data unavailable. No recommendations shown. '+(err?.message||'');}
       finally{busy=false;$e('.paper-refresh').disabled=false;}
     }
     for(const cl of ['.paper-view','.paper-city','.paper-sort'])$e(cl).addEventListener('change',()=>{limit=12;renderSignals();});

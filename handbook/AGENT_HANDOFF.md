@@ -49,3 +49,9 @@ The last agent to work here leaves notes for the next one: what it did, what's h
 - Next: Owner review/merge; monitor prospective scores over multiple weeks and distinct dates, station settlement consistency, paper P/L and calibration before any strategy change. Check why the early snapshot is missing/no lows in the inspected log, and verify the fee assumption; no scheduler, fee or production probability changes made.
 
 - Owner approved activation of PR #8 on 2026-12-24. After merge, confirm the scheduled live.yml Pages deployment actually uses the merged revision.
+
+## 2026-12-24 - Claude (review of PR #8 and reliability fixes)
+- PR #8 deployed 13:25 UTC and its numbers replay correctly. The 50/50 blend (0.0920) still loses to the market alone (0.0837).
+- This pull request: paper snapshot starts after the forecast run; log scripts that can't lose or overwrite saved rows; live page fallback without the hourly forecast; dashboard keeps its data after a failed refresh. No forecast, probability or betting rule changed.
+- After merging, check: a paper run starts after the next midnight forecast and logs rows for lows.
+- Not fixed: 'price moved our way' uses the price after the result is known; the dashboard re-downloads the whole paper log every 5 minutes; tests don't run automatically.

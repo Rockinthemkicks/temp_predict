@@ -19,12 +19,20 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 - **#13** (2026-12-21, Manager → Claude Code): When a calibration check shows the odds are off (e.g. highs underconfident: said 36%, happened 47%), the report must say whether the saved odds were corrected or only noted, and paper-trading results on those odds must be labelled accordingly.
 - **#14** (2026-12-21, Manager → Scorer): When the Scorer or Learner runs more than once a day, only the run that emails the scorecard should carry the numbers. Extra runs must say what they changed or 'nothing new' and say that the scorecard was already sent.
 - **#15** (2026-12-24, ChatGPT): Compare raw and market Brier on the same first eligible pre-cutoff snapshot per ticker; later quotes have extra observations. Keep any market-blended probability separate and prospective; show recorded odds as historical once stale.
+- **#16** (2026-12-24, Claude): GitHub's own timer can run hours late or not at all. Start deadline-sensitive jobs from the run they depend on (workflow_run) or from cron-job.org.
 
 ## Recent problems
 
 - None.
 
 ## Reports (newest first)
+
+```
+[Claude] Finished — 2026-12-24 06:29 · Workflow 05
+• Did: reviewed PR #8 and prepared reliability fixes (pull request, waiting for the owner)
+• Next: after merging, check that the next midnight forecast starts a paper snapshot
+• Blocked: nothing
+```
 
 ```
 [ChatGPT] Finished — 2026-12-24 05:41 · Workflow 05
@@ -328,12 +336,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Scorer] Finished — 2026-12-17 15:52 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
-• Blocked: nothing
-```
-
-```
-[Learner] Finished — 2026-12-17 15:52 · Workflow 02
-• Did: Run finished — nothing new this time
 • Blocked: nothing
 ```
 

@@ -72,6 +72,18 @@ test('dashboard render: captured signals, controls, and fetch failure',async()=>
   assert.match(get('.paper-signals').innerHTML,/Awaiting settlement/);
   assert.match(get('.paper-signal-status').textContent,/historical quotes/);
   fail=true;await dashboard.refresh();
-  assert.equal(get('.paper-content').hidden,true);
-  assert.match(get('.paper-status').textContent,/unavailable/);
+  assert.equal(get('.paper-content').hidden,false);
+  assert.match(get('.paper-status').textContent,/Couldn't refresh/);
+  assert.match(get('.paper-signals').innerHTML,/Awaiting settlement/);
+  fail=false;await dashboard.refresh();
+  assert.doesNotMatch(get('.paper-status').textContent,/Couldn't refresh/);
+});
+
+test('first load failure shows no picks',async()=>{
+  const nodes=new Map(),mk=()=>({value:'',hidden:true,textContent:'',innerHTML:'',addEventListener(){}});
+  const el=mk();el.querySelector=k=>{if(!nodes.has(k))nodes.set(k,mk());return nodes.get(k);};
+  p.mount({element:el,cities:[],fetcher:async()=>({ok:false,status:503})});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(el.querySelector('.paper-content').hidden,true);
+  assert.match(el.querySelector('.paper-status').textContent,/unavailable/);
 });

@@ -8,3 +8,4 @@ Claim a task by putting your agent name in Owner before starting. Never take ove
 | Bracket probabilities + calibration (for Kalshi-style brackets) | Claude Code | done 2026-12-18 |
 | Paper-trading log: compare bracket odds with Kalshi prices (workflow 05) | Claude Code | done 2026-12-18 |
 | Paper-only dashboard and fixed 50/50 probability shadow evaluation | ChatGPT | implemented and owner-approved 2026-12-24; verify Pages deployment |
+| Reliability fixes after PR #8 review (snapshot timing, log saving, 'locked in' fallback, dashboard refresh) | Claude | in review 2026-12-24 (pull request) |

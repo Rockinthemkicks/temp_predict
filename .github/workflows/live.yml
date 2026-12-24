@@ -33,7 +33,7 @@ jobs:
       - run: pip install requests certifi
       - name: Fetch the prediction log
         run: |
-          (git fetch -q --depth 1 origin live-log && git show FETCH_HEAD:live_log.csv > live_log.csv) || { rm -f live_log.csv; echo "starting a new log"; }
+          bash .github/scripts/fetch_log.sh live-log live_log.csv
           cp model/weights.json site/weights.json 2>/dev/null || true
       - run: python -m handbook.kit run --agent "Live" --workflow 03 --notify failures --quiet-if-idle -- python -u live_forecast.py --out site/latest.json --log live_log.csv
       - uses: actions/configure-pages@v5
@@ -58,15 +58,6 @@ jobs:
           git diff --cached --quiet || (git commit -m "handbook: live forecast problem" && git pull --rebase && git push) || true
       - name: Save the prediction log to the live-log branch
         if: always()
-        run: |
-          [ -f live_log.csv ] || exit 0
-          mkdir -p /tmp/logrepo && cp live_log.csv /tmp/logrepo/
-          cd /tmp/logrepo
-          git init -q -b live-log
-          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git fetch -q --depth 1 origin live-log; then git reset -q --soft FETCH_HEAD; fi
-          git add live_log.csv
-          git commit -q -m "Live predictions $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
-          for i in 1 2 3; do git push -q origin HEAD:live-log && exit 0; git fetch -q --depth 1 origin live-log && git reset -q --soft FETCH_HEAD; sleep 3; done
-          exit 1
+        env:
+          LOG_REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: bash .github/scripts/save_log.sh live-log live_log.csv "Live predictions $(date -u +%Y-%m-%dT%H:%MZ)"
