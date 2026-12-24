@@ -83,6 +83,11 @@
       market:average(rows.map(r=>err(marketYes(r),r))),
       blend:average(rows.map(r=>err((probability(r.our_p)+marketYes(r))/2,r)))};
   }
+  // Test odds for highs (shadow_odds.py), scored on the same first eligible quotes. Never used for bets.
+  function newHighs(pairs) {
+    const s=pairs.filter(r=>r.side==='high'&&probability(r.shadow_p)!=null),err=f=>average(s.map(r=>(f(r)-(r.result==='yes'?1:0))**2));
+    return {n:s.length,days:new Set(s.map(r=>r.target_date)).size,current:err(r=>probability(r.our_p)),next:err(r=>probability(r.shadow_p)),market:err(marketYes)};
+  }
   const BANDS=[[0,.25],[.25,.50],[.50,.75],[.75,1.01]];
   const bandOf=p=>p==null?-1:BANDS.findIndex(([lo,hi])=>p>=lo&&p<hi);
   const bandLabel=i=>['0–24%','25–49%','50–74%','75–100%'][i]||'—';
@@ -100,7 +105,7 @@
       pnl:settled.length?pnl:null,cost:settled.length?cost:null,roi:cost>0?pnl/cost:null,
       hit:average(settled.map(modelHit).filter(x=>x!=null)),
       historical:brier(pairs.filter(r=>ts(r)<PROSPECTIVE)),
-      prospective:brier(pairs.filter(r=>ts(r)>=PROSPECTIVE)),bands,
+      prospective:brier(pairs.filter(r=>ts(r)>=PROSPECTIVE)),bands,newHighs:newHighs(pairs),
       latest:rows.reduce((m,r)=>Number.isFinite(ts(r))?Math.max(m,ts(r)):m,0)};
   }
 
@@ -170,7 +175,8 @@
       const s=stats,rate=s.settled.length?s.wins/s.settled.length:null;
       const kpi=(label,value,desc)=>'<div class="paper-kpi"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong><small>'+esc(desc)+'</small></div>';
       $e('.paper-kpis').innerHTML=[kpi('Paper win rate',percent(rate,1),s.wins+' won · '+s.losses+' lost'),kpi('Settled trades',s.settled.length,s.open+' awaiting settlement'),kpi('Simulated P/L',dollars(s.pnl),percent(s.roi,1)+' return after assumed fees'),kpi('Mean raw hit estimate',percent(s.hit,1),'Compare with actual win rate')].join('');
-      $e('.paper-scores').innerHTML=scoreTable('Historical replay',s.historical)+scoreTable('Prospective evaluation',s.prospective);
+      $e('.paper-scores').innerHTML=scoreTable('Historical replay',s.historical)+scoreTable('Prospective evaluation',s.prospective)+
+        '<div class="paper-score"><div><strong>New highs odds (test)</strong><span>'+s.newHighs.n+' settled · '+s.newHighs.days+' days · not used for bets</span></div><dl><div><dt>Current odds</dt><dd>'+score(s.newHighs.current)+'</dd></div><div><dt>New odds</dt><dd>'+score(s.newHighs.next)+'</dd></div><div><dt>Market</dt><dd>'+score(s.newHighs.market)+'</dd></div></dl></div>';
       $e('.paper-bands').innerHTML='<table class="paper-calibration"><thead><tr><th>Probability band</th><th>Settled</th><th>Predicted</th><th>Hit rate</th></tr></thead><tbody>'+s.bands.map(b=>'<tr><td>'+bandLabel(b.i)+'</td><td>'+b.n+'</td><td>'+percent(b.predicted)+'</td><td>'+percent(b.actual)+'</td></tr>').join('')+'</tbody></table>';
       const city=$e('.paper-city'),old=city.value;
       city.innerHTML='<option value="">All cities</option>'+[...new Set(s.bets.map(r=>r.station))].sort((a,b)=>(cityMap[a]?.city||a).localeCompare(cityMap[b]?.city||b)).map(st=>'<option value="'+esc(st)+'">'+esc(cityMap[st]?.city||st)+'</option>').join('');
@@ -182,7 +188,7 @@
       busy=true;$e('.paper-refresh').disabled=true;
       status.textContent='Loading logged paper trades…';
       try{
-        const resp=await fetcher(source+'?t='+now(),{cache:'no-store'});
+        const resp=await fetcher(source,{cache:'no-cache'});
         if(!resp.ok)throw new Error('HTTP '+resp.status);
         rows=parseCSV(await resp.text());failed='';loadedAt=now();render();
       }catch(err){

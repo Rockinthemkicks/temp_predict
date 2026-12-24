@@ -87,3 +87,9 @@ test('first load failure shows no picks',async()=>{
   assert.equal(el.querySelector('.paper-content').hidden,true);
   assert.match(el.querySelector('.paper-status').textContent,/unavailable/);
 });
+
+test('new highs odds are scored only on highs that have them',()=>{
+  const s=p.summarize([row({shadow_p:'.1'}),row({ticker:'OLD'}),row({ticker:'L',side:'low',shadow_p:'.1',snap_utc:'2026-12-24T08:00+00:00'})],cities).newHighs;
+  assert.equal(s.n,1);assert.equal(s.days,1);approx(s.current,.04);approx(s.next,.01);approx(s.market,.345**2);
+  assert.equal(p.summarize([],cities).newHighs.next,null);
+});

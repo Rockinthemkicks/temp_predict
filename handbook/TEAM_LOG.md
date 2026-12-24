@@ -28,6 +28,14 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Claude] Finished — 2026-12-24 06:33 · Workflow 05
+• Did: built the new highs odds test, fixed the price-move stat, cut repeat downloads, added automatic tests (pull request, waiting for the owner)
+• Key findings: replay: new highs odds 0.1138 vs current 0.1159 vs market 0.0837 (Brier, 288 brackets, 3 days)
+• Next: judge the new odds only on results logged after launch
+• Blocked: nothing
+```
+
+```
 [Claude] Finished — 2026-12-24 06:29 · Workflow 05
 • Did: reviewed PR #8 and prepared reliability fixes (pull request, waiting for the owner)
 • Next: after merging, check that the next midnight forecast starts a paper snapshot
@@ -330,12 +338,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Forecaster] Finished — 2026-12-18 00:02 · Workflow 01
 • Did: emailed the forecast for 21 cities
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-17 15:52 · Workflow 02
-• Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
 ```
 

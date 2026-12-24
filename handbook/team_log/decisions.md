@@ -43,3 +43,7 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 
 ### 2026-12-24 - owner approval (reliability fixes)
 - APPROVED: Prepare a pull request fixing snapshot timing, the lost-save retry, the false 'locked in' display and the blank dashboard, with forecast and betting rules unchanged. Merging is the owner's decision.
+
+### 2026-12-24 - owner approval (after merging PR #9)
+- APPROVED: Run the new highs odds alongside the current ones as a test, without replacing them.
+- APPROVED: Cleanups: fix the 'price moved our way' stat, stop re-downloading the unchanged paper log every 5 minutes, run the tests automatically on every change.

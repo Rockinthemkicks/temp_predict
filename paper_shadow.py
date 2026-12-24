@@ -70,6 +70,50 @@ def scores(items):
     }
 
 
+def first_rows(rows, station_zones, max_spread=0.10):
+    """First eligible settled row per ticker: [(stamp, p_model, p_market, outcome, row)]."""
+    first = {}
+    for row in rows:
+        if row.get("result") not in ("yes", "no") or not row.get("ticker"):
+            continue
+        e = eligible(row, station_zones, max_spread)
+        if e and (row["ticker"] not in first or e[0] < first[row["ticker"]][0]):
+            first[row["ticker"]] = (*e, int(row["result"] == "yes"), row)
+    return list(first.values())
+
+
+def new_highs_report(rows, station_zones, max_spread=0.10):
+    """Current vs new highs odds vs market, on the same first eligible quotes. Test only."""
+    s = [(p, number(r.get("shadow_p")), m, o, r) for _, p, m, o, r in first_rows(rows, station_zones, max_spread)
+         if r["side"] == "high" and number(r.get("shadow_p")) is not None]
+    if not s:
+        return ["New highs odds (test only): no settled brackets yet."]
+    cur, new, mkt = (mean((x[i] - x[3]) ** 2 for x in s) for i in range(3))
+    days = len({x[4]["target_date"] for x in s})
+    return [f"New highs odds (test only): {len(s)} brackets over {days} days; Brier current {cur:.4f}, "
+            f"new {new:.4f}, market {mkt:.4f} (lower is better). Not used for bets."]
+
+
+def price_moves(rows, station_zones, max_spread=0.10):
+    """For each paper bet, how far the market's mid price moved toward our side by the last snapshot
+    that was still before the trading cutoff. Prices after the cutoff are left out: by then the
+    market can see the day's temperatures, so they only repeat who won."""
+    later = {}
+    for row in rows:
+        e = eligible(row, station_zones, max_spread)
+        if e and (row["ticker"] not in later or e[0] > later[row["ticker"]][0]):
+            later[row["ticker"]] = (e[0], e[2])
+    out = []
+    for row in rows:
+        if row.get("bet") not in ("YES", "NO"):
+            continue
+        e = eligible(row, station_zones, max_spread)
+        if e and later[row["ticker"]][0] > e[0]:
+            move = later[row["ticker"]][1] - e[2]
+            out.append(move if row["bet"] == "YES" else -move)
+    return out
+
+
 def shadow_report(rows, station_zones, max_spread=0.10):
     eligible_pairs = pairs(rows, station_zones, max_spread)
     lines = []
