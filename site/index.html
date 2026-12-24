@@ -6,6 +6,7 @@
 <title>Live Forecast</title>
 <meta name="theme-color" content="#0e1217">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="paper-dashboard.css">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -78,6 +79,7 @@ footer{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 40px;font-size:13px;
     <button id="refresh">Refresh</button>
   </div>
 </header>
+<section id="paper-lab" aria-labelledby="paper-title"><div class="paper-shell" id="paper-dashboard"></div></section>
 <main id="list" aria-live="polite"></main>
 <footer>
   "Today" is the official NWS climate day: midnight to midnight, local standard time, the same day the scorecard grades.
@@ -85,6 +87,7 @@ footer{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 40px;font-size:13px;
   The app learns: every morning the scorer grades yesterday, retrains the forecast mix, the time-of-day correction and how wide the likely ranges are, and the app picks that up the next time it opens. Likely ranges cover about 8 in 10 outcomes.
   Observations: NWS (api.weather.gov), hourly reports, so the official high/low can differ by a degree. Hourly path and rain: Open-Meteo.
 </footer>
+<script src="paper-dashboard.js"></script>
 <script>
 {
 const REPO_RAW='https://raw.githubusercontent.com/Rockinthemkicks/temp_predict/main/';
@@ -325,6 +328,10 @@ $('#favs').setAttribute('aria-pressed',favOnly);
 $('#favs').addEventListener('click',()=>{favOnly=!favOnly;$('#favs').setAttribute('aria-pressed',favOnly);save();render()});
 $('#refresh').addEventListener('click',load);
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const s=b.dataset.st;favs.has(s)?favs.delete(s):favs.add(s);save();render()});
+const paperUI=window.PaperDashboard?.mount({element:$('#paper-dashboard'),cities:CITIES});
+$('#refresh').addEventListener('click',()=>paperUI?.refresh());
+setInterval(()=>{if(!document.hidden){paperUI?.refresh();}},5*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paperUI?.refresh()});
 load();setInterval(()=>{if(!document.hidden)load()},10*60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>2*60e3)load()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -18,12 +18,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 - **#12** (2026-12-21, Manager → Claude Code): When a code change alters how the model learns or what it keeps (e.g. per-city corrections with their own margin and minimum days), log it in decisions.md as PROPOSED with its held-out result, and say how it relates to the approved 0.10F margin rule. Do not treat it as approved.
 - **#13** (2026-12-21, Manager → Claude Code): When a calibration check shows the odds are off (e.g. highs underconfident: said 36%, happened 47%), the report must say whether the saved odds were corrected or only noted, and paper-trading results on those odds must be labelled accordingly.
 - **#14** (2026-12-21, Manager → Scorer): When the Scorer or Learner runs more than once a day, only the run that emails the scorecard should carry the numbers. Extra runs must say what they changed or 'nothing new' and say that the scorecard was already sent.
+- **#15** (2026-12-24, ChatGPT): Compare raw and market Brier on the same first eligible pre-cutoff snapshot per ticker; later quotes have extra observations. Keep any market-blended probability separate and prospective; show recorded odds as historical once stale.
 
 ## Recent problems
 
 - None.
 
 ## Reports (newest first)
+
+```
+[ChatGPT] Finished — 2026-12-24 05:41 · Workflow 05
+• Did: Audited actual paper log and implemented a read-only dashboard and fixed 50/50 shadow evaluation in the review branch.
+• Key findings:
+   – 48 settled, 18 won (37.5%), mean raw 69.1%, simulated -0.74 dollars after modeled fees; 6 pending.
+   – 288 pre-cutoff settled high-temperature brackets: raw Brier 0.1159, market 0.0837, 50/50 blend 0.0920; no lows in eligible sample. Not proven out of sample.
+   – 3 Python and 6 Node tests passed; pinned log replay matches both implementations.
+• Next: Owner review and merge, then verify Pages mobile/desktop and watch prospective comparison from Dec 25 UTC.
+• Blocked: Local Chromium launch unavailable; no visual browser validation. No changes to main, trade execution, forecast parameters or scheduling.
+```
 
 ```
 [Forecaster] Finished — 2026-12-24 00:16 · Workflow 01
@@ -322,14 +334,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Learner] Finished — 2026-12-17 15:52 · Workflow 02
 • Did: Run finished — nothing new this time
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-17 07:31 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
 • Blocked: nothing
 ```
 
