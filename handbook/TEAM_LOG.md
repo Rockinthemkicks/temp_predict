@@ -28,6 +28,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-25 07:31 · Workflow 02
+• Did:
+   – graded saved forecasts against official NWS highs/lows
+   – emailed the morning scorecard
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-25 07:30 · Workflow 02
+• Did: learned from 30 graded days; changed city_bias
+• Key findings:
+   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.64F average miss, 624 city-days; best alternative 1.64F on held-out days).
+   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.52F average miss, 533 city-days; best alternative 2.49F on held-out days).
+   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.068; alternative 0.067 held out; 451 city-days, 122 wet).
+• Blocked: nothing
+```
+
+```
 [Forecaster] Finished — 2026-12-25 00:19 · Workflow 01
 • Did: emailed the forecast for 23 cities
 • Blocked: nothing
@@ -321,20 +339,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Learner] Finished — 2026-12-18 15:51 · Workflow 02
 • Did: Run finished — nothing new this time
-• Blocked: nothing
-```
-
-```
-[Claude Code] Finished — 2026-12-18 11:33 · Workflow 01
-• Did: Added Chicago Midway (KMDW) and Houston Hobby (KHOU) as forecast cities (23 total); paper trading maps Kalshi's Chicago/Houston markets to them
-• Next: Confirm both appear in the Dec 19 midnight forecast and next live run
-• Blocked: nothing
-```
-
-```
-[Claude Code] Finished — 2026-12-18 10:06 · Workflow 05
-• Did: Added paper trading against Kalshi prices (paper_trade.py, paper.yml); no real orders
-• Next: First paper bets at the 07:45 UTC run on Dec 19; first settled results Dec 20
 • Blocked: nothing
 ```
 
