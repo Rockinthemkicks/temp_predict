@@ -28,6 +28,13 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Claude] Finished — 2026-12-25 07:06 · Workflow 05
+• Did: added a notification for fresh paper suggestions (notify_picks.py), in a pull request
+• Next: owner merges; check the first run after the midnight forecast sends a message
+• Blocked: real sending not testable from the sandbox
+```
+
+```
 [Forecaster] Finished — 2026-12-25 00:19 · Workflow 01
 • Did: emailed the forecast for 23 cities
 • Blocked: nothing
@@ -328,13 +335,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 [Claude Code] Finished — 2026-12-18 11:33 · Workflow 01
 • Did: Added Chicago Midway (KMDW) and Houston Hobby (KHOU) as forecast cities (23 total); paper trading maps Kalshi's Chicago/Houston markets to them
 • Next: Confirm both appear in the Dec 19 midnight forecast and next live run
-• Blocked: nothing
-```
-
-```
-[Claude Code] Finished — 2026-12-18 10:06 · Workflow 05
-• Did: Added paper trading against Kalshi prices (paper_trade.py, paper.yml); no real orders
-• Next: First paper bets at the 07:45 UTC run on Dec 19; first settled results Dec 20
 • Blocked: nothing
 ```
 

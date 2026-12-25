@@ -103,3 +103,4 @@
 {"date": "2026-12-24 16:33", "agent": "Learner", "workflow": "02", "status": "ok", "did": ["Run finished — nothing new this time"], "findings": [], "next": [], "blocked": [], "links": []}
 {"date": "2026-12-24 16:33", "agent": "Scorer", "workflow": "02", "status": "ok", "did": ["graded saved forecasts against official NWS highs/lows"], "findings": [], "next": [], "blocked": [], "links": []}
 {"date": "2026-12-25 00:19", "agent": "Forecaster", "workflow": "01", "status": "ok", "did": ["emailed the forecast for 23 cities"], "findings": [], "next": [], "blocked": [], "links": []}
+{"date": "2026-12-25 07:06", "agent": "Claude", "workflow": "05", "status": "ok", "did": ["added a notification for fresh paper suggestions (notify_picks.py), in a pull request"], "findings": [], "next": ["owner merges; check the first run after the midnight forecast sends a message"], "blocked": ["real sending not testable from the sandbox"], "links": []}
