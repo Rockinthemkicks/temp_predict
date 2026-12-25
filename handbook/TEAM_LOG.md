@@ -28,6 +28,12 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Forecaster] Finished — 2026-12-25 00:19 · Workflow 01
+• Did: emailed the forecast for 23 cities
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-24 16:33 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
@@ -329,14 +335,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 [Claude Code] Finished — 2026-12-18 10:06 · Workflow 05
 • Did: Added paper trading against Kalshi prices (paper_trade.py, paper.yml); no real orders
 • Next: First paper bets at the 07:45 UTC run on Dec 19; first settled results Dec 20
-• Blocked: nothing
-```
-
-```
-[Claude Code] Finished — 2026-12-18 09:52 · Workflow 02
-• Did: Added bracket probabilities (brackets.py) with walk-forward calibration check; learn.py now updates them daily
-• Key findings: Highs bell curve underconfident: top 2F bracket said 36%, happened 47% (349 city-days); lows fat-tail model chosen, said 32% happened 38%
-• Next: Paper-trading log vs market prices (needs owner OK)
 • Blocked: nothing
 ```
 
