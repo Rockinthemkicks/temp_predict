@@ -56,3 +56,7 @@ The last agent to work here leaves notes for the next one: what it did, what's h
 - After merging, check: a paper run starts after the next midnight forecast and logs rows for lows.
 - Follow-up pull request the same day: new highs odds test, price-move stat, conditional downloads, automatic tests.
 - Replay of the new highs odds: log score 2.174 vs 2.202 (462 city-days, better on 15 of 22 days); on 288 Kalshi brackets over 3 days, Brier 0.1138 vs 0.1159 current and 0.0837 market. Judge it on new results only, over several weeks. Adopting it for forecasts or bets needs the owner's approval.
+
+## 2026-12-25 - Claude (suggestion notifications)
+- notify_picks.py sends one message per paper run that recorded new bets: Telegram if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, otherwise the forecast's Gmail. Real sending was not tested from the sandbox.
+- After merging, check the next paper run (after the midnight forecast) ends with 'Sent N suggestions by ...'.

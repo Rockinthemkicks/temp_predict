@@ -45,3 +45,13 @@ jobs:
         env:
           LOG_REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: bash .github/scripts/save_log.sh paper-log paper_log.csv "Paper trades $(date -u +%Y-%m-%dT%H:%MZ)"
+      # Last, so a message problem can't lose the log. Sends nothing when there is no new paper bet.
+      - name: Tell the owner about fresh suggestions
+        run: python -u notify_picks.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HANDBOOK_PROJECT: Temperature forecast
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TEMP_FORECAST_EMAIL_TO: ${{ secrets.TEMP_FORECAST_EMAIL_TO }}
