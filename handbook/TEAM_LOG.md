@@ -28,6 +28,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-26 07:32 · Workflow 02
+• Did:
+   – graded saved forecasts against official NWS highs/lows
+   – emailed the morning scorecard
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-26 07:30 · Workflow 02
+• Did: learned from 31 graded days; kept the current settings (still best)
+• Key findings:
+   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.63F average miss, 645 city-days; best alternative 1.62F on held-out days).
+   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.55F average miss, 554 city-days; best alternative 2.53F on held-out days).
+   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.069; alternative 0.069 held out; 458 city-days, 125 wet).
+• Blocked: nothing
+```
+
+```
 [Forecaster] Finished — 2026-12-26 00:16 · Workflow 01
 • Did: emailed the forecast for 23 cities
 • Blocked: nothing
@@ -321,24 +339,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Learner] Finished — 2026-12-19 15:16 · Workflow 02
 • Did: Run finished — nothing new this time
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-19 07:31 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
-• Blocked: nothing
-```
-
-```
-[Learner] Finished — 2026-12-19 07:30 · Workflow 02
-• Did: learned from 24 graded days; changed city_bias
-• Key findings:
-   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.60F average miss, 488 city-days; best alternative 1.61F on held-out days).
-   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.36F average miss, 397 city-days; best alternative 2.41F on held-out days).
-   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.063; alternative 0.064 held out; 340 city-days, 94 wet).
 • Blocked: nothing
 ```
 
