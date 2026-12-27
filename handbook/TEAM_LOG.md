@@ -28,6 +28,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-27 07:32 · Workflow 02
+• Did:
+   – graded saved forecasts against official NWS highs/lows
+   – emailed the morning scorecard
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-27 07:30 · Workflow 02
+• Did: learned from 32 graded days; changed city_bias
+• Key findings:
+   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.68F average miss, 668 city-days; best alternative 1.66F on held-out days).
+   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.53F average miss, 577 city-days; best alternative 2.52F on held-out days).
+   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.066; alternative 0.066 held out; 481 city-days, 133 wet).
+• Blocked: nothing
+```
+
+```
 [Forecaster] Finished — 2026-12-27 00:21 · Workflow 01
 • Did: emailed the forecast for 23 cities
 • Blocked: nothing
@@ -321,24 +339,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Learner] Finished — 2026-12-20 15:31 · Workflow 02
 • Did: Run finished — nothing new this time
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-20 07:31 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
-• Blocked: nothing
-```
-
-```
-[Learner] Finished — 2026-12-20 07:30 · Workflow 02
-• Did: learned from 25 graded days; changed city_bias
-• Key findings:
-   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.60F average miss, 509 city-days; best alternative 1.63F on held-out days).
-   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.33F average miss, 418 city-days; best alternative 2.36F on held-out days).
-   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.060; alternative 0.061 held out; 361 city-days, 96 wet).
 • Blocked: nothing
 ```
 
