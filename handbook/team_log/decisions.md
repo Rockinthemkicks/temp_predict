@@ -47,3 +47,10 @@ proposals marked PROPOSED. To approve one, tell Claude (or edit it to APPROVED /
 ### 2026-12-24 - owner approval (after merging PR #9)
 - APPROVED: Run the new highs odds alongside the current ones as a test, without replacing them.
 - APPROVED: Cleanups: fix the 'price moved our way' stat, stop re-downloading the unchanged paper log every 5 minutes, run the tests automatically on every change.
+
+### 2026-12-28 03:22 — proposed by the Manager (waiting for the owner)
+- PROPOSED: Log in decisions.md as PROPOSED: (a) per-city city_bias updating, with its held-out result and how it relates to the 0.10F margin rule (lesson 12); (b) the new highs odds, with the 3-day replay (0.1138 vs 0.1159) labelled a near tie. Decide whether city_bias needs its own margin and minimum-days rule, since it changed on 6 of 7 days.
+- PROPOSED: Update 02_Score_and_learn.md. Learner and Scorer now run twice a day (a morning run that sends the scorecard and an afternoon 'nothing new' run), and the doc only lists 7:30 AM. Add a dated note or confirm the afternoon run is unintended (lesson 9).
+- PROPOSED: Change score_forecasts.py to print the day's high/low MAE, cumulative MAE and city-days graded in its report lines (lesson 8).
+- PROPOSED: Add the Paper trader to the handbook's team list. Workflow 05 has it but the handbook doesn't, which may explain the missing reports. Also have the Live job file a short weekly 'N runs OK, N failed' line.
+- PROPOSED: Review the open pull requests and branches: live-run fix (Dec 23), PR #8 reliability fixes, new highs odds with tests, and ChatGPT's dashboard and shadow evaluation. Merge the reliability fixes first because they decide when bets are priced. Then judge any new odds only on results logged after launch, and keep pre- and post-change results separate.

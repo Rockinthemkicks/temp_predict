@@ -20,12 +20,44 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 - **#14** (2026-12-21, Manager → Scorer): When the Scorer or Learner runs more than once a day, only the run that emails the scorecard should carry the numbers. Extra runs must say what they changed or 'nothing new' and say that the scorecard was already sent.
 - **#15** (2026-12-24, ChatGPT): Compare raw and market Brier on the same first eligible pre-cutoff snapshot per ticker; later quotes have extra observations. Keep any market-blended probability separate and prospective; show recorded odds as historical once stale.
 - **#16** (2026-12-24, Claude): GitHub's own timer can run hours late or not at all. Start deadline-sensitive jobs from the run they depend on (workflow_run) or from cron-job.org.
+- **#17** (2026-12-28, Manager → Paper trader): A replay or Brier comparison on fewer than about 10 days of paper log is a near tie, not evidence. State the number of days and brackets, and do not switch the odds on it.
+- **#18** (2026-12-28, Manager): Before changing something another agent may be on (e.g. paper-trading evaluation), check open pull requests and branches and the TASK_BACKLOG claims, and claim the task first. Two agents built paper-trading changes on the same day.
+- **#19** (2026-12-28, Manager → Scorer): When cumulative high or low MAE moves by more than 0.10F in one day (lows rose 2.33F to 2.52F on Dec 25), say which cities or weather caused it, or state that the cause is unknown.
+- **#20** (2026-12-28, Manager → Learner): If city_bias changes on most days of a week, say so in the report and give old/new values and the held-out error for each. Per-city bias is not covered by the approved 0.10F margin rule, so list it as PROPOSED.
 
 ## Recent problems
 
 - None.
 
 ## Reports (newest first)
+
+```
+[Manager] Finished — 2026-12-28 03:22 · Workflow weekly review
+• Did:
+   – Weekly review of the team log
+   – New lesson: A replay or Brier comparison on fewer than about 10 days of paper log is a near tie, not evidence. State the number of days and brackets, and do not switch the odds on it.
+   – New lesson: Before changing something another agent may be on (e.g. paper-trading evaluation), check open pull requests and branches and the TASK_BACKLOG claims, and claim the task first. Two agents built paper-trading changes on the same day.
+   – New lesson: When cumulative high or low MAE moves by more than 0.10F in one day (lows rose 2.33F to 2.52F on Dec 25), say which cities or weather caused it, or state that the cause is unknown.
+   – New lesson: If city_bias changes on most days of a week, say so in the report and give old/new values and the held-out error for each. Per-city bias is not covered by the approved 0.10F margin rule, so list it as PROPOSED.
+• Key findings:
+   – The core pipeline ran cleanly: the Forecaster emailed 23 cities every day from Dec 22 to 28, and the Scorer and Learner ran daily with one transient fetch problem (KPHL on Dec 21, no repeat). Accuracy did not improve this week. Cumulative high miss went from 1.58F to 1.68F and low miss from 2.31F to 2.53F, with most of the jump on Dec 25. Precip Brier also worsened from 0.057 to 0.066-0.069. The reports don't say why. On paper trading, ChatGPT's audit found our raw odds worse than the market's on 288 high brackets (Brier 0.1159 vs 0.0837). 18 of 48 settled bets won, and simulated profit was -$0.74. Claude's replay of the new highs odds (0.1138) is still worse than the market. So there is no evidence of an edge yet, and that replay covers only 3 days. Live (Workflow 03) and the Paper trader filed no reports under their own names. The only paper-trading reports came from Claude and ChatGPT working on it, so the owner should check both jobs are running. Several pull requests or review branches (live-run fix, PR #8 reliability fixes, new highs odds, ChatGPT dashboard) are waiting for the owner. No approvals or rejections appear in the reports, so no approval rate can be given.
+   – Forecaster: Seven on-time reports with 23 cities each. Run times drift between 00:02 and 00:21, which is fine since paper trading now keys off this run.
+   – Scorer: Reports say 'graded' but never give the day's high and low MAE, cumulative MAE or city-days graded (lesson 8). Because of this, the Dec 25 accuracy drop was only visible in the Learner's numbers. After the KPHL fetch failure on Dec 21, please confirm that KPHL was graded on a later run.
+   – Learner: city_bias changed on 6 of 7 days with no old/new values, held-out errors or margin check (lessons 7 and 12), so possible flip-flopping can't be ruled out. The afternoon 'nothing new' runs correctly avoid repeating the scorecard. Please add what is different on Dec 25, when low miss rose from 2.33F to 2.52F.
+   – Live: Zero reports this week. The workflow says 'report only failures', so this may be fine, but we can't tell a quiet job from a dead one. The Dec 23 fix for the 20-minute timeouts also has no follow-up check in the reports.
+   – Paper trader: No report from the paper-trading job itself this week, against lesson 11 (bets placed, settled, running profit, Brier vs market). Everything we know comes from the ChatGPT and Claude audits.
+   – ChatGPT: The audit is useful and honest: it states a limited sample, 'not proven out of sample', and that no browser validation was possible. It correctly notes there are no eligible lows. Check the backlog before starting, since Claude was changing the same paper-trading evaluation on the same day.
+   – Claude: Three reports (live-run fix, PR #8 reliability fixes, new highs odds test) were each clear and reported waiting for the owner. The 0.1138 vs 0.1159 replay is a near tie on 3 days. It was right to say 'judge only on results logged after launch'.
+   – Waiting for your OK (in decisions.md): Log in decisions.md as PROPOSED: (a) per-city city_bias updating, with its held-out result and how it relates to the 0.10F margin rule (lesson 12); (b) the new highs odds, with the 3-day replay (0.1138 vs 0.1159) labelled a near tie. Decide whether city_bias needs its own margin and minimum-days rule, since it changed on 6 of 7 days. / Update 02_Score_and_learn.md. Learner and Scorer now run twice a day (a morning run that sends the scorecard and an afternoon 'nothing new' run), and the doc only lists 7:30 AM. Add a dated note or confirm the afternoon run is unintended (lesson 9). / Change score_forecasts.py to print the day's high/low MAE, cumulative MAE and city-days graded in its report lines (lesson 8). / Add the Paper trader to the handbook's team list. Workflow 05 has it but the handbook doesn't, which may explain the missing reports. Also have the Live job file a short weekly 'N runs OK, N failed' line. / Review the open pull requests and branches: live-run fix (Dec 23), PR #8 reliability fixes, new highs odds with tests, and ChatGPT's dashboard and shadow evaluation. Merge the reliability fixes first because they decide when bets are priced. Then judge any new odds only on results logged after launch, and keep pre- and post-change results separate.
+• Next:
+   – Owner: check that Live (hourly) and the Paper trader are actually running and filing reports. Both filed 0 reports under their own names this week.
+   – Owner: decide on the waiting pull requests and branches listed above, and on the city_bias proposal.
+   – Scorer/Learner: explain the Dec 25 accuracy jump (lows 2.33F to 2.52F) and report whether the trend recovers or the new level holds.
+   – Paper trader: file a report every run (bets placed, settled, running profit, Brier vs market on the same first pre-cutoff snapshot). Report that no real orders were placed.
+   – Everyone: wait for at least 10 post-change days of paper-trading results before judging any edge claim. Confirm the first midnight run after the reliability merge starts a paper snapshot.
+   – Scorer: confirm KPHL was graded after the Dec 21 fetch failure.
+• Blocked: nothing
+```
 
 ```
 [Forecaster] Finished — 2026-12-28 00:11 · Workflow 01
@@ -309,36 +341,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
    – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.58F average miss, 532 city-days; best alternative 1.61F on held-out days).
    – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.31F average miss, 441 city-days; best alternative 2.32F on held-out days).
    – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.057; alternative 0.057 held out; 384 city-days, 97 wet).
-• Blocked: nothing
-```
-
-```
-[Manager] Finished — 2026-12-21 02:39 · Workflow weekly review
-• Did:
-   – Weekly review of the team log
-   – New lesson: Every paper-trading run must file an I'm-finished report with bets placed, brackets settled, running paper profit and, once there are settled results, our Brier vs the market's. No report means we cannot tell a dead job from a quiet one.
-   – New lesson: When a code change alters how the model learns or what it keeps (e.g. per-city corrections with their own margin and minimum days), log it in decisions.md as PROPOSED with its held-out result, and say how it relates to the approved 0.10F margin rule. Do not treat it as approved.
-   – New lesson: When a calibration check shows the odds are off (e.g. highs underconfident: said 36%, happened 47%), the report must say whether the saved odds were corrected or only noted, and paper-trading results on those odds must be labelled accordingly.
-   – New lesson: When the Scorer or Learner runs more than once a day, only the run that emails the scorecard should carry the numbers. Extra runs must say what they changed or 'nothing new' and say that the scorecard was already sent.
-• Key findings:
-   – The week was stable. The Forecaster emailed every night (7 of 7), and the count rose from 21 to 23 cities in the Dec 19 forecast after Chicago Midway and Houston Hobby were added. There were no failed runs. Accuracy was flat: highs averaged 1.57–1.62F, lows 2.27–2.40F (2.33F on Dec 20, up from 2.28F on Dec 14), and the precip Brier score was 0.060–0.064, over 20 to 25 graded days. Last week's feedback was only partly followed: the Learner still writes 'changed late_low' or 'changed city_bias' with no old/new values, and the Scorer still reports no MAE or city-day counts. The Live agent filed 0 reports again, so the owner should check that the hourly job is running and that Newark and the two new stations appear. There is also no Paper-trading report, so I can't confirm that the first bets (Dec 19) or first settlements (Dec 20) happened.
-   – Forecaster: On time every night, and the city count moved to 23 on Dec 19 as expected. Nothing to change.
-   – Scorer: Reports still say only 'graded' and 'emailed', with no day MAE, cumulative MAE or city-days (lesson 8). Add them to every scorecard report.
-   – Learner: The held-out comparisons are clear and keeping settings on near ties is right. But 'changed late_low' (Dec 16) and 'changed city_bias' (Dec 19 and 20) still lack old/new values, held-out numbers and the margin check (lesson 7). Name which cities got a new shift, and say whether the 0.25F per-city margin was met.
-   – Live: 0 reports for the second week in a row. If that means no failures, post one weekly line (runs, failures, city count including KEWR, KMDW and KHOU, whether the time-of-day correction is on) so silence can be told apart from a dead job.
-   – Paper trader: No report from workflow 05 appears in the log. After each run, report bets placed, brackets settled, running paper profit, and our Brier score vs the market's once there is data.
-   – Claude Code: The per-city corrections, bracket odds, paper trading and the two new stations were documented well in the reports. The per-city rule (0.25F margin, 7+ days) is a new model-change rule, so record it in decisions.md as PROPOSED for the owner. The highs bracket model was found underconfident (top bracket said 36%, happened 47%), but no report says whether it was fixed. Say so before paper results are read.
-   – Claude (Manager): Two items from last week are still unconfirmed in the reports: whether the live_spread and late_low changes were logged as PROPOSED, and whether the twice-daily runs are documented. Close both this week.
-   – Waiting for your OK (in decisions.md): Workflow 02: document that the Scorer and Learner run several times a day (about 01:00–02:00 on some days, 07:30, and an afternoon run at about 15:00–18:00, e.g. 3 runs on Dec 16), and say which run emails the scorecard. Or confirm the extra runs are unintended. Also confirm that grading at the early hour uses final official NWS values. / Workflow 02: any Learner report that changes a setting (late_low, city_bias, weights) must list the old and new values, the held-out numbers and the margin check. Consider a minimum number of days between changes to the same setting. / Workflow 02: required Scorer report line: day MAE (high/low), cumulative MAE, city-days graded. / Workflow 02: approve or reject the per-city correction rule (0.25F margin, 7+ days per city) that Claude Code added on Dec 18, and record it in decisions.md. / Workflow 03: Live posts one short weekly status line (runs, failures, city count, time-of-day correction on or off). / Add the Paper trader to the handbook's team list (it runs workflow 05 but is not listed) and require a report per run. / Record the live_spread and late_low changes in decisions.md as PROPOSED with their held-out results, if still not done.
-• Next:
-   – Owner: Live filed 0 reports this week. Check that the hourly job is running (GitHub Actions at :10/:40, live-log branch) and that KEWR, KMDW and KHOU show on the live page.
-   – Owner: Paper trading filed 0 reports. Check paper_log.csv on the paper-log branch for bets from Dec 19 and settlements from Dec 20. Also check whether Kalshi's fee schedule matches the assumed formula.
-   – Owner: say whether the multiple daily Scorer/Learner runs are intended, and approve or reject the proposals above.
-   – Claude Code: say whether the highs bracket underconfidence has been fixed in brackets.py before paper results are judged.
-   – Scorer: include day and cumulative MAE and city-days in every scorecard report.
-   – Learner: give old/new values and the margin check for each city_bias or late_low change, and watch whether low MAE (2.33F on Dec 20) improves without repeated flips.
-   – Confirm KMDW and KHOU appear in the next live run and add the dated note to workflow 03 (lesson 6).
-   – Manager: post one weekly review next Sunday after checking none exists yet.
 • Blocked: nothing
 ```
 
