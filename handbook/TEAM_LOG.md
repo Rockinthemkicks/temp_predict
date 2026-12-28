@@ -28,6 +28,12 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Forecaster] Finished — 2026-12-28 00:11 · Workflow 01
+• Did: emailed the forecast for 23 cities
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-27 15:56 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
 • Blocked: nothing
@@ -333,12 +339,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
    – Learner: give old/new values and the margin check for each city_bias or late_low change, and watch whether low MAE (2.33F on Dec 20) improves without repeated flips.
    – Confirm KMDW and KHOU appear in the next live run and add the dated note to workflow 03 (lesson 6).
    – Manager: post one weekly review next Sunday after checking none exists yet.
-• Blocked: nothing
-```
-
-```
-[Forecaster] Finished — 2026-12-21 00:14 · Workflow 01
-• Did: emailed the forecast for 23 cities
 • Blocked: nothing
 ```
 
