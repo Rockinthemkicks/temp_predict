@@ -32,6 +32,24 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-28 07:31 · Workflow 02
+• Did:
+   – graded saved forecasts against official NWS highs/lows
+   – emailed the morning scorecard
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-28 07:30 · Workflow 02
+• Did: learned from 33 graded days; changed city_bias
+• Key findings:
+   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.67F average miss, 691 city-days; best alternative 1.68F on held-out days).
+   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.53F average miss, 600 city-days; best alternative 2.51F on held-out days).
+   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.068; alternative 0.067 held out; 491 city-days, 135 wet).
+• Blocked: nothing
+```
+
+```
 [Manager] Finished — 2026-12-28 03:22 · Workflow weekly review
 • Did:
    – Weekly review of the team log
@@ -323,24 +341,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Learner] Finished — 2026-12-21 18:34 · Workflow 02
 • Did: Run finished — nothing new this time
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-21 07:32 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
-• Blocked: fetch problem: KPHL: could not fetch official report (Remote end closed connection without response)
-```
-
-```
-[Learner] Finished — 2026-12-21 07:30 · Workflow 02
-• Did: learned from 26 graded days; changed city_bias
-• Key findings:
-   – Highs: current mix GFS MOS 0.5, Blend 1, Raw MOS 0.1 still best (1.58F average miss, 532 city-days; best alternative 1.61F on held-out days).
-   – Lows: current mix GFS MOS 0.25, Blend 1 still best (2.31F average miss, 441 city-days; best alternative 2.32F on held-out days).
-   – Precip chance (Brier score, lower is better): current Blend 0.5, Open-Meteo 2 still best (0.057; alternative 0.057 held out; 384 city-days, 97 wet).
 • Blocked: nothing
 ```
 
