@@ -32,6 +32,18 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-30 17:29 · Workflow 02
+• Did: graded saved forecasts against official NWS highs/lows
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-30 17:29 · Workflow 02
+• Did: Run finished — nothing new this time
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-30 07:32 · Workflow 02
 • Did:
    – graded saved forecasts against official NWS highs/lows
@@ -329,20 +341,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ```
 [Scorer] Finished — 2026-12-23 16:44 · Workflow 02
 • Did: graded saved forecasts against official NWS highs/lows
-• Blocked: nothing
-```
-
-```
-[Learner] Finished — 2026-12-23 16:44 · Workflow 02
-• Did: Run finished — nothing new this time
-• Blocked: nothing
-```
-
-```
-[Scorer] Finished — 2026-12-23 07:32 · Workflow 02
-• Did:
-   – graded saved forecasts against official NWS highs/lows
-   – emailed the morning scorecard
 • Blocked: nothing
 ```
 
