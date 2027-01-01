@@ -32,6 +32,18 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 ## Reports (newest first)
 
 ```
+[Scorer] Finished — 2026-12-31 17:46 · Workflow 02
+• Did: graded saved forecasts against official NWS highs/lows
+• Blocked: nothing
+```
+
+```
+[Learner] Finished — 2026-12-31 17:46 · Workflow 02
+• Did: Run finished — nothing new this time
+• Blocked: nothing
+```
+
+```
 [Scorer] Finished — 2026-12-31 07:30 · Workflow 02
 • Did:
    – graded saved forecasts against official NWS highs/lows
@@ -329,23 +341,6 @@ Written by the agents; rebuilt after every report. Raw data: `team_log/reports.j
 [Claude] Finished — 2026-12-24 06:29 · Workflow 05
 • Did: reviewed PR #8 and prepared reliability fixes (pull request, waiting for the owner)
 • Next: after merging, check that the next midnight forecast starts a paper snapshot
-• Blocked: nothing
-```
-
-```
-[ChatGPT] Finished — 2026-12-24 05:41 · Workflow 05
-• Did: Audited actual paper log and implemented a read-only dashboard and fixed 50/50 shadow evaluation in the review branch.
-• Key findings:
-   – 48 settled, 18 won (37.5%), mean raw 69.1%, simulated -0.74 dollars after modeled fees; 6 pending.
-   – 288 pre-cutoff settled high-temperature brackets: raw Brier 0.1159, market 0.0837, 50/50 blend 0.0920; no lows in eligible sample. Not proven out of sample.
-   – 3 Python and 6 Node tests passed; pinned log replay matches both implementations.
-• Next: Owner review and merge, then verify Pages mobile/desktop and watch prospective comparison from Dec 25 UTC.
-• Blocked: Local Chromium launch unavailable; no visual browser validation. No changes to main, trade execution, forecast parameters or scheduling.
-```
-
-```
-[Forecaster] Finished — 2026-12-24 00:16 · Workflow 01
-• Did: emailed the forecast for 23 cities
 • Blocked: nothing
 ```
 
